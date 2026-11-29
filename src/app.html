@@ -2024,10 +2024,12 @@ footer { color: var(--muted); font-size: .82rem; }
         '<div class="acts">' + (d.diagram && d.diagram.steps ? '<button class="btn ghost small" type="button" data-board="' + esc(d.id) + '">הצג סרטוט</button><button class="btn ghost small" type="button" data-anim="B:' + esc(d.id) + '">▶ הפעל</button>'
           : '<button class="btn ghost small" type="button" data-mkdg="' + esc(d.id) + '">צור סרטוט</button>') +
         '<button class="btn ghost small" type="button" data-edit="' + esc(d.id) + '">ערוך</button>' +
+        (canEditLib ? '<button class="btn ghost small" type="button" data-tolib="' + esc(d.id) + '">' + (d.libId && library.some(function (x) { return x.id === d.libId; }) ? "עדכן בספרייה" : "העבר לספרייה") + "</button>" : "") +
         '<button class="btn danger small" type="button" data-del="' + esc(d.id) + '">מחק</button></div></article>';
     }).join("") + "</div>";
     $("bankList").querySelectorAll("[data-edit]").forEach(function (b) { b.addEventListener("click", function () { startEdit(b.dataset.edit); }); });
     $("bankList").querySelectorAll("[data-board]").forEach(function (b) { b.addEventListener("click", function () { var d = drills.find(function (x) { return x.id === b.dataset.board; }); if (d) openInBoard(d); }); });
+    $("bankList").querySelectorAll("[data-tolib]").forEach(function (b) { b.addEventListener("click", function () { var d = drills.find(function (x) { return x.id === b.dataset.tolib; }); if (d) publishToLibrary(d, b); }); });
     $("bankList").querySelectorAll("[data-mkdg]").forEach(function (b) { b.addEventListener("click", function () { var d = drills.find(function (x) { return x.id === b.dataset.mkdg; }); if (d) diagramForDrill(d, b); }); });
     $("bankList").querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -2045,6 +2047,22 @@ footer { color: var(--muted); font-size: .82rem; }
   });
   $("bankSearch").addEventListener("input", renderBank);
 
+  /* admin: copy a bank drill (e.g. one drawn on the X&O board) into the shared library */
+  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote"];
+  function publishToLibrary(d, btn) {
+    if (!canEditLib || !db) return;
+    if (!d.category) { toast("קודם בחר קטגוריה לתרגיל (ערוך ← קטגוריה)"); return; }
+    var src = plainDoc(d), out = {};
+    LIB_FIELDS.forEach(function (k) { if (src[k] != null && src[k] !== "") out[k] = src[k]; });
+    out.kind = out.kind || "practice";
+    if (!out.source && !out.sourceName) out.sourceName = "תרגיל של המאמן";
+    out.updatedAt = Date.now();
+    var id = d.libId || ("my-" + d.id);
+    if (btn) btn.disabled = true;
+    db.collection("library").doc(id).set(out).then(function () {
+      if (d.libId !== id) return profileRef.collection("drills").doc(d.id).update({ libId: id });
+    }).then(function () { toast("נשמר בספרייה ✓"); }, function (e) { if (btn) btn.disabled = false; toast(dbError(e)); });
+  }
   function addDrill(d) {
     if (!profileRef) return Promise.reject({ code: "no_db" });
     d.createdAt = Date.now();

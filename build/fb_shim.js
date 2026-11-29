@@ -60,22 +60,30 @@
     };
   }
 
-  /* The drill library is a static file shipped with the site (read-only for everyone). */
+  /* Library = the static file shipped with the site + items the admin added later (Firestore "library").
+     Only the admin uid may write there (enforced by the Firestore rules, not only here). */
+  var ADMIN_UIDS = ["Yn57zYtYsDdSF2PFT4nNAQJpWJE3"];
   var libPromise = fetch("library.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   function denied() { return Promise.reject({ code: "permission-denied" }); }
+  var libCol = fs.collection("library");
   var staticLib = {
     path: "library",
     onSnapshot: function (cb, err) {
-      var dead = false;
-      libPromise.then(function (items) {
-        if (dead) return;
-        var docs = items.map(function (it) { var d = it.data; return { id: it.id, exists: true, data: function () { return d; }, metadata: { fromCache: false } }; });
+      var dead = false, stat = null, live = null, unsub = null;
+      function emit() {
+        if (dead || !stat || !live) return;
+        var byId = {};
+        stat.forEach(function (it) { byId[it.id] = it.data; });
+        live.forEach(function (s) { byId[s.id] = dec(s.data()); });
+        var docs = Object.keys(byId).map(function (id) { var d = byId[id]; return { id: id, exists: true, data: function () { return d; }, metadata: { fromCache: false } }; });
         cb({ docs: docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false }, forEach: function (f) { docs.forEach(f); } });
-      }, err);
-      return function () { dead = true; };
+      }
+      libPromise.then(function (items) { stat = items; emit(); }, err);
+      unsub = libCol.onSnapshot(function (qs) { live = qs.docs; emit(); }, function () { live = []; emit(); });
+      return function () { dead = true; if (unsub) unsub(); };
     },
-    doc: function (id) { return { id: id, set: denied, update: denied, delete: denied, get: denied }; },
-    add: denied
+    doc: function (id) { return wrapDoc(libCol.doc(id)); },
+    add: function (d) { return libCol.add(enc(d)).then(wrapDoc); }
   };
 
   function makeDb(uid) {
@@ -183,7 +191,7 @@
       started = true;
       userBar(user);
       var db = makeDb(user.uid);
-      var userNs = { id: function () { return Promise.resolve(user.uid); }, canEdit: function () { return false; } };
+      var userNs = { id: function () { return Promise.resolve(user.uid); }, canEdit: function () { return ADMIN_UIDS.indexOf(user.uid) !== -1; } };
       window.claude = {
         use: function (n) {
           if (n === "db") return Promise.resolve(db);
