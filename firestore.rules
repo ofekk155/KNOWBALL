@@ -1,13 +1,31 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each coach can read and write only their own data.
+    // Signed in, owner of the data, and the email address is verified.
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+    // A sane cap on the number of fields in one document.
+    function okShape() {
+      return request.resource.data.keys().size() <= 60;
+    }
+    // Only the folders the app uses.
+    function okCol(col) {
+      return col in ['drills', 'sessions', 'players', 'scouts', 'weeks', 'meta'];
+    }
+
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-      match /{rest=**} {
-        allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && okShape();
+
+      match /{col}/{docId} {
+        allow read, delete: if isOwner(uid) && okCol(col);
+        allow create, update: if isOwner(uid) && okCol(col) && okShape();
       }
     }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

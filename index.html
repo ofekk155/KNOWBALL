@@ -423,6 +423,7 @@ footer { color: var(--muted); font-size: .82rem; }
     $("kbSubmit").textContent = m === "signup" ? "יצירת חשבון" : m === "reset" ? "שליחת קישור לאיפוס" : "כניסה";
     $("kbPassWrap").hidden = m === "reset";
     $("kbPass").autocomplete = m === "signup" ? "new-password" : "current-password";
+    $("kbPass").placeholder = m === "signup" ? "לפחות 8 תווים" : "";
     $("kbToggle").textContent = m === "login" ? "אין לך חשבון? הרשמה" : "יש לך חשבון? כניסה";
     $("kbForgot").hidden = m === "reset";
   }
@@ -430,7 +431,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var c = (e && e.code) || "";
     if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-login-credentials") return "האימייל או הסיסמה לא נכונים.";
     if (c === "auth/email-already-in-use") return "כבר יש חשבון עם האימייל הזה. נסה להיכנס.";
-    if (c === "auth/weak-password") return "הסיסמה קצרה מדי (לפחות 6 תווים).";
+    if (c === "auth/weak-password" || c === "auth/password-does-not-meet-requirements") return mode === "login" ? "הסיסמה שלך לא עומדת בכללי האבטחה החדשים (לפחות 8 תווים). לחץ 'שכחתי סיסמה' ובחר סיסמה חדשה." : "הסיסמה צריכה להיות לפחות 8 תווים.";
     if (c === "auth/invalid-email" || c === "auth/missing-email") return "כתובת האימייל לא תקינה.";
     if (c === "auth/too-many-requests") return "יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.";
     if (c === "auth/network-request-failed") return "אין חיבור לאינטרנט.";
@@ -443,9 +444,10 @@ footer { color: var(--muted); font-size: .82rem; }
       e.preventDefault();
       var em = $("kbEmail").value.trim(), pw = $("kbPass").value, btn = $("kbSubmit");
       if (!em) { msg("צריך אימייל."); return; }
-      if (mode !== "reset" && pw.length < 6) { msg("הסיסמה צריכה להיות לפחות 6 תווים."); return; }
+      if (mode === "signup" && pw.length < 8) { msg("הסיסמה צריכה להיות לפחות 8 תווים."); return; }
+      if (mode === "login" && !pw) { msg("צריך סיסמה."); return; }
       btn.disabled = true; msg("");
-      var p = mode === "signup" ? auth.createUserWithEmailAndPassword(em, pw)
+      var p = mode === "signup" ? auth.createUserWithEmailAndPassword(em, pw).then(function (cred) { return cred.user.sendEmailVerification(); })
         : mode === "reset" ? auth.sendPasswordResetEmail(em).then(function () { msg("אם יש חשבון עם האימייל הזה, נשלח אליו קישור לאיפוס. בדוק גם בספאם.", true); })
         : auth.signInWithEmailAndPassword(em, pw);
       p.catch(function (er) { msg(errText(er)); }).then(function () { btn.disabled = false; });
@@ -463,11 +465,34 @@ footer { color: var(--muted); font-size: .82rem; }
     bar.appendChild(span); bar.appendChild(out); hdr.appendChild(bar);
   }
 
+  /* email verification: the app (and the database rules) work only after the address is confirmed */
+  function showVerify(user) {
+    $("kbAuth").hidden = false; $("kbForm").hidden = true;
+    var v = $("kbVerify"); v.hidden = false;
+    $("kbVerEmail").textContent = user.email || "";
+    $("kbVerMsg").textContent = ""; $("kbVerMsg").className = "msg";
+  }
+  function wireVerify() {
+    var vm = function (t, ok) { $("kbVerMsg").textContent = t; $("kbVerMsg").className = "msg " + (ok ? "ok" : "err"); };
+    $("kbVerDone").addEventListener("click", function () {
+      var u = auth.currentUser; if (!u) return;
+      u.reload().then(function () {
+        if (!auth.currentUser.emailVerified) { vm("עוד לא רואים אישור. לחץ על הקישור במייל ואז נסה שוב."); return; }
+        return auth.currentUser.getIdToken(true).then(function () { location.reload(); });
+      }).catch(function () { vm("משהו השתבש. נסה שוב."); });
+    });
+    $("kbVerResend").addEventListener("click", function () {
+      var u = auth.currentUser; if (!u) return;
+      u.sendEmailVerification().then(function () { vm("נשלח מייל חדש. בדוק גם בספאם.", true); }, function (e) { vm(e && e.code === "auth/too-many-requests" ? "כבר נשלח מייל לפני רגע. חכה כמה דקות." : "השליחה נכשלה. נסה שוב."); });
+    });
+    $("kbVerOut").addEventListener("click", function () { auth.signOut().then(function () { location.reload(); }); });
+  }
   var started = false;
   document.addEventListener("DOMContentLoaded", function () {
-    wireAuth();
+    wireAuth(); wireVerify();
     auth.onAuthStateChanged(function (user) {
       if (!user) { if (started) { location.reload(); return; } $("kbAuth").hidden = false; return; }
+      if (!user.emailVerified) { showVerify(user); return; }
       $("kbAuth").hidden = true;
       if (started) return;
       started = true;
@@ -497,7 +522,7 @@ footer { color: var(--muted); font-size: .82rem; }
     <input id="kbEmail" type="email" autocomplete="email" dir="ltr" required>
     <div id="kbPassWrap">
       <label for="kbPass">סיסמה</label>
-      <input id="kbPass" type="password" autocomplete="current-password" dir="ltr" minlength="6" required>
+      <input id="kbPass" type="password" autocomplete="current-password" dir="ltr" required>
     </div>
     <div class="row"><button class="btn" type="submit" id="kbSubmit">כניסה</button></div>
     <div class="msg" id="kbMsg" role="status"></div>
@@ -506,6 +531,15 @@ footer { color: var(--muted); font-size: .82rem; }
       <button class="link" type="button" id="kbForgot">שכחתי סיסמה</button>
     </div>
   </form>
+  <div class="card" id="kbVerify" hidden>
+    <h1 dir="ltr">Know<span class="dot">Ball</span></h1>
+    <div style="font-weight:700; margin:14px 0 6px;">אימות כתובת המייל</div>
+    <p style="margin:0 0 6px;">שלחנו מייל עם קישור אימות אל <strong id="kbVerEmail" dir="ltr"></strong>.</p>
+    <p class="hint" style="margin:0 0 12px;">לוחצים על הקישור במייל (בדוק גם בספאם), חוזרים לכאן ולוחצים "אישרתי".</p>
+    <div class="row"><button class="btn" type="button" id="kbVerDone">אישרתי</button><button class="btn ghost" type="button" id="kbVerResend">שלח שוב</button></div>
+    <div class="msg" id="kbVerMsg" role="status"></div>
+    <div class="foot"><button class="link" type="button" id="kbVerOut">התנתקות</button></div>
+  </div>
 </div>
 
 <div class="wrap">

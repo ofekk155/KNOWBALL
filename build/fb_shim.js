@@ -108,6 +108,7 @@
     $("kbSubmit").textContent = m === "signup" ? "יצירת חשבון" : m === "reset" ? "שליחת קישור לאיפוס" : "כניסה";
     $("kbPassWrap").hidden = m === "reset";
     $("kbPass").autocomplete = m === "signup" ? "new-password" : "current-password";
+    $("kbPass").placeholder = m === "signup" ? "לפחות 8 תווים" : "";
     $("kbToggle").textContent = m === "login" ? "אין לך חשבון? הרשמה" : "יש לך חשבון? כניסה";
     $("kbForgot").hidden = m === "reset";
   }
@@ -115,7 +116,7 @@
     var c = (e && e.code) || "";
     if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-login-credentials") return "האימייל או הסיסמה לא נכונים.";
     if (c === "auth/email-already-in-use") return "כבר יש חשבון עם האימייל הזה. נסה להיכנס.";
-    if (c === "auth/weak-password") return "הסיסמה קצרה מדי (לפחות 6 תווים).";
+    if (c === "auth/weak-password" || c === "auth/password-does-not-meet-requirements") return mode === "login" ? "הסיסמה שלך לא עומדת בכללי האבטחה החדשים (לפחות 8 תווים). לחץ 'שכחתי סיסמה' ובחר סיסמה חדשה." : "הסיסמה צריכה להיות לפחות 8 תווים.";
     if (c === "auth/invalid-email" || c === "auth/missing-email") return "כתובת האימייל לא תקינה.";
     if (c === "auth/too-many-requests") return "יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.";
     if (c === "auth/network-request-failed") return "אין חיבור לאינטרנט.";
@@ -128,9 +129,10 @@
       e.preventDefault();
       var em = $("kbEmail").value.trim(), pw = $("kbPass").value, btn = $("kbSubmit");
       if (!em) { msg("צריך אימייל."); return; }
-      if (mode !== "reset" && pw.length < 6) { msg("הסיסמה צריכה להיות לפחות 6 תווים."); return; }
+      if (mode === "signup" && pw.length < 8) { msg("הסיסמה צריכה להיות לפחות 8 תווים."); return; }
+      if (mode === "login" && !pw) { msg("צריך סיסמה."); return; }
       btn.disabled = true; msg("");
-      var p = mode === "signup" ? auth.createUserWithEmailAndPassword(em, pw)
+      var p = mode === "signup" ? auth.createUserWithEmailAndPassword(em, pw).then(function (cred) { return cred.user.sendEmailVerification(); })
         : mode === "reset" ? auth.sendPasswordResetEmail(em).then(function () { msg("אם יש חשבון עם האימייל הזה, נשלח אליו קישור לאיפוס. בדוק גם בספאם.", true); })
         : auth.signInWithEmailAndPassword(em, pw);
       p.catch(function (er) { msg(errText(er)); }).then(function () { btn.disabled = false; });
@@ -148,11 +150,34 @@
     bar.appendChild(span); bar.appendChild(out); hdr.appendChild(bar);
   }
 
+  /* email verification: the app (and the database rules) work only after the address is confirmed */
+  function showVerify(user) {
+    $("kbAuth").hidden = false; $("kbForm").hidden = true;
+    var v = $("kbVerify"); v.hidden = false;
+    $("kbVerEmail").textContent = user.email || "";
+    $("kbVerMsg").textContent = ""; $("kbVerMsg").className = "msg";
+  }
+  function wireVerify() {
+    var vm = function (t, ok) { $("kbVerMsg").textContent = t; $("kbVerMsg").className = "msg " + (ok ? "ok" : "err"); };
+    $("kbVerDone").addEventListener("click", function () {
+      var u = auth.currentUser; if (!u) return;
+      u.reload().then(function () {
+        if (!auth.currentUser.emailVerified) { vm("עוד לא רואים אישור. לחץ על הקישור במייל ואז נסה שוב."); return; }
+        return auth.currentUser.getIdToken(true).then(function () { location.reload(); });
+      }).catch(function () { vm("משהו השתבש. נסה שוב."); });
+    });
+    $("kbVerResend").addEventListener("click", function () {
+      var u = auth.currentUser; if (!u) return;
+      u.sendEmailVerification().then(function () { vm("נשלח מייל חדש. בדוק גם בספאם.", true); }, function (e) { vm(e && e.code === "auth/too-many-requests" ? "כבר נשלח מייל לפני רגע. חכה כמה דקות." : "השליחה נכשלה. נסה שוב."); });
+    });
+    $("kbVerOut").addEventListener("click", function () { auth.signOut().then(function () { location.reload(); }); });
+  }
   var started = false;
   document.addEventListener("DOMContentLoaded", function () {
-    wireAuth();
+    wireAuth(); wireVerify();
     auth.onAuthStateChanged(function (user) {
       if (!user) { if (started) { location.reload(); return; } $("kbAuth").hidden = false; return; }
+      if (!user.emailVerified) { showVerify(user); return; }
       $("kbAuth").hidden = true;
       if (started) return;
       started = true;
