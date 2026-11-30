@@ -13,7 +13,7 @@ setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-3.7-flash" });
-const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash"];
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
 const API = "https://generativelanguage.googleapis.com";
 const LIMITS = { ai: 300, video: 8 };            // per coach per day
 const ADMIN_UIDS = ["Yn57zYtYsDdSF2PFT4nNAQJpWJE3"]; // higher limits for the owner
@@ -45,24 +45,31 @@ async function generate(key, parts, { json, system } = {}) {
   };
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
-  let lastErr = null;
+  let lastErr = null, busy = false;
   for (const model of models) {
-    const r = await fetch(`${API}/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify(body),
-    });
-    if (r.status === 404) { lastErr = `model ${model} not found`; continue; }
-    const out = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      console.error("gemini error", r.status, JSON.stringify(out).slice(0, 500));
-      if (r.status === 429) throw new HttpsError("resource-exhausted", "Gemini עמוס כרגע. נסה שוב בעוד דקה.");
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await fetch(`${API}/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify(body),
+      });
+      const out = await r.json().catch(() => ({}));
+      if (r.ok) {
+        const text = (((out.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || "").join("");
+        return { text, model, usage: out.usageMetadata || null };
+      }
+      lastErr = `${model} ${r.status} ${JSON.stringify(out).slice(0, 300)}`;
+      console.warn("gemini error", lastErr);
+      if (r.status === 503 || r.status === 500) { busy = true; if (attempt === 0) { await new Promise((res) => setTimeout(res, 1500)); continue; } break; }
+      if (r.status === 429) { busy = true; break; }          // this model's quota is used up: try the next model
+      if (r.status === 404 || r.status === 403) break;       // model not available for this key: try the next model
+      if (r.status === 402) throw new HttpsError("failed-precondition", "אין יתרה בחשבון Gemini.");
+      if (r.status === 400) throw new HttpsError("invalid-argument", "Gemini לא קיבל את הבקשה (ייתכן שהקובץ או הטקסט גדולים מדי).");
       throw new HttpsError("internal", "Gemini החזיר שגיאה.");
     }
-    const text = (((out.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || "").join("");
-    return { text, model, usage: out.usageMetadata || null };
   }
-  console.error(lastErr);
+  console.error("all models failed:", lastErr);
+  if (busy) throw new HttpsError("resource-exhausted", "Gemini עמוס כרגע. נסה שוב בעוד דקה.");
   throw new HttpsError("internal", "לא נמצא מודל Gemini זמין.");
 }
 
