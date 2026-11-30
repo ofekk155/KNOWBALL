@@ -57,3 +57,6 @@ jobs:
       - name: Deploy Storage rules
         continue-on-error: true
         run: npx -y firebase-tools@latest deploy --only storage --project "$PROJECT" --non-interactive
+      - name: Auto-delete old server images (avoids a small monthly storage bill)
+        continue-on-error: true
+        run: npx -y firebase-tools@latest functions:artifacts:setpolicy --location europe-west1 --days 3 --force --project "$PROJECT" --non-interactive

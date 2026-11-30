@@ -3,7 +3,7 @@
   "use strict";
   window.KB_FIREBASE = true;
   /* Turn on once the server (Cloud Functions with the Gemini key) is deployed. */
-  var KB_BACKEND = false;
+  var KB_BACKEND = true;
   var firebaseConfig = {
     apiKey: "AIzaSyBk9DQK4yyG8gBR7V2AX-puMvTBjVODa2I",
     authDomain: "knowball-32101.firebaseapp.com",
