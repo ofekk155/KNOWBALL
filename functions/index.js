@@ -7,6 +7,12 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { defineSecret, defineString } = require("firebase-functions/params");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const admin = require("firebase-admin");
+const { fetch: ufetch, Agent } = require("undici");
+
+/* Gemini can take many minutes on a long video. Node's built-in fetch gives up after 5 minutes
+   ("fetch failed"), so Gemini calls go through an agent that waits up to 40 minutes. */
+const LONG_WAIT = new Agent({ headersTimeout: 40 * 60 * 1000, bodyTimeout: 40 * 60 * 1000, connectTimeout: 30 * 1000 });
+const gfetch = (url, opts = {}) => ufetch(url, Object.assign({}, opts, { dispatcher: LONG_WAIT }));
 
 admin.initializeApp();
 setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
@@ -38,21 +44,28 @@ async function takeQuota(uid, kind) {
   });
 }
 
-async function generate(key, parts, { json, system } = {}) {
+async function generate(key, parts, { json, system, lowRes } = {}) {
   const body = {
     contents: [{ role: "user", parts }],
     generationConfig: json ? { responseMimeType: "application/json", temperature: 0.4 } : { temperature: 0.7 },
   };
+  if (lowRes) body.generationConfig.mediaResolution = "MEDIA_RESOLUTION_LOW"; // enough to read sets, much faster
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
   let lastErr = null, busy = false;
   for (const model of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const r = await fetch(`${API}/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify(body),
-      });
+      let r;
+      try {
+        r = await gfetch(`${API}/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify(body),
+        });
+      } catch (e) {
+        console.error("gemini network error", model, (e && (e.cause && e.cause.code)) || (e && e.message));
+        throw new HttpsError("unavailable", "החיבור ל-Gemini נקטע באמצע. נסה שוב.");
+      }
       const out = await r.json().catch(() => ({}));
       if (r.ok) {
         const text = (((out.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || "").join("");
@@ -98,7 +111,7 @@ exports.ai = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "5
 
 /* ---------- analyzeVideo: Storage -> Gemini Files API -> JSON ---------- */
 async function uploadToGemini(key, bucketFile, mime, size, displayName) {
-  const start = await fetch(`${API}/upload/v1beta/files`, {
+  const start = await gfetch(`${API}/upload/v1beta/files`, {
     method: "POST",
     headers: {
       "x-goog-api-key": key,
@@ -112,7 +125,7 @@ async function uploadToGemini(key, bucketFile, mime, size, displayName) {
   });
   const url = start.headers.get("x-goog-upload-url");
   if (!start.ok || !url) throw new HttpsError("internal", "ההעלאה ל-Gemini נכשלה (start).");
-  const up = await fetch(url, {
+  const up = await gfetch(url, {
     method: "POST",
     headers: { "Content-Length": String(size), "X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize" },
     body: bucketFile.createReadStream(),
@@ -123,7 +136,7 @@ async function uploadToGemini(key, bucketFile, mime, size, displayName) {
   let f = info.file;
   for (let i = 0; i < 120 && f.state === "PROCESSING"; i++) {
     await new Promise((r) => setTimeout(r, 5000));
-    const g = await fetch(`${API}/v1beta/${f.name}`, { headers: { "x-goog-api-key": key } });
+    const g = await gfetch(`${API}/v1beta/${f.name}`, { headers: { "x-goog-api-key": key } });
     f = await g.json();
   }
   if (f.state !== "ACTIVE") throw new HttpsError("internal", "Gemini לא הצליח לעבד את הסרטון.");
@@ -167,7 +180,7 @@ exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600,
     }
     if (!parts.length) parts.push({ file_data: { mime_type: mime, file_uri: gfile.uri }, video_metadata: { fps } });
     parts.push({ text: prompt });
-    const r = await generate(key, parts, { json: true });
+    const r = await generate(key, parts, { json: true, lowRes: true });
     const json = parseJson(r.text);
     await setJob({ status: "done", resultJson: JSON.stringify(json).slice(0, 900000), model: r.model });
     return { json, model: r.model, usage: r.usage, jobId };
@@ -176,7 +189,7 @@ exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600,
     throw e;
   } finally {
     if (gfile && gfile.name) {
-      fetch(`${API}/v1beta/${gfile.name}`, { method: "DELETE", headers: { "x-goog-api-key": key } }).catch(() => {});
+      gfetch(`${API}/v1beta/${gfile.name}`, { method: "DELETE", headers: { "x-goog-api-key": key } }).catch(() => {});
     }
   }
 });
