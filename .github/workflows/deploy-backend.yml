@@ -1,7 +1,8 @@
 # Deploys the server (Cloud Functions) and the security rules to Firebase.
-# Secrets used (set in GitHub -> Settings -> Secrets and variables -> Actions):
-#   FIREBASE_SERVICE_ACCOUNT  - JSON key of a service account allowed to deploy
-#   GEMINI_API_KEY            - stored once in Google Secret Manager; never in the code or the site
+# Login is keyless: GitHub proves to Google that this run comes from ofekk155/KNOWBALL
+# (Workload Identity Federation, set up once by build/setup_deploy_access.sh). No JSON key exists.
+# Secret used (GitHub -> Settings -> Secrets and variables -> Actions):
+#   GEMINI_API_KEY - copied once into Google Secret Manager; never in the code or the site
 name: Deploy backend
 on:
   push:
@@ -14,47 +15,41 @@ on:
         type: boolean
         default: false
 concurrency: deploy-backend
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT: knowball-32101
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      READY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
     steps:
-      - name: Not set up yet
-        if: env.READY != 'true'
-        run: echo "FIREBASE_SERVICE_ACCOUNT is not set yet - skipping the deploy."
       - uses: actions/checkout@v4
-        if: env.READY == 'true'
       - uses: actions/setup-node@v4
-        if: env.READY == 'true'
         with:
           node-version: 22
       - name: Install function dependencies
-        if: env.READY == 'true'
         run: npm ci --prefix functions
-      - name: Google credentials
-        if: env.READY == 'true'
-        run: |
-          echo "$SA" > "$RUNNER_TEMP/sa.json"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
-        env:
-          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Google login (keyless)
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: knowball-32101
+          workload_identity_provider: projects/1070685428177/locations/global/workloadIdentityPools/github/providers/knowball-repo
+          service_account: github-deployer@knowball-32101.iam.gserviceaccount.com
       - name: Store the Gemini key in Secret Manager (first time, or when asked)
-        if: env.READY == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ROTATE: ${{ github.event.inputs.rotate_key }}
         run: |
-          if [ "$ROTATE" = "true" ] || ! npx -y firebase-tools@latest functions:secrets:get GEMINI_API_KEY --project knowball-32101 --non-interactive > /dev/null 2>&1; then
-            printf '%s' "$GEMINI_API_KEY" | npx -y firebase-tools@latest functions:secrets:set GEMINI_API_KEY --data-file=- --project knowball-32101 --non-interactive --force
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::GEMINI_API_KEY secret is missing in GitHub"; exit 1; fi
+          if [ "$ROTATE" = "true" ] || ! gcloud secrets describe GEMINI_API_KEY --project "$PROJECT" > /dev/null 2>&1; then
+            printf '%s' "$GEMINI_API_KEY" | npx -y firebase-tools@latest functions:secrets:set GEMINI_API_KEY --data-file=- --project "$PROJECT" --non-interactive --force > /dev/null
+            echo "Gemini key stored in Secret Manager."
+          else
+            echo "Gemini key already in Secret Manager."
           fi
       - name: Deploy functions and Firestore rules
-        if: env.READY == 'true'
-        run: npx -y firebase-tools@latest deploy --only functions,firestore:rules --project knowball-32101 --non-interactive --force
+        run: npx -y firebase-tools@latest deploy --only functions,firestore:rules --project "$PROJECT" --non-interactive --force
       - name: Deploy Storage rules
-        if: env.READY == 'true'
         continue-on-error: true
-        run: npx -y firebase-tools@latest deploy --only storage --project knowball-32101 --non-interactive
-      - name: Remove credentials
-        if: always()
-        run: rm -f "$RUNNER_TEMP/sa.json"
+        run: npx -y firebase-tools@latest deploy --only storage --project "$PROJECT" --non-interactive
