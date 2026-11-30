@@ -1587,16 +1587,24 @@ footer { color: var(--muted); font-size: .82rem; }
           "\n\nרשימת הפעולות בספרייה. בחר ref רק אם המבנה באמת תואם (מערך פתיחה, חסימות, יציאות), לא רק דומה:\n" + libPlaysText() +
           "\n\nשם הפעולה (action): אם יש ref, השם מהספרייה. אם אין, השם המקובל אצל מאמנים, באנגלית כפי שהוא מוכר (למשל Horns Flare, Spain PnR, Zipper, Floppy, Chicago, Ram). בשדה nameWhy כתוב אילו סימנים בסרטון מתאימים לשם. אם אין שם מוכר, כתוב תיאור קצר ואל תמציא שם." +
           "\nתאר רק מה שנראה. מספרי חולצות רק אם רואים אותם. confidence=high רק אם רואים את כל השחקנים ואת כל שלבי הפעולה." +
-          "\nt = הזמן בשניות מתחילת הקובץ המלא שבו הפעולה מתחילה (גם כשנשלחו רק קטעים)." +
-          "\nעד 40 פעולות. לפעם הראשונה של כל פעולה שונה (עד 10) הוסף diagram של מה שקרה (עד 5 שלבים, היריב team=O עם id 1-5, 1 = מי שמביא את הכדור). לשאר diagram=null.\n" + DIAGRAM_SPEC +
-          '\n\nהחזר JSON בלבד: {"plays":[{"t":0,"side":"offense|defense|transition|other","ref":"","action":"שם הפעולה","nameWhy":"","confidence":"high|medium|low","players":["#5: מה הוא עשה"],"result":"נקודות|החטאה|איבוד|עבירה|לא רואים","detail":"משפט-שניים","uncertain":"","diagram":null}]}';
+          "\nt = הזמן בשניות מתחילת הקובץ המלא שבו הפעולה מתחילה (גם כשנשלחו רק קטעים), tEnd = הזמן שבו היא נגמרת (זריקה, איבוד או איפוס). דייק בזמנים: לפיהם הפעולה תסורטט מתוך הסרטון." +
+          "\nעד 40 פעולות. draw=true רק לפעם הראשונה (הכי ברורה במצלמה) של כל פעולה שונה, עד 6 פעולות. לשאר draw=false. אל תסרטט כאן: הסרטוט נעשה בשלב נפרד." +
+          '\n\nהחזר JSON בלבד: {"plays":[{"t":0,"tEnd":0,"draw":false,"side":"offense|defense|transition|other","ref":"","action":"שם הפעולה","nameWhy":"","confidence":"high|medium|low","players":["#5: מה הוא עשה"],"result":"נקודות|החטאה|איבוד|עבירה|לא רואים","detail":"משפט-שניים","uncertain":""}]}';
+        var drawPrompt = SYSTEM + "\n\nאתה מסרטט מהלך כדורסל מתוך קטע וידאו קצר של משחק, כמו שמאמן היה מסרטט אותו על הלוח אחרי שצפה בקטע כמה פעמים." +
+          "\n\nתרגום מהמצלמה ללוח: המצלמה בדרך כלל בצד המגרש ובזווית. תרגם את מה שרואים למבט מלמעלה של חצי המגרש שבו הפעולה קורית, כשהסל שמותקפים אליו למעלה (y=0). קבע מיקומים לפי סימני המגרש ולא לפי המסך: הצבע (x בין 17 ל-33, y בין 0 ל-19), קו העונשין (y=19), הקשת (כ-22 רגל מהסל), הפינות, הכנפיים והראש. שמאל וימין הם מנקודת המבט של מי שעומד בחצי ומסתכל על הסל." +
+          "\nמספור: הקבוצה שמבצעת את המהלך היא team=O עם id 1-5: 1 מי שמביא את הכדור, 5 הגבוה שחוסם או עומד בצבע, 2-4 לפי המיקום (2 בצד ימין, 3 בצד שמאל, 4 הגבוה השני). כשהפעולה היא הגנה של היריב (אזורית, לחץ, טראפ), היריב הוא team=X עם id x1-x5 וכל חמשת השומרים מופיעים; אחרת הוסף שומרים רק אם הם חלק מהעניין (החלפה, עזרה, טראפ)." +
+          "\nשלבים: 2-5 שלבים, שלב לכל רגע חשוב (מערך הפתיחה והכניסה, החסימה, המסירה או הזריקה). מעט חצים בכל שלב. כיתוב קצר לכל שלב: מי עושה מה." +
+          "\nסרטט רק מה שרואים בקטע. אם שחקן יוצא מהפריים, השאר אותו במקום האחרון שבו ראית אותו. אם משהו לא ברור, כתוב ב-uncertain." +
+          "\n" + DIAGRAM_SPEC +
+          '\n\nהחזר JSON בלבד: {"diagram":{"court":"half","steps":[{"caption":"","players":[{"id":"1","team":"O","x":25,"y":29,"ball":true}],"actions":[]}]},"uncertain":""}';
         vsMsg("Gemini צופה בסרטון. במשחק שלם זה יכול לקחת כמה דקות – אפשר להשאיר את הדף פתוח ולהמשיך לעבוד בטאבים אחרים.");
         var jobId = "j" + Date.now();
-        var stopWatch = VS.watch(jobId, function (st) {
+        var stopWatch = VS.watch(jobId, function (st, d) {
           if (st === "uploading") vsMsg("מעביר את הסרטון ל-Gemini…");
-          else if (st === "analyzing") vsMsg("Gemini מנתח את המשחק…");
+          else if (st === "analyzing") vsMsg("שלב 1 מתוך 2: Gemini צופה במשחק ומזהה את הפעולות…");
+          else if (st === "drawing") vsMsg("שלב 2 מתוך 2: מסרטט את הפעולות מתוך הסרטון (" + ((d && d.drawn) || 0) + " מתוך " + ((d && d.drawTotal) || "?") + ")…");
         });
-        return VS.analyze({ path: u.path, prompt: prompt, ranges: ranges, fps: ranges.length ? 3 : 1, jobId: jobId }).then(function (r) { stopWatch(); return r; }, function (e) { stopWatch(); throw e; });
+        return VS.analyze({ path: u.path, prompt: prompt, drawPrompt: drawPrompt, maxDraw: 6, ranges: ranges, fps: ranges.length ? 3 : 1, jobId: jobId }).then(function (r) { stopWatch(); return r; }, function (e) { stopWatch(); throw e; });
       }).then(function (res) {
         var plays = (res && res.plays) || [];
         if (!plays.length) throw new Error("לא זוהו פעולות בסרטון. נסה לסמן קטעים קצרים יותר או לכתוב את צבע החולצות.");

@@ -180,7 +180,7 @@
         });
       },
       watch: function (jobId, cb) {
-        return fs.doc("users/" + uid + "/videoJobs/" + jobId).onSnapshot(function (s) { var d = s.data(); if (d && d.status) cb(d.status); }, function () {});
+        return fs.doc("users/" + uid + "/videoJobs/" + jobId).onSnapshot(function (s) { var d = s.data(); if (d && d.status) cb(d.status, d); }, function () {});
       }
     };
   }

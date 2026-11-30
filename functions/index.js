@@ -182,6 +182,36 @@ exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600,
     parts.push({ text: prompt });
     const r = await generate(key, parts, { json: true, lowRes: true });
     const json = parseJson(r.text);
+
+    /* pass 2: draw each marked play from its own seconds of video, at higher frame rate and full resolution */
+    const drawPrompt = String(d.drawPrompt || "").slice(0, 60000);
+    const plays = Array.isArray(json && json.plays) ? json.plays : [];
+    const todo = drawPrompt ? plays.filter((p) => p && p.draw).slice(0, Math.min(Number(d.maxDraw) || 6, 8)) : [];
+    if (todo.length) {
+      let done = 0;
+      await setJob({ status: "drawing", drawn: 0, drawTotal: todo.length });
+      const drawOne = async (p) => {
+        const t0 = Math.max(0, Math.floor(Number(p.t) || 0) - 1);
+        let t1 = Math.floor(Number(p.tEnd) || 0) + 1;
+        if (!(t1 > t0 + 2)) t1 = t0 + 14;
+        t1 = Math.min(t1, t0 + 40);
+        const dparts = [
+          { file_data: { mime_type: mime, file_uri: gfile.uri }, video_metadata: { start_offset: `${t0}s`, end_offset: `${t1}s`, fps: 4 } },
+          { text: drawPrompt + "\n\nהפעולה לסרטט (מהמעבר הראשון על המשחק): " + JSON.stringify({ side: p.side, action: p.action, detail: p.detail, players: p.players }).slice(0, 2000) +
+            `\nהקטע שמצורף הוא שניות ${t0}-${t1} של הקובץ.` },
+        ];
+        try {
+          const g = await generate(key, dparts, { json: true });
+          const out = parseJson(g.text);
+          p.diagram = out && out.diagram ? out.diagram : (out && out.steps ? out : null);
+        } catch (e) {
+          console.warn("draw failed", p.action, e && e.message);
+        }
+        done++;
+        await setJob({ status: "drawing", drawn: done, drawTotal: todo.length });
+      };
+      for (let i = 0; i < todo.length; i += 2) await Promise.all(todo.slice(i, i + 2).map(drawOne));   // two at a time
+    }
     await setJob({ status: "done", resultJson: JSON.stringify(json).slice(0, 900000), model: r.model });
     return { json, model: r.model, usage: r.usage, jobId };
   } catch (e) {
