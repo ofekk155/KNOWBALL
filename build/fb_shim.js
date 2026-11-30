@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   window.KB_FIREBASE = true;
+  /* Turn on once the server (Cloud Functions with the Gemini key) is deployed. */
+  var KB_BACKEND = false;
   var firebaseConfig = {
     apiKey: "AIzaSyBk9DQK4yyG8gBR7V2AX-puMvTBjVODa2I",
     authDomain: "knowball-32101.firebaseapp.com",
@@ -106,6 +108,83 @@
     }
   };
 
+  /* ---------- AI through the server (the Gemini key never reaches the browser) ---------- */
+  var fns = null;
+  function callable(name, timeoutMs) {
+    if (!fns) fns = firebase.app().functions("europe-west1");
+    return fns.httpsCallable(name, { timeout: timeoutMs });
+  }
+  function blobToB64(b) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result).split(",")[1] || ""); };
+      r.onerror = rej; r.readAsDataURL(b);
+    });
+  }
+  function aiErr(e) {
+    var m = (e && e.message) || "", c = String((e && e.code) || "").replace("functions/", "");
+    var err = new Error(m || "שגיאה בשרת");
+    err.code = c === "resource-exhausted" ? "rate_limited" : c === "unauthenticated" || c === "permission-denied" ? "permission" : c || "error";
+    return err;
+  }
+  function withAbort(p, signal) {
+    if (!signal) return p;
+    return new Promise(function (res, rej) {
+      if (signal.aborted) { var a = new Error("aborted"); a.name = "AbortError"; rej(a); return; }
+      signal.addEventListener("abort", function () { var a = new Error("aborted"); a.name = "AbortError"; rej(a); }, { once: true });
+      p.then(res, rej);
+    });
+  }
+  function runAi(prompt, opts, json) {
+    opts = opts || {};
+    var imgs = (opts.images || []).slice(0, 16);
+    var p = Promise.all(imgs.map(function (b) {
+      return b && b.type ? blobToB64(b).then(function (d) { return { mime: b.type || "image/jpeg", data: d }; }) : null;
+    })).then(function (images) {
+      return callable("ai", 300000)({ prompt: String(prompt), images: images.filter(Boolean), json: !!json, tier: opts.modelTier || "default" });
+    }).then(function (r) { return json ? r.data.json : { text: r.data.text }; }, function (e) { throw aiErr(e); });
+    return withAbort(p, opts.signal);
+  }
+  var sampleNs = function (prompt, opts) { return runAi(prompt, opts, false); };
+  sampleNs.json = function (prompt, opts) { return runAi(prompt, opts, true); };
+  sampleNs.limits = function () { return Promise.resolve({ images: { maxCount: 16 } }); };
+
+  function makeVideo(uid) {
+    var storage = firebase.storage();
+    return {
+      upload: function (file, onProgress) {
+        var safe = String(file.name || "game.mp4").replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80);
+        var path = "users/" + uid + "/videos/" + Date.now() + "_" + safe;
+        var task = storage.ref(path).put(file, { contentType: file.type || "video/mp4" });
+        var promise = new Promise(function (res, rej) {
+          task.on("state_changed", function (s) { if (onProgress && s.totalBytes) onProgress(s.bytesTransferred / s.totalBytes); }, function (e) {
+            var er = new Error(e && e.code === "storage/canceled" ? "canceled" : "ההעלאה נכשלה. בדוק את החיבור ונסה שוב."); er.code = e && e.code === "storage/canceled" ? "canceled" : "upload"; rej(er);
+          }, function () { task.snapshot.ref.getDownloadURL().then(function (url) { res({ path: path, url: url }); }, rej); });
+        });
+        return { promise: promise, cancel: function () { task.cancel(); } };
+      },
+      analyze: function (o) {
+        return callable("analyzeVideo", 3600000)(o).then(function (r) { return r.data.json; }, function (e) {
+          /* the browser may give up before the server finishes: fall back to the saved job result */
+          return new Promise(function (res, rej) {
+            var tries = 0, ref = fs.doc("users/" + uid + "/videoJobs/" + o.jobId);
+            (function poll() {
+              ref.get().then(function (s) {
+                var d = s.exists ? s.data() : null;
+                if (d && d.status === "done" && d.resultJson) { try { res(JSON.parse(d.resultJson)); } catch (x) { rej(aiErr(e)); } return; }
+                if ((d && d.status === "error") || ++tries > 120) { rej(aiErr(d && d.error ? { message: d.error } : e)); return; }
+                setTimeout(poll, 15000);
+              }, function () { rej(aiErr(e)); });
+            })();
+          });
+        });
+      },
+      watch: function (jobId, cb) {
+        return fs.doc("users/" + uid + "/videoJobs/" + jobId).onSnapshot(function (s) { var d = s.data(); if (d && d.status) cb(d.status); }, function () {});
+      }
+    };
+  }
+
   /* ---------- auth UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var mode = "login"; // login | signup | reset
@@ -191,12 +270,14 @@
       started = true;
       userBar(user);
       var db = makeDb(user.uid);
+      if (KB_BACKEND) window.KB_VIDEO = makeVideo(user.uid);
       var userNs = { id: function () { return Promise.resolve(user.uid); }, canEdit: function () { return ADMIN_UIDS.indexOf(user.uid) !== -1; } };
       window.claude = {
         use: function (n) {
           if (n === "db") return Promise.resolve(db);
           if (n === "user") return Promise.resolve(userNs);
           if (n === "downloads") return Promise.resolve(downloads);
+          if (n === "sample") return Promise.resolve(KB_BACKEND ? sampleNs : null);
           return Promise.resolve(null); /* sample (AI) and assets (video) come in the next stage */
         }
       };

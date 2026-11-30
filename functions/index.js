@@ -1,0 +1,175 @@
+/* KnowBall server: the only place that holds the Gemini API key.
+   - ai:           text / images -> Gemini (used by practice plans, chat, drill import, board drawing)
+   - analyzeVideo: a coach's uploaded game video (in Cloud Storage) -> Gemini Files API -> JSON
+   Both require a signed-in coach with a verified email, and are limited per day. */
+"use strict";
+const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { defineSecret, defineString } = require("firebase-functions/params");
+const { setGlobalOptions } = require("firebase-functions/v2");
+const admin = require("firebase-admin");
+
+admin.initializeApp();
+setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
+
+const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
+const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-3.8-flash" });
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-2.5-flash"];
+const API = "https://generativelanguage.googleapis.com";
+const LIMITS = { ai: 300, video: 8 };            // per coach per day
+const ADMIN_UIDS = ["Yn57zYtYsDdSF2PFT4nNAQJpWJE3"]; // higher limits for the owner
+const MAX_VIDEO_BYTES = 4 * 1024 * 1024 * 1024;  // 4 GB
+
+function requireCoach(req) {
+  const a = req.auth;
+  if (!a) throw new HttpsError("unauthenticated", "צריך להתחבר.");
+  if (!a.token.email_verified) throw new HttpsError("permission-denied", "צריך לאמת את כתובת המייל.");
+  return a.uid;
+}
+
+async function takeQuota(uid, kind) {
+  const day = new Date().toISOString().slice(0, 10);
+  const ref = admin.firestore().doc(`usage/${uid}_${day}`);
+  const limit = LIMITS[kind] * (ADMIN_UIDS.includes(uid) ? 5 : 1);
+  await admin.firestore().runTransaction(async (t) => {
+    const s = await t.get(ref);
+    const n = (s.exists && s.get(kind)) || 0;
+    if (n >= limit) throw new HttpsError("resource-exhausted", "הגעת למכסה היומית. נסה שוב מחר.");
+    t.set(ref, { [kind]: n + 1, uid, day }, { merge: true });
+  });
+}
+
+async function generate(key, parts, { json, system } = {}) {
+  const body = {
+    contents: [{ role: "user", parts }],
+    generationConfig: json ? { responseMimeType: "application/json", temperature: 0.4 } : { temperature: 0.7 },
+  };
+  if (system) body.systemInstruction = { parts: [{ text: system }] };
+  const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
+  let lastErr = null;
+  for (const model of models) {
+    const r = await fetch(`${API}/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify(body),
+    });
+    if (r.status === 404) { lastErr = `model ${model} not found`; continue; }
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      console.error("gemini error", r.status, JSON.stringify(out).slice(0, 500));
+      if (r.status === 429) throw new HttpsError("resource-exhausted", "Gemini עמוס כרגע. נסה שוב בעוד דקה.");
+      throw new HttpsError("internal", "Gemini החזיר שגיאה.");
+    }
+    const text = (((out.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || "").join("");
+    return { text, model, usage: out.usageMetadata || null };
+  }
+  console.error(lastErr);
+  throw new HttpsError("internal", "לא נמצא מודל Gemini זמין.");
+}
+
+function parseJson(text) {
+  try { return JSON.parse(text); } catch (e) {}
+  const m = String(text).match(/[\[{][\s\S]*[\]}]/);
+  if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
+  throw new HttpsError("internal", "התשובה מ-Gemini לא הייתה JSON תקין.");
+}
+
+/* ---------- ai: text and images ---------- */
+exports.ai = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "512MiB" }, async (req) => {
+  const uid = requireCoach(req);
+  const d = req.data || {};
+  const prompt = String(d.prompt || "");
+  if (!prompt || prompt.length > 200000) throw new HttpsError("invalid-argument", "בקשה לא תקינה.");
+  const images = Array.isArray(d.images) ? d.images.slice(0, 16) : [];
+  await takeQuota(uid, "ai");
+  const parts = images
+    .filter((im) => im && typeof im.data === "string" && /^image\//.test(im.mime || ""))
+    .map((im) => ({ inline_data: { mime_type: im.mime, data: im.data } }));
+  parts.push({ text: prompt });
+  const r = await generate(GEMINI_API_KEY.value(), parts, { json: !!d.json, system: d.system ? String(d.system).slice(0, 20000) : undefined });
+  return d.json ? { json: parseJson(r.text), model: r.model } : { text: r.text, model: r.model };
+});
+
+/* ---------- analyzeVideo: Storage -> Gemini Files API -> JSON ---------- */
+async function uploadToGemini(key, bucketFile, mime, size, displayName) {
+  const start = await fetch(`${API}/upload/v1beta/files`, {
+    method: "POST",
+    headers: {
+      "x-goog-api-key": key,
+      "X-Goog-Upload-Protocol": "resumable",
+      "X-Goog-Upload-Command": "start",
+      "X-Goog-Upload-Header-Content-Length": String(size),
+      "X-Goog-Upload-Header-Content-Type": mime,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ file: { display_name: displayName } }),
+  });
+  const url = start.headers.get("x-goog-upload-url");
+  if (!start.ok || !url) throw new HttpsError("internal", "ההעלאה ל-Gemini נכשלה (start).");
+  const up = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Length": String(size), "X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize" },
+    body: bucketFile.createReadStream(),
+    duplex: "half",
+  });
+  const info = await up.json().catch(() => ({}));
+  if (!up.ok || !info.file) throw new HttpsError("internal", "ההעלאה ל-Gemini נכשלה.");
+  let f = info.file;
+  for (let i = 0; i < 120 && f.state === "PROCESSING"; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    const g = await fetch(`${API}/v1beta/${f.name}`, { headers: { "x-goog-api-key": key } });
+    f = await g.json();
+  }
+  if (f.state !== "ACTIVE") throw new HttpsError("internal", "Gemini לא הצליח לעבד את הסרטון.");
+  return f;
+}
+
+exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600, memory: "1GiB" }, async (req) => {
+  const uid = requireCoach(req);
+  const d = req.data || {};
+  const path = String(d.path || "");
+  if (!path.startsWith(`users/${uid}/videos/`)) throw new HttpsError("permission-denied", "אין גישה לסרטון הזה.");
+  const prompt = String(d.prompt || "");
+  if (!prompt || prompt.length > 100000) throw new HttpsError("invalid-argument", "בקשה לא תקינה.");
+  const file = admin.storage().bucket().file(path);
+  const [exists] = await file.exists();
+  if (!exists) throw new HttpsError("not-found", "הסרטון לא נמצא.");
+  const [meta] = await file.getMetadata();
+  const size = Number(meta.size || 0), mime = meta.contentType || "video/mp4";
+  if (!size || size > MAX_VIDEO_BYTES || !/^video\//.test(mime)) throw new HttpsError("invalid-argument", "הקובץ לא נתמך.");
+  await takeQuota(uid, "video");
+
+  /* progress + result are also written to Firestore, so the page can recover if the connection drops */
+  const jobId = String(d.jobId || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60) || String(Date.now());
+  const job = admin.firestore().doc(`users/${uid}/videoJobs/${jobId}`);
+  const setJob = (o) => job.set(Object.assign({ updatedAt: Date.now(), path }, o), { merge: true }).catch(() => {});
+  await setJob({ status: "uploading" });
+
+  const key = GEMINI_API_KEY.value();
+  let gfile = null;
+  try {
+    gfile = await uploadToGemini(key, file, mime, size, path.split("/").pop());
+    await setJob({ status: "analyzing" });
+    const ranges = Array.isArray(d.ranges) ? d.ranges.slice(0, 12) : [];
+    const fps = Math.min(Math.max(Number(d.fps) || 1, 0.5), 5);
+    const parts = [];
+    if (ranges.length) {
+      ranges.forEach((r) => {
+        const s = Math.max(0, Math.floor(Number(r.start) || 0)), e = Math.floor(Number(r.end) || 0);
+        if (e > s) parts.push({ file_data: { mime_type: mime, file_uri: gfile.uri }, video_metadata: { start_offset: `${s}s`, end_offset: `${e}s`, fps } });
+      });
+    }
+    if (!parts.length) parts.push({ file_data: { mime_type: mime, file_uri: gfile.uri }, video_metadata: { fps } });
+    parts.push({ text: prompt });
+    const r = await generate(key, parts, { json: true });
+    const json = parseJson(r.text);
+    await setJob({ status: "done", resultJson: JSON.stringify(json).slice(0, 900000), model: r.model });
+    return { json, model: r.model, usage: r.usage, jobId };
+  } catch (e) {
+    await setJob({ status: "error", error: (e && e.message) || "error" });
+    throw e;
+  } finally {
+    if (gfile && gfile.name) {
+      fetch(`${API}/v1beta/${gfile.name}`, { method: "DELETE", headers: { "x-goog-api-key": key } }).catch(() => {});
+    }
+  }
+});

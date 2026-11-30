@@ -293,6 +293,8 @@ footer { color: var(--muted); font-size: .82rem; }
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-functions-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
 <style>
   #kbAuth { position: fixed; inset: 0; z-index: 9999; background: var(--bg, #f6f3ec); display: flex; align-items: center; justify-content: center; padding: 16px; }
   #kbAuth[hidden] { display: none; }
@@ -317,6 +319,8 @@ footer { color: var(--muted); font-size: .82rem; }
 (function () {
   "use strict";
   window.KB_FIREBASE = true;
+  /* Turn on once the server (Cloud Functions with the Gemini key) is deployed. */
+  var KB_BACKEND = false;
   var firebaseConfig = {
     apiKey: "AIzaSyBk9DQK4yyG8gBR7V2AX-puMvTBjVODa2I",
     authDomain: "knowball-32101.firebaseapp.com",
@@ -421,6 +425,83 @@ footer { color: var(--muted); font-size: .82rem; }
     }
   };
 
+  /* ---------- AI through the server (the Gemini key never reaches the browser) ---------- */
+  var fns = null;
+  function callable(name, timeoutMs) {
+    if (!fns) fns = firebase.app().functions("europe-west1");
+    return fns.httpsCallable(name, { timeout: timeoutMs });
+  }
+  function blobToB64(b) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result).split(",")[1] || ""); };
+      r.onerror = rej; r.readAsDataURL(b);
+    });
+  }
+  function aiErr(e) {
+    var m = (e && e.message) || "", c = String((e && e.code) || "").replace("functions/", "");
+    var err = new Error(m || "שגיאה בשרת");
+    err.code = c === "resource-exhausted" ? "rate_limited" : c === "unauthenticated" || c === "permission-denied" ? "permission" : c || "error";
+    return err;
+  }
+  function withAbort(p, signal) {
+    if (!signal) return p;
+    return new Promise(function (res, rej) {
+      if (signal.aborted) { var a = new Error("aborted"); a.name = "AbortError"; rej(a); return; }
+      signal.addEventListener("abort", function () { var a = new Error("aborted"); a.name = "AbortError"; rej(a); }, { once: true });
+      p.then(res, rej);
+    });
+  }
+  function runAi(prompt, opts, json) {
+    opts = opts || {};
+    var imgs = (opts.images || []).slice(0, 16);
+    var p = Promise.all(imgs.map(function (b) {
+      return b && b.type ? blobToB64(b).then(function (d) { return { mime: b.type || "image/jpeg", data: d }; }) : null;
+    })).then(function (images) {
+      return callable("ai", 300000)({ prompt: String(prompt), images: images.filter(Boolean), json: !!json, tier: opts.modelTier || "default" });
+    }).then(function (r) { return json ? r.data.json : { text: r.data.text }; }, function (e) { throw aiErr(e); });
+    return withAbort(p, opts.signal);
+  }
+  var sampleNs = function (prompt, opts) { return runAi(prompt, opts, false); };
+  sampleNs.json = function (prompt, opts) { return runAi(prompt, opts, true); };
+  sampleNs.limits = function () { return Promise.resolve({ images: { maxCount: 16 } }); };
+
+  function makeVideo(uid) {
+    var storage = firebase.storage();
+    return {
+      upload: function (file, onProgress) {
+        var safe = String(file.name || "game.mp4").replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80);
+        var path = "users/" + uid + "/videos/" + Date.now() + "_" + safe;
+        var task = storage.ref(path).put(file, { contentType: file.type || "video/mp4" });
+        var promise = new Promise(function (res, rej) {
+          task.on("state_changed", function (s) { if (onProgress && s.totalBytes) onProgress(s.bytesTransferred / s.totalBytes); }, function (e) {
+            var er = new Error(e && e.code === "storage/canceled" ? "canceled" : "ההעלאה נכשלה. בדוק את החיבור ונסה שוב."); er.code = e && e.code === "storage/canceled" ? "canceled" : "upload"; rej(er);
+          }, function () { task.snapshot.ref.getDownloadURL().then(function (url) { res({ path: path, url: url }); }, rej); });
+        });
+        return { promise: promise, cancel: function () { task.cancel(); } };
+      },
+      analyze: function (o) {
+        return callable("analyzeVideo", 3600000)(o).then(function (r) { return r.data.json; }, function (e) {
+          /* the browser may give up before the server finishes: fall back to the saved job result */
+          return new Promise(function (res, rej) {
+            var tries = 0, ref = fs.doc("users/" + uid + "/videoJobs/" + o.jobId);
+            (function poll() {
+              ref.get().then(function (s) {
+                var d = s.exists ? s.data() : null;
+                if (d && d.status === "done" && d.resultJson) { try { res(JSON.parse(d.resultJson)); } catch (x) { rej(aiErr(e)); } return; }
+                if ((d && d.status === "error") || ++tries > 120) { rej(aiErr(d && d.error ? { message: d.error } : e)); return; }
+                setTimeout(poll, 15000);
+              }, function () { rej(aiErr(e)); });
+            })();
+          });
+        });
+      },
+      watch: function (jobId, cb) {
+        return fs.doc("users/" + uid + "/videoJobs/" + jobId).onSnapshot(function (s) { var d = s.data(); if (d && d.status) cb(d.status); }, function () {});
+      }
+    };
+  }
+
   /* ---------- auth UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var mode = "login"; // login | signup | reset
@@ -506,12 +587,14 @@ footer { color: var(--muted); font-size: .82rem; }
       started = true;
       userBar(user);
       var db = makeDb(user.uid);
+      if (KB_BACKEND) window.KB_VIDEO = makeVideo(user.uid);
       var userNs = { id: function () { return Promise.resolve(user.uid); }, canEdit: function () { return ADMIN_UIDS.indexOf(user.uid) !== -1; } };
       window.claude = {
         use: function (n) {
           if (n === "db") return Promise.resolve(db);
           if (n === "user") return Promise.resolve(userNs);
           if (n === "downloads") return Promise.resolve(downloads);
+          if (n === "sample") return Promise.resolve(KB_BACKEND ? sampleNs : null);
           return Promise.resolve(null); /* sample (AI) and assets (video) come in the next stage */
         }
       };
@@ -670,7 +753,22 @@ footer { color: var(--muted); font-size: .82rem; }
 
   <!-- GAME PLAN -->
   <section class="panel" id="panel-scout" role="tabpanel">
-    <form class="card" id="scoutForm">
+    <div class="side-stack" style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+    <div class="card side" id="vsCard" hidden style="position:static;">
+      <h2>ניתוח משחק מלא מסרטון <span class="tag">Gemini</span></h2>
+      <p class="hint" style="margin-top:0;">מעלים משחק שלם (עד 4GB). Gemini צופה בסרטון עם הסאונד, מזהה את הפעולות של היריב לפי זמן, משווה לספרייה ומסרטט. שם היריב, צבע החולצות וכיוון ההתקפה נלקחים מהטופס למעלה.</p>
+      <label for="vsFile">סרטון המשחק <input id="vsFile" type="file" accept="video/*"></label>
+      <div class="hint" id="vsInfo"></div>
+      <video id="vsPreview" controls playsinline preload="metadata" hidden style="width:100%; max-height:280px; margin:6px 0; background:#000; border-radius:8px;"></video>
+      <label for="vsRanges">רק קטעים מסוימים <span class="hint">(לא חובה. למשל 12:30-14:00, 31:10-33:00 – מהיר וזול יותר)</span>
+        <textarea id="vsRanges" rows="2" placeholder="12:30-14:00, 31:10-33:00"></textarea></label>
+      <div class="actions" style="margin-top:4px;"><button class="btn ghost small" type="button" id="vsMark">סמן התחלה/סוף מהנקודה בסרטון</button></div>
+      <label for="vsFocus">על מה להסתכל <select id="vsFocus"><option value="offense">ההתקפה שלהם</option><option value="defense">ההגנה שלהם</option><option value="both">שניהם</option></select></label>
+      <div class="actions"><button class="btn" type="button" id="vsGo">העלה ונתח</button><button class="btn ghost" type="button" id="vsStop" hidden>בטל העלאה</button></div>
+      <progress id="vsBar" max="1" value="0" hidden style="width:100%;"></progress>
+      <div id="vsStatus" class="hint" aria-live="polite"></div>
+    </div>
+    <form class="card" id="scoutForm" style="position:static;">
       <h2>סקאוט יריב מקטעים</h2>
       <p class="hint" style="margin-top:0;">מעלים קטעים קצרים של היריב (5–20 שניות לכל פעולה). העוזר נותן לכל פעולה שם (מהספרייה, עם המקור, או השם המקובל אצל מאמנים) ומסרטט אותה ב-X&amp;O עם אנימציה. הוא רואה כמה רגעים מכל קטע, לא משחק שלם.</p>
       <label for="sc-opp">שם היריב
@@ -697,6 +795,7 @@ footer { color: var(--muted); font-size: .82rem; }
       </div>
       <div id="savedScouts" style="margin-top:10px;"></div>
     </form>
+    </div>
     <div id="scoutOut" aria-live="polite"></div>
   </section>
   <section class="panel" id="panel-game" role="tabpanel">
@@ -1780,6 +1879,86 @@ footer { color: var(--muted); font-size: .82rem; }
     }).then(function () { btn.disabled = false; $("scoutStop").hidden = true; scoutAbort = null; });
   });
   $("scoutStop").addEventListener("click", function () { if (scoutAbort) scoutAbort.abort(); });
+  /* ---------- full-game video scout (website only: Firebase Storage + Gemini on the server) ---------- */
+  var VS = null, vsFile = null, vsBusy = false, vsCancel = null;
+  function fmtT(t) { t = Math.max(0, Math.round(+t || 0)); var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+  function parseT(x) { var p = String(x).trim().split(":").map(Number); if (p.some(isNaN)) return NaN; return p.reduce(function (a, b) { return a * 60 + b; }, 0); }
+  function parseRanges(txt) {
+    return String(txt || "").split(/[,\n;]+/).map(function (r) {
+      var m = r.split(/\s*[-–]\s*/); if (m.length !== 2) return null;
+      var s = parseT(m[0]), e = parseT(m[1]); return isNaN(s) || isNaN(e) || e <= s ? null : { start: s, end: e };
+    }).filter(Boolean);
+  }
+  function vsMsg(t, err) { var el = $("vsStatus"); el.textContent = t || ""; el.className = err ? "error" : "hint"; }
+  function vsInit() {
+    VS = window.KB_VIDEO || null;
+    if (!VS || !$("vsCard").hidden) return;
+    $("vsCard").hidden = false;
+    $("vsFile").addEventListener("change", function (e) {
+      vsFile = e.target.files && e.target.files[0] || null;
+      $("vsInfo").textContent = vsFile ? vsFile.name + " · " + (vsFile.size / 1048576).toFixed(0) + " MB" : "";
+      if (vsFile) { var v = $("vsPreview"); v.src = URL.createObjectURL(vsFile); v.hidden = false; }
+    });
+    $("vsMark").addEventListener("click", function () {
+      var v = $("vsPreview"); if (v.hidden) return;
+      var box = $("vsRanges"), t = fmtT(v.currentTime), cur = box.value.trim();
+      var last = cur.split(/[,\n]+/).pop() || "";
+      box.value = /[-–]\s*$/.test(last) ? cur + " " + t : (cur ? cur + ", " : "") + t + " -";
+    });
+    $("vsStop").addEventListener("click", function () { if (vsCancel) vsCancel(); });
+    $("vsGo").addEventListener("click", function () {
+      if (vsBusy) return;
+      if (!vsFile) { toast("בחר קובץ וידאו"); return; }
+      if (!/^video\//.test(vsFile.type || "video/mp4")) { toast("זה לא קובץ וידאו"); return; }
+      var ranges = parseRanges($("vsRanges").value);
+      if ($("vsRanges").value.trim() && !ranges.length) { toast("לא הבנתי את קטעי הזמן. כתוב למשל 12:30-14:00, 31:10-33:00"); return; }
+      var opp = $("sc-opp").value.trim() || "היריב", notes = $("sc-notes").value.trim(), focus = $("vsFocus").value;
+      vsBusy = true; $("vsGo").disabled = true; $("vsStop").hidden = false; $("vsBar").hidden = false; $("vsBar").value = 0;
+      vsMsg("מעלה את הסרטון…");
+      var up = VS.upload(vsFile, function (p) { $("vsBar").value = p; vsMsg("מעלה את הסרטון… " + Math.round(p * 100) + "%"); });
+      vsCancel = up.cancel;
+      var video = null;
+      up.promise.then(function (u) {
+        video = u; vsCancel = null; $("vsBar").hidden = true;
+        var focusTxt = focus === "offense" ? "ההתקפה של היריב" : focus === "defense" ? "ההגנה של היריב" : "ההתקפה וההגנה של היריב";
+        var prompt = SYSTEM + "\n\nאתה עוזר סקאוטינג. מצורף סרטון של משחק" + (ranges.length ? " (רק הקטעים שהמאמן סימן)" : "") + ". המשימה: לעבור על " + focusTxt + " לפי סדר הזמן, ולזהות כל פעולה." +
+          clipContext({}) +
+          "\n\nרשימת הפעולות בספרייה. בחר ref רק אם המבנה באמת תואם (מערך פתיחה, חסימות, יציאות), לא רק דומה:\n" + libPlaysText() +
+          "\n\nשם הפעולה (action): אם יש ref, השם מהספרייה. אם אין, השם המקובל אצל מאמנים, באנגלית כפי שהוא מוכר (למשל Horns Flare, Spain PnR, Zipper, Floppy, Chicago, Ram). בשדה nameWhy כתוב אילו סימנים בסרטון מתאימים לשם. אם אין שם מוכר, כתוב תיאור קצר ואל תמציא שם." +
+          "\nתאר רק מה שנראה. מספרי חולצות רק אם רואים אותם. confidence=high רק אם רואים את כל השחקנים ואת כל שלבי הפעולה." +
+          "\nt = הזמן בשניות מתחילת הקובץ המלא שבו הפעולה מתחילה (גם כשנשלחו רק קטעים)." +
+          "\nעד 40 פעולות. לפעם הראשונה של כל פעולה שונה (עד 10) הוסף diagram של מה שקרה (עד 5 שלבים, היריב team=O עם id 1-5, 1 = מי שמביא את הכדור). לשאר diagram=null.\n" + DIAGRAM_SPEC +
+          '\n\nהחזר JSON בלבד: {"plays":[{"t":0,"side":"offense|defense|transition|other","ref":"","action":"שם הפעולה","nameWhy":"","confidence":"high|medium|low","players":["#5: מה הוא עשה"],"result":"נקודות|החטאה|איבוד|עבירה|לא רואים","detail":"משפט-שניים","uncertain":"","diagram":null}]}';
+        vsMsg("Gemini צופה בסרטון. במשחק שלם זה יכול לקחת כמה דקות – אפשר להשאיר את הדף פתוח ולהמשיך לעבוד בטאבים אחרים.");
+        var jobId = "j" + Date.now();
+        var stopWatch = VS.watch(jobId, function (st) {
+          if (st === "uploading") vsMsg("מעביר את הסרטון ל-Gemini…");
+          else if (st === "analyzing") vsMsg("Gemini מנתח את המשחק…");
+        });
+        return VS.analyze({ path: u.path, prompt: prompt, ranges: ranges, fps: ranges.length ? 3 : 1, jobId: jobId }).then(function (r) { stopWatch(); return r; }, function (e) { stopWatch(); throw e; });
+      }).then(function (res) {
+        var plays = (res && res.plays) || [];
+        if (!plays.length) throw new Error("לא זוהו פעולות בסרטון. נסה לסמן קטעים קצרים יותר או לכתוב את צבע החולצות.");
+        var results = plays.map(function (p, i) {
+          var r = p || {};
+          if (r.ref) r.ref = "L:" + String(r.ref).replace(/^\{?L:|\}$/g, "");
+          if (r.ref && !srcItem(r.ref)) r.ref = "";
+          r.clip = i + 1; r.cid = "v" + i; r.t = +r.t || 0;
+          r.diagram = r.diagram ? cleanDiagram(r.diagram) : null;
+          return r;
+        });
+        vsMsg("כותב דוח סקאוט…");
+        return buildScoutReport(opp, notes, results);
+      }).then(function (rep) {
+        rep.video = { url: video.url, path: video.path, name: vsFile.name };
+        renderScout(rep, false); vsMsg("הניתוח הסתיים ✓");
+        $("scoutOut").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, function (err) {
+        vsMsg(err && err.code === "canceled" ? "ההעלאה בוטלה." : (err && err.message) || aiError(err), true);
+      }).then(function () { vsBusy = false; vsCancel = null; $("vsGo").disabled = false; $("vsStop").hidden = true; $("vsBar").hidden = true; });
+    });
+  }
+
   function cleanDiagram(dg) {
     if (!dg || !Array.isArray(dg.steps)) return null;
     var full = dg.court === "full", H = full ? 94 : 47, types = { cut: 1, pass: 1, dribble: 1, screen: 1, shot: 1, handoff: 1 };
@@ -1860,12 +2039,14 @@ footer { color: var(--muted); font-size: .82rem; }
     });
     return out;
   }
+  function seekBtn(r, c) { return r.video && r.video.url && c.t != null ? '<button type="button" class="btn ghost small no-export" data-seek="' + (+c.t || 0) + '">▶ ' + fmtT(c.t) + "</button> " : ""; }
   function renderScout(r, saved) {
     scoutReport = r;
     var a = r.ai || {};
     var html = '<div class="sheet-head"><div><span class="tag">סקאוט</span><h2>' + esc(r.opp) + '</h2><p class="meta">' + esc(a.summary || "") + "</p></div>" +
       '<div class="actions no-export">' + (db ? '<button class="btn small' + (saved ? " done" : "") + '" type="button" id="scSave"' + (saved ? " disabled" : "") + ">" + (saved ? "נשמר ✓" : "שמור סקאוט") + "</button>" : "") +
       '<button class="btn ghost small" type="button" id="copyScout">העתק כטקסט</button>' + shareButtons("shScout") + "</div></div>";
+    if (r.video && r.video.url) html += '<video id="scVideo" controls playsinline preload="metadata" src="' + esc(r.video.url) + '" style="width:100%; max-height:360px; background:#000; border-radius:8px; margin:6px 0;"></video>';
     html += '<div class="actions no-export" style="margin:8px 0;"><button class="btn small" type="button" id="scToGame">בנה תוכנית משחק מהסקאוט</button>' +
       '<button class="btn ghost small" type="button" id="scToWeek">בנה שבוע הכנה</button>' +
       (scoutItems(r).length ? '<button class="btn ghost small" type="button" id="scCards">הורד כרטיסי קבוצת הדמיה</button>' : "") + "</div>";
@@ -1882,7 +2063,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var drawn = (r.clips || []).filter(function (c) { return c.diagram; });
     if (drawn.length) html += '<div class="sec"><h3>הקטעים בסרטוט X&amp;O</h3>' + drawn.map(function (c) {
       var lib = c.ref ? srcItem(c.ref) : null;
-      return '<div class="clip-dg"><div class="clip-dg-head"><b>קטע ' + c.clip + ": " + esc((lib && lib.name) || c.action || "לא זוהה") + "</b>" +
+      return '<div class="clip-dg"><div class="clip-dg-head">' + seekBtn(r, c) + '<b>קטע ' + c.clip + ": " + esc((lib && lib.name) || c.action || "לא זוהה") + "</b>" +
         (c.confidence ? ' <span class="hint">(ביטחון: ' + esc({ high: "גבוה", medium: "בינוני", low: "נמוך" }[c.confidence] || c.confidence) + ")</span>" : "") +
         (lib ? ' <span class="tag play">בספרייה</span>' + itemLink(c.ref) : (c.action ? ' <a class="hint" href="' + esc(ytSearch(c.action)) + '" target="_blank" rel="noopener">חפש את השם ביוטיוב ↗</a>' : "")) + "</div>" +
         (c.nameWhy && !lib ? '<p class="hint" style="margin:4px 0;">למה השם: ' + esc(c.nameWhy) + "</p>" : "") +
@@ -1892,10 +2073,13 @@ footer { color: var(--muted); font-size: .82rem; }
         '<button type="button" class="btn ghost small" data-cboard="' + c.clip + '">פתח בלוח X&amp;O (לתיקון ושמירה לבנק)</button></div></div>';
     }).join("") + '<p class="hint">הסרטוט הוא מה שהעוזר הבין מכמה רגעים בקטע. אפשר לגרור שחקנים בלוח X&amp;O ולתקן כיתובים לפני ששומרים.</p></div>';
     if ((r.clips || []).length) html += '<details class="sec"><summary>פירוט לפי קטע</summary><ul>' + r.clips.map(function (c) {
-      return "<li><b>קטע " + c.clip + ":</b> " + esc(c.action || "לא זוהה") + (c.confidence ? ' <span class="hint">(ביטחון: ' + esc({ high: "גבוה", medium: "בינוני", low: "נמוך" }[c.confidence] || c.confidence) + ")</span>" : "") +
+      return "<li>" + seekBtn(r, c) + "<b>קטע " + c.clip + ":</b> " + esc(c.action || "לא זוהה") + (c.confidence ? ' <span class="hint">(ביטחון: ' + esc({ high: "גבוה", medium: "בינוני", low: "נמוך" }[c.confidence] || c.confidence) + ")</span>" : "") +
         " – " + esc(c.detail || "") + (c.uncertain ? '<br><span class="hint">לא ברור: ' + esc(c.uncertain) + "</span>" : "") + "</li>";
     }).join("") + "</ul></details>";
     $("scoutOut").innerHTML = html;
+    $("scoutOut").querySelectorAll("[data-seek]").forEach(function (b) {
+      b.addEventListener("click", function () { var v = $("scVideo"); if (!v) return; v.currentTime = +b.dataset.seek; v.play().catch(function () {}); v.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    });
     $("copyScout").addEventListener("click", function (e) { copyText(scoutToText(r), e.currentTarget); });
     $("scoutOut").querySelectorAll("[data-crerun]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -3604,6 +3788,7 @@ footer { color: var(--muted); font-size: .82rem; }
   (function connect() {
     if (window.claude && typeof window.claude.use === "function") {
       window.claude.use("sample").then(function (s) {
+        try { vsInit(); } catch (e) {}
         sample = s; setAi(!!s);
         if (s && typeof s.limits === "function") {
           s.limits().then(function (l) { imagesOk = !!(l && l.images); if (imagesOk && l.images.maxCount) maxImages = Math.max(1, l.images.maxCount); if (typeof syncFrames === "function") syncFrames(); $("b-imgHint").textContent = imagesOk ? "" : "בתצוגה הזו העוזר לא יכול לראות תמונות. כתוב תיאור במילים."; }, function () {});
