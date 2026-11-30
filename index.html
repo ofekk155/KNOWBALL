@@ -255,17 +255,19 @@ details.box[open] summary { margin-bottom: 10px; }
 /* X&O board */
 .court-svg { width: 100%; height: auto; display: block; }
 .court-svg .fl { fill: var(--bg); }
-.court-svg .ln { fill: none; stroke: var(--muted); stroke-width: .28; }
-.court-svg .rim { fill: none; stroke: var(--accent); stroke-width: .35; }
-.court-svg .off circle { fill: var(--surface); stroke: var(--ink); stroke-width: .32; }
-.court-svg .off text, .court-svg .coach text { fill: var(--ink); font: 700 1.9px var(--font-body); text-anchor: middle; dominant-baseline: central; }
-.court-svg .def line { stroke: var(--accent); stroke-width: .45; stroke-linecap: round; }
-.court-svg .def text { fill: var(--accent); font: 700 1.3px var(--font-body); text-anchor: middle; dominant-baseline: central; }
+.court-svg .ln { fill: none; stroke: var(--muted); stroke-width: .34; }
+.court-svg .rim { fill: none; stroke: var(--accent); stroke-width: .45; }
+.court-svg .off circle { fill: var(--surface); stroke: var(--ink); stroke-width: .42; }
+.court-svg .off text, .court-svg .coach text { fill: var(--ink); font: 800 2.3px var(--font-body); text-anchor: middle; dominant-baseline: central; }
+.court-svg .def line { stroke: var(--accent); stroke-width: .6; stroke-linecap: round; }
+.court-svg .def text { fill: var(--accent); font: 800 1.6px var(--font-body); text-anchor: middle; dominant-baseline: central; }
 .court-svg .coach rect { fill: var(--soft); stroke: var(--ink); stroke-width: .3; }
-.court-svg .ballmk { fill: var(--accent); stroke: var(--ink); stroke-width: .15; }
+.court-svg .ballmk { fill: var(--accent); stroke: var(--ink); stroke-width: .2; }
 .court-svg .cone { fill: #e0a526; stroke: var(--ink); stroke-width: .12; }
-.court-svg .act { fill: none; stroke: var(--ink); stroke-width: .32; stroke-linecap: round; stroke-linejoin: round; }
-.court-svg .act.pass { stroke-dasharray: 1.1 .7; }
+.court-svg .act { fill: none; stroke: var(--ink); stroke-width: .42; stroke-linecap: round; stroke-linejoin: round; }
+.court-svg .act.bar { stroke-width: .62; }
+.court-svg .act.hand { stroke-width: .42; }
+.court-svg .act.pass { stroke-dasharray: 1.2 .75; }
 .court-svg .act.shot { stroke-dasharray: .2 .6; stroke: var(--accent); }
 .court-svg .arrowhead { fill: var(--ink); }
 .court-svg .arrowhead.shot { fill: var(--accent); }
@@ -1959,15 +1961,56 @@ footer { color: var(--muted); font-size: .82rem; }
     });
   }
 
+  /* AI drawings often "teleport" players between steps, drop players who did not move, or lose the ball.
+     fixFlow makes every step start exactly where the previous one ended. Used only on fresh AI output. */
+  function fixFlow(dg) {
+    if (!dg || !Array.isArray(dg.steps)) return dg;
+    var H = dg.court === "full" ? 94 : 47;
+    function pt(q) { return Array.isArray(q) ? [Math.max(0, Math.min(50, +q[0] || 0)), Math.max(-2, Math.min(H, +q[1] || 0))] : null; }
+    dg.steps.forEach(function (st) {
+      st.players = (st.players || []).filter(function (p) { return p && p.id != null; });
+      st.players.forEach(function (p) { p.id = String(p.id); p.x = Math.max(0, Math.min(50, +p.x || 0)); p.y = Math.max(-2, Math.min(H, +p.y || 0)); });
+      st.actions = (st.actions || []).filter(function (a) { return a && a.from != null; }).map(function (a) {
+        a.from = String(a.from); if (a.to != null) a.to = String(a.to);
+        if (Array.isArray(a.path)) a.path = a.path.map(pt).filter(Boolean);
+        return a;
+      });
+      // one ball per step
+      var hold = st.players.filter(function (p) { return p.ball; });
+      if (hold.length > 1) hold.slice(1).forEach(function (p) { p.ball = false; });
+    });
+    for (var i = 1; i < dg.steps.length; i++) {
+      var prevEnd = endPositions(dg.steps[i - 1]), st = dg.steps[i], byId = {};
+      st.players.forEach(function (p) { byId[p.id] = p; });
+      var shot = (dg.steps[i - 1].actions || []).some(function (a) { return a.type === "shot"; });
+      prevEnd.forEach(function (q) {
+        var p = byId[String(q.id)];
+        if (!p) { st.players.push({ id: String(q.id), team: q.team, label: q.label, x: q.x, y: q.y, ball: false }); return; }   // nobody disappears
+        var d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d > 2.5) {   // teleport: start where the previous step ended
+          p.x = q.x; p.y = q.y;
+        }
+      });
+      // the ball stays with whoever had it at the end of the previous step (unless it was shot)
+      var had = prevEnd.filter(function (q) { return q.ball; })[0];
+      if (had && !shot && byId[String(had.id)] !== undefined) {
+        st.players.forEach(function (p) { p.ball = p.id === String(had.id); });
+      } else if (had && !shot && !st.players.some(function (p) { return p.ball; })) {
+        st.players.forEach(function (p) { if (p.id === String(had.id)) p.ball = true; });
+      }
+      st.actions = st.actions.filter(function (a) { return byId[a.from] || st.players.some(function (p) { return p.id === a.from; }); });
+    }
+    return dg;
+  }
   function cleanDiagram(dg) {
     if (!dg || !Array.isArray(dg.steps)) return null;
     var full = dg.court === "full", H = full ? 94 : 47, types = { cut: 1, pass: 1, dribble: 1, screen: 1, shot: 1, handoff: 1 };
     function num(v, lo, hi) { v = Number(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null; }
-    function pt(q) { if (!Array.isArray(q)) return null; var x = num(q[0], 0, 50), y = num(q[1], 0, H); return x === null || y === null ? null : [x, y]; }
+    function pt(q) { if (!Array.isArray(q)) return null; var x = num(q[0], 0, 50), y = num(q[1], -2, H); return x === null || y === null ? null : [x, y]; }
     var steps = dg.steps.slice(0, 6).map(function (st) {
       if (!st) return null;
       var seen = {}, ps = (st.players || []).map(function (p) {
-        if (!p || p.id == null) return null; var id = String(p.id).slice(0, 4), x = num(p.x, 0, 50), y = num(p.y, 0, H);
+        if (!p || p.id == null) return null; var id = String(p.id).slice(0, 4), x = num(p.x, 0, 50), y = num(p.y, -2, H);
         if (seen[id] || x === null || y === null) return null; seen[id] = 1;
         return { id: id, team: p.team === "X" || p.team === "C" ? p.team : "O", x: x, y: y, ball: !!p.ball };
       }).filter(Boolean).slice(0, 12);
@@ -1982,7 +2025,7 @@ footer { color: var(--muted); font-size: .82rem; }
       }).filter(Boolean).slice(0, 8);
       return { caption: String(st.caption || "").slice(0, 300), players: ps, actions: acts };
     }).filter(Boolean);
-    return steps.length ? { court: full ? "full" : "half", steps: steps } : null;
+    return steps.length ? fixFlow({ court: full ? "full" : "half", steps: steps }) : null;
   }
   function aggregate(results) {
     var acts = {}, ppl = {};
@@ -2909,7 +2952,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var cur = {};
     Object.keys(plan.pos).forEach(function (k) { cur[k] = plan.moves[k] ? animPolyAt(plan.moves[k], mv) : plan.pos[k]; });
     var ball = null, holder = plan.holder, n = plan.passes.length;
-    if (holder && cur[holder]) ball = { x: cur[holder].x + 1.5, y: cur[holder].y - 1.4 };
+    if (holder && cur[holder]) ball = { x: cur[holder].x + 1.75, y: cur[holder].y - 1.65 };
     if (n && pq > 0) {
       var idx = Math.min(n - 1, Math.floor(pq * n)), local = pq * n - idx;
       for (var i = 0; i < idx; i++) if (plan.passes[i].to) holder = plan.passes[i].to;
@@ -2923,7 +2966,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var frame = { players: (st.players || []).map(function (p) { var c = cur[String(p.id)] || p; return { id: p.id, team: p.team, label: p.label, x: c.x, y: c.y, ball: false }; }), actions: [], cones: st.cones || [] };
     var svg = courtSVG({ court: dg.court, steps: [frame] }, 0, false);
     if (me) svg = svg.split('<g data-pid="' + esc(me) + '">').join('<g data-pid="' + esc(me) + '" class="anim-me">');
-    if (ball) svg = svg.replace(/<\/svg>$/, '<circle class="ballmk anim-ball" cx="' + ball.x.toFixed(2) + '" cy="' + ball.y.toFixed(2) + '" r=".85"/></svg>');
+    if (ball) svg = svg.replace(/<\/svg>$/, '<circle class="ballmk anim-ball" cx="' + ball.x.toFixed(2) + '" cy="' + ball.y.toFixed(2) + '" r=".95"/></svg>');
     return svg;
   }
   function makeAnimator(root, dg, opts) {
@@ -3015,6 +3058,12 @@ footer { color: var(--muted); font-size: .82rem; }
     }
     return "M" + out.map(function (p) { return p.x.toFixed(2) + " " + p.y.toFixed(2); }).join(" L");
   }
+  function trimStart(pts, by) {
+    var a = pts[0], b = pts[1], L = Math.hypot(b.x - a.x, b.y - a.y);
+    if (L <= by * 1.5) return pts;
+    var c = pts.slice(); c[0] = P(a.x + (b.x - a.x) / L * by, a.y + (b.y - a.y) / L * by);
+    return c;
+  }
   function trimEnd(pts, by) {
     var a = pts[pts.length - 2], b = pts[pts.length - 1], L = Math.hypot(b.x - a.x, b.y - a.y);
     if (L <= by) return pts;
@@ -3026,7 +3075,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var st = (dg.steps || [])[si] || { players: [], actions: [] };
     var pos = {};
     (st.players || []).forEach(function (p) { pos[String(p.id)] = P(p.x, p.y); });
-    var s = '<svg class="court-svg' + (editable ? " editable" : "") + '" data-step="' + si + '" viewBox="-2 -2 54 ' + (H + 4) + '" role="img" aria-label="סרטוט שלב ' + (si + 1) + '">' +
+    var s = '<svg class="court-svg' + (editable ? " editable" : "") + '" data-step="' + si + '" viewBox="-3 -3 56 ' + (H + 6) + '" role="img" aria-label="סרטוט שלב ' + (si + 1) + '">' +
       '<defs><marker id="' + id + 'a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10z"/></marker>' +
       '<marker id="' + id + 's" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arrowhead shot" d="M0 0 L10 5 L0 10z"/></marker></defs>' +
       '<rect class="fl" x="0" y="0" width="50" height="' + H + '"/><rect class="ln" x="0" y="0" width="50" height="' + H + '"/>';
@@ -3043,11 +3092,16 @@ footer { color: var(--muted); font-size: .82rem; }
       if (pts.length < 2) return;
       var t = a.type;
       s += '<g data-ai="' + ai + '">' + (editable ? '<path class="hit" d="' + smoothPath(pts) + '"/>' : "");
+      pts = trimStart(pts, 2.1);   // start at the edge of the player, not the middle
       if (t === "screen") {
         var e = pts[pts.length - 1], b = pts[pts.length - 2], L = Math.hypot(e.x - b.x, e.y - b.y) || 1, nx = -(e.y - b.y) / L, ny = (e.x - b.x) / L;
-        s += '<path class="act" d="' + smoothPath(pts) + '"/><line class="act" x1="' + (e.x + nx * 1.3) + '" y1="' + (e.y + ny * 1.3) + '" x2="' + (e.x - nx * 1.3) + '" y2="' + (e.y - ny * 1.3) + '"/>';
+        s += '<path class="act" d="' + smoothPath(pts) + '"/><line class="act bar" x1="' + (e.x + nx * 1.8) + '" y1="' + (e.y + ny * 1.8) + '" x2="' + (e.x - nx * 1.8) + '" y2="' + (e.y - ny * 1.8) + '"/>';
       } else {
-        var tp = (t === "pass") ? trimEnd(pts, 1.9) : pts;
+        var tp = (t === "pass" || t === "handoff") ? trimEnd(pts, 2.4) : pts;
+        if (t === "handoff" && tp.length >= 2) {   // two short bars across the middle = hand-off
+          var h0 = tp[tp.length - 2], h1 = tp[tp.length - 1], hl = Math.hypot(h1.x - h0.x, h1.y - h0.y) || 1, ux = (h1.x - h0.x) / hl, uy = (h1.y - h0.y) / hl, mx = (h0.x + h1.x) / 2, my = (h0.y + h1.y) / 2;
+          [-0.45, 0.45].forEach(function (o) { var cx = mx + ux * o, cy = my + uy * o; s += '<line class="act hand" x1="' + (cx - uy * 1.1) + '" y1="' + (cy + ux * 1.1) + '" x2="' + (cx + uy * 1.1) + '" y2="' + (cy - ux * 1.1) + '"/>'; });
+        }
         var d = t === "dribble" ? zigzag(tp) : smoothPath(tp);
         s += '<path class="act ' + esc(t) + '" d="' + d + '" marker-end="url(#' + id + (t === "shot" ? "s" : "a") + ')"/>';
       }
@@ -3058,13 +3112,13 @@ footer { color: var(--muted); font-size: .82rem; }
       var x = +p.x, y = +p.y, lbl = String(p.label || p.id).replace(/^x/i, "");
       s += '<g data-pid="' + esc(p.id) + '">';
       if (p.team === "X") {
-        s += '<g class="def"><line x1="' + (x - 1.1) + '" y1="' + (y - 1.1) + '" x2="' + (x + 1.1) + '" y2="' + (y + 1.1) + '"/><line x1="' + (x + 1.1) + '" y1="' + (y - 1.1) + '" x2="' + (x - 1.1) + '" y2="' + (y + 1.1) + '"/><text x="' + (x + 1.9) + '" y="' + (y + 1.2) + '">' + esc(lbl) + "</text></g>";
+        s += '<g class="def"><line x1="' + (x - 1.35) + '" y1="' + (y - 1.35) + '" x2="' + (x + 1.35) + '" y2="' + (y + 1.35) + '"/><line x1="' + (x + 1.35) + '" y1="' + (y - 1.35) + '" x2="' + (x - 1.35) + '" y2="' + (y + 1.35) + '"/><text x="' + (x + 2.2) + '" y="' + (y + 1.4) + '">' + esc(lbl) + "</text></g>";
       } else if (p.team === "C") {
         s += '<g class="coach"><rect x="' + (x - 1.4) + '" y="' + (y - 1.4) + '" width="2.8" height="2.8" rx=".4"/><text x="' + x + '" y="' + y + '">C</text></g>';
       } else {
-        s += '<g class="off"><circle cx="' + x + '" cy="' + y + '" r="1.6"/><text x="' + x + '" y="' + y + '">' + esc(lbl) + "</text></g>";
+        s += '<g class="off"><circle cx="' + x + '" cy="' + y + '" r="1.95"/><text x="' + x + '" y="' + y + '">' + esc(lbl) + "</text></g>";
       }
-      if (p.ball) s += '<circle class="ballmk" cx="' + (x + 1.5) + '" cy="' + (y - 1.4) + '" r=".7"/>';
+      if (p.ball) s += '<circle class="ballmk" cx="' + (x + 1.75) + '" cy="' + (y - 1.65) + '" r=".9"/>';
       s += "</g>";
     });
     return s + "</svg>";
@@ -3283,14 +3337,24 @@ footer { color: var(--muted); font-size: .82rem; }
     '<span><svg viewBox="0 0 34 12"><path d="M2 6 H28" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M26 2 L32 6 L26 10z" fill="currentColor"/></svg>מסירה</span>' +
     '<span><svg viewBox="0 0 34 12"><path d="M2 6 L5 3 L8 9 L11 3 L14 9 L17 3 L20 9 L23 6 H27" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M26 2 L32 6 L26 10z" fill="currentColor"/></svg>כדרור</span>' +
     '<span><svg viewBox="0 0 34 12"><path d="M2 6 H26 M26 1 V11" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>חסימה</span>' +
+    '<span><svg viewBox="0 0 34 12"><path d="M2 6 H28" stroke="currentColor" stroke-width="1.4"/><path d="M13 2 V10 M17 2 V10" stroke="currentColor" stroke-width="1.4"/><path d="M26 2 L32 6 L26 10z" fill="currentColor"/></svg>מסירת יד</span>' +
     '<span><svg viewBox="0 0 34 12"><path d="M2 6 H28" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="1 2"/><path d="M26 2 L32 6 L26 10z" fill="var(--accent)"/></svg>זריקה</span></div>';
 
   var DIAGRAM_SPEC = "מערכת הקואורדינטות (ברגל): המגרש ברוחב 50 (x מ-0 עד 50, קו צד לקו צד). y הוא המרחק מקו הבסיס: 0 בקו הבסיס, 47 בקו החצי. במגרש מלא y מגיע עד 94 והסל השני ב-(25,88.75).\n" +
-    "נקודות ציון בחצי מגרש: סל (25,5.25). פינה שמאלית (3,3), פינה ימנית (47,3). קו בסיס ליד הצבע (14,3) / (36,3). בלוק נמוך (18,7) / (32,7). מרפק (קצה קו העונשין) (17,19) / (33,19). קו עונשין במרכז (25,19). כנף (8,22) / (42,22). גובה הכנף מעל הקשת 45 מעלות (10,25) / (40,25). ראש (25,29). קו חצי (25,47).\n" +
+    "נקודות ציון בחצי מגרש: סל (25,5.25). פינה שמאלית (3,3), פינה ימנית (47,3). קו בסיס ליד הצבע (14,3) / (36,3). בלוק נמוך (18,7) / (32,7). מרפק (קצה קו העונשין) (17,19) / (33,19). קו עונשין במרכז (25,19). כנף (8,22) / (42,22). גובה הכנף מעל הקשת 45 מעלות (10,25) / (40,25). סלוט (בין הראש לכנף, מעל הקשת) (17,27) / (33,27). ראש (25,29). פינה קצרה (8,8) / (42,8). דאנקר (מתחת לסל בצד) (20,3) / (30,3). מוסר חוץ מקו הבסיס y=-1. קו חצי (25,47).\n" +
     "שמאל וימין מנקודת המבט של מי שעומד בחצי ומסתכל על הסל.\n" +
     "שחקנים: התקפה team=O עם id 1-5 (או מספרים נוספים בתרגילים עם יותר שחקנים), הגנה team=X עם id כמו x1, מאמן team=C. ball=true לשחקן עם הכדור. בתרגילי שורות אפשר לייצג כל שורה בשחקן אחד עם label כמו \"1\" ולהוסיף בכיתוב 'שורה'.\n" +
     "כל שלב (step) מציג את המיקומים בתחילת השלב ואת הפעולות שקורות בו. השלב הבא מתחיל מהמיקומים שבהם השחקנים סיימו (כולל מי שמחזיק עכשיו בכדור). בין 1 ל-6 שלבים, מעט פעולות בכל שלב כדי שיהיה קריא.\n" +
-    "סוגי פעולה (type): cut תנועה בלי כדור, dribble כדרור, pass מסירה (from מי מוסר, to מי מקבל, בלי path), screen חסימה (path עד נקודת החסימה), shot זריקה לסל (בלי path), handoff מסירה מיד ליד. path הוא רשימת נקודות [x,y] אחרי נקודת ההתחלה, נקודה אחת לקו ישר או 2-3 לקו מעוגל.";
+    "סוגי פעולה (type): cut תנועה בלי כדור, dribble כדרור, pass מסירה (from מי מוסר, to מי מקבל, בלי path), screen חסימה (path עד נקודת החסימה), shot זריקה לסל (בלי path), handoff מסירה מיד ליד. path הוא רשימת נקודות [x,y] אחרי נקודת ההתחלה, נקודה אחת לקו ישר או 2-3 לקו מעוגל.\n" +
+    "כללים לסרטוט מדויק (חובה):\n" +
+    "1. הנקודה האחרונה של כל חץ cut/dribble/screen היא בדיוק המקום שבו השחקן עומד בתחילת השלב הבא.\n" +
+    "2. כל שחקן שמופיע בשלב מופיע גם בשלב הבא, גם אם לא זז. אף שחקן לא נעלם ולא קופץ ממקום למקום.\n" +
+    "3. חסימה: ה-path של החוסם מסתיים כ-2 רגל מהשחקן שחוסמים לו (או מהשומר שלו), בצד שממנו הוא יברח, לא עליו. מי שמשתמש בחסימה זז באותו שלב, וה-path שלו עובר צמוד לנקודת החסימה (2-3 נקודות לקו מעוגל סביב החוסם).\n" +
+    "4. מסירה: from ו-to בלבד. המקבל צריך להיות במקום התפיסה בסוף השלב (אם הוא זז כדי לקבל, שים לו חץ cut באותו שלב).\n" +
+    "5. כדור אחד בלבד. מי שקיבל מסירה מחזיק בכדור בתחילת השלב הבא.\n" +
+    "6. עד 3 פעולות בשלב. פעולות שקורות אחת אחרי השנייה (קודם חסימה ואז מסירה) הן שלבים נפרדים.\n" +
+    "7. שני שחקנים התקפה לא עומדים במרחק של פחות מ-3 רגל זה מזה, חוץ מרגע של חסימה או מסירת יד.\n" +
+    "8. רווח נכון: בהתקפה רגילה השחקנים בלי הכדור פרוסים בפינות, בכנפיים ובבלוקים, לא מקובצים.";
   var DIAGRAM_JSON = '{"name":"שם התרגיל או המהלך","kind":"practice או play","category":"קטגוריה באנגלית מהרשימה: ' + CATEGORIES.join(" | ") + '","level":"כל הגילאים/ילדים/נערים/נוער/בוגרים","players":"מספר שחקנים למשל 6-12","minutes":null,"description":"איך מריצים את זה, בקצרה","points":["דגש למאמן"],"court":"half או full","steps":[{"caption":"מה קורה בשלב","players":[{"id":"1","team":"O","x":25,"y":29,"ball":true},{"id":"x1","team":"X","x":25,"y":25}],"cones":[{"x":10,"y":30}],"actions":[{"type":"dribble","from":"1","path":[[38,22]]},{"type":"pass","from":"1","to":"2"}]}],"uncertain":"מה לא היה ברור מהחומר, או ריק"}';
 
   var imagesOk = false, maxImages = 5;
@@ -3437,7 +3501,7 @@ footer { color: var(--muted); font-size: .82rem; }
       loading($("boardOut"), "מתקן את הסרטוט…");
       sample.json(prompt, { modelTier: "complex" }).then(function (dg2) {
         if (!dg2 || !dg2.steps) throw { code: "bad" };
-        renderBoard(dg2, false);
+        renderBoard(fixFlow(dg2), false);
       }).catch(function (err) { renderBoard(boardDiagram, false); toast(aiError(err)); });
     });
   }
@@ -3537,7 +3601,7 @@ footer { color: var(--muted); font-size: .82rem; }
       throw err;
     }).then(function (dg) {
       if (!dg || !dg.steps || !dg.steps.length) throw { code: "bad" };
-      renderBoard(dg, false);
+      renderBoard(fixFlow(dg), false);
     }).catch(function (err) { $("boardOut").innerHTML = '<div class="error">' + esc(aiError(err)) + "</div>"; })
       .then(function () { clearInterval(tick); btn.disabled = false; });
   });
