@@ -42,9 +42,13 @@ jobs:
           ROTATE: ${{ github.event.inputs.rotate_key }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::GEMINI_API_KEY secret is missing in GitHub"; exit 1; fi
-          if [ "$ROTATE" = "true" ] || ! gcloud secrets describe GEMINI_API_KEY --project "$PROJECT" > /dev/null 2>&1; then
-            printf '%s' "$GEMINI_API_KEY" | npx -y firebase-tools@latest functions:secrets:set GEMINI_API_KEY --data-file=- --project "$PROJECT" --non-interactive --force > /dev/null
+          if ! gcloud secrets describe GEMINI_API_KEY --project "$PROJECT" > /dev/null 2>&1; then
+            gcloud secrets create GEMINI_API_KEY --project "$PROJECT" --replication-policy=automatic --quiet
+            printf '%s' "$GEMINI_API_KEY" | gcloud secrets versions add GEMINI_API_KEY --project "$PROJECT" --data-file=- --quiet
             echo "Gemini key stored in Secret Manager."
+          elif [ "$ROTATE" = "true" ]; then
+            printf '%s' "$GEMINI_API_KEY" | gcloud secrets versions add GEMINI_API_KEY --project "$PROJECT" --data-file=- --quiet
+            echo "Gemini key replaced (new version)."
           else
             echo "Gemini key already in Secret Manager."
           fi
