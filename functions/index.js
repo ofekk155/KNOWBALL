@@ -12,8 +12,8 @@ admin.initializeApp();
 setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
-const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-3.8-flash" });
-const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-2.5-flash"];
+const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-3.7-flash" });
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash"];
 const API = "https://generativelanguage.googleapis.com";
 const LIMITS = { ai: 300, video: 8 };            // per coach per day
 const ADMIN_UIDS = ["Yn57zYtYsDdSF2PFT4nNAQJpWJE3"]; // higher limits for the owner
