@@ -464,13 +464,17 @@ footer { color: var(--muted); font-size: .82rem; }
       return (m.role === "assistant" ? "תשובה קודמת שלך:\n" : (i === last ? "השאלה החדשה של המאמן (ענה עליה):\n" : "המאמן:\n")) + c;
     }).join("\n\n");
   }
+  var CHAT_STYLE = "אתה עוזר למאמן כדורסל ישראלי. כתוב תמיד בעברית, בטקסט רגיל וקריא כמו הודעה ממאמן עמית: פסקאות קצרות, ואם יש רשימה אז שורות שמתחילות במספר או במקף. " +
+    "אסור לענות ב-JSON, בקוד, בסוגריים מסולסלים או בטבלה, ואסור להשתמש בכוכביות או בסימוני Markdown. " +
+    "שמות של תרגילים ומהלכים מוכרים אפשר להשאיר באנגלית (למשל Spain PnR), אבל כל ההסבר בעברית. " +
+    "לכל תרגיל: שם, כמה דקות, איך מסדרים, מה עושים, ודגש אחד או שניים. שמור על הסימונים [[SRC:...]] ו-[[YT:...]] בדיוק כפי שהתבקשת.";
   function runAi(prompt, opts, json) {
     opts = opts || {};
     var imgs = (opts.images || []).slice(0, 16);
     var p = Promise.all(imgs.map(function (b) {
       return b && b.type ? blobToB64(b).then(function (d) { return { mime: b.type || "image/jpeg", data: d }; }) : null;
     })).then(function (images) {
-      return callable("ai", 300000)({ prompt: promptText(prompt), images: images.filter(Boolean), json: !!json, tier: opts.modelTier || "default" });
+      return callable("ai", 300000)({ prompt: promptText(prompt), images: images.filter(Boolean), json: !!json, system: (!json && Array.isArray(prompt)) ? CHAT_STYLE : undefined, tier: opts.modelTier || "default" });
     }).then(function (r) { return json ? r.data.json : { text: r.data.text }; }, function (e) { throw aiErr(e); });
     return withAbort(p, opts.signal);
   }
