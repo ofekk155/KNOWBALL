@@ -44,6 +44,9 @@ async function takeQuota(uid, kind) {
   });
 }
 
+/* a model that answered "busy" is skipped for 10 minutes, so the next calls go straight to one that works */
+const BUSY_UNTIL = {};
+
 async function generate(key, parts, { json, system, lowRes } = {}) {
   const body = {
     contents: [{ role: "user", parts }],
@@ -53,7 +56,9 @@ async function generate(key, parts, { json, system, lowRes } = {}) {
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
   let lastErr = null, busy = false;
-  for (const model of models) {
+  const now = Date.now();
+  const fresh = models.filter((m) => !(BUSY_UNTIL[m] > now));
+  for (const model of (fresh.length ? fresh : models)) {
     for (let attempt = 0; attempt < 2; attempt++) {
       let r;
       try {
@@ -73,8 +78,8 @@ async function generate(key, parts, { json, system, lowRes } = {}) {
       }
       lastErr = `${model} ${r.status} ${JSON.stringify(out).slice(0, 300)}`;
       console.warn("gemini error", lastErr);
-      if (r.status === 503 || r.status === 500) { busy = true; if (attempt === 0) { await new Promise((res) => setTimeout(res, 1500)); continue; } break; }
-      if (r.status === 429) { busy = true; break; }          // this model's quota is used up: try the next model
+      if (r.status === 503 || r.status === 500) { busy = true; if (attempt === 0) { await new Promise((res) => setTimeout(res, 1500)); continue; } BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }
+      if (r.status === 429) { busy = true; BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }          // this model's quota is used up: try the next model
       if (r.status === 404 || r.status === 403) break;       // model not available for this key: try the next model
       if (r.status === 402) throw new HttpsError("failed-precondition", "אין יתרה בחשבון Gemini.");
       if (r.status === 400) throw new HttpsError("invalid-argument", "Gemini לא קיבל את הבקשה (ייתכן שהקובץ או הטקסט גדולים מדי).");
@@ -210,7 +215,7 @@ exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600,
         done++;
         await setJob({ status: "drawing", drawn: done, drawTotal: todo.length });
       };
-      for (let i = 0; i < todo.length; i += 2) await Promise.all(todo.slice(i, i + 2).map(drawOne));   // two at a time
+      for (let i = 0; i < todo.length; i += 3) await Promise.all(todo.slice(i, i + 3).map(drawOne));   // three at a time
     }
     await setJob({ status: "done", resultJson: JSON.stringify(json).slice(0, 900000), model: r.model });
     return { json, model: r.model, usage: r.usage, jobId };
