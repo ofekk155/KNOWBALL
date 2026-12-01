@@ -626,6 +626,14 @@ footer { color: var(--muted); font-size: .82rem; }
       </div>
       <div class="catnav" id="bankCatNav"></div>
       <div id="bankList"></div>
+      <div class="no-export" id="bankClearBox" style="border-top:1px solid var(--line); margin-top:16px; padding-top:12px;" hidden>
+        <button class="btn danger small" type="button" id="bankClear">נקה את כל הבנק</button>
+        <div id="bankClearAsk" hidden style="margin-top:10px; padding:12px; border:1px solid var(--accent); border-radius:8px;">
+          <p style="margin:0 0 8px;"><strong id="bankClearTxt"></strong></p>
+          <p class="hint" style="margin:0 0 10px;">אי אפשר לבטל את המחיקה. אם תרצה אותם בעתיד, קודם שמור גיבוי ("ייצא גיבוי" בתיבת הפילוסופיה למעלה). תרגילי הספרייה עצמם לא נמחקים.</p>
+          <div class="actions" style="margin:0;"><button class="btn danger small" type="button" id="bankClearYes">כן, מחק הכול</button><button class="btn ghost small" type="button" id="bankClearNo">ביטול</button></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2160,7 +2168,27 @@ footer { color: var(--muted); font-size: .82rem; }
 
   /* ---------- bank ---------- */
   var bankFilter = "all", editingId = null;
+  /* delete every drill in this coach's own bank (two-step confirm; the shared library is not touched) */
+  $("bankClear").addEventListener("click", function () {
+    $("bankClearTxt").textContent = "למחוק את כל " + drills.length + " התרגילים מהבנק שלך?";
+    $("bankClearAsk").hidden = false; $("bankClear").hidden = true;
+  });
+  $("bankClearNo").addEventListener("click", function () { $("bankClearAsk").hidden = true; $("bankClear").hidden = false; });
+  $("bankClearYes").addEventListener("click", function () {
+    if (!profileRef) return;
+    var btn = $("bankClearYes"), ids = drills.map(function (d) { return d.id; }), done = 0;
+    btn.disabled = true; btn.textContent = "מוחק…";
+    var next = function () {
+      var chunk = ids.splice(0, 20);
+      if (!chunk.length) return Promise.resolve();
+      return Promise.all(chunk.map(function (id) { return profileRef.collection("drills").doc(id).delete().then(function () { done++; btn.textContent = "מוחק… " + done; }); })).then(next);
+    };
+    next().then(function () { toast("הבנק נוקה (" + done + " תרגילים)"); }, function (e) { toast(dbError(e)); }).then(function () {
+      btn.disabled = false; btn.textContent = "כן, מחק הכול"; $("bankClearAsk").hidden = true; $("bankClear").hidden = false;
+    });
+  });
   function renderBank() {
+    $("bankClearBox").hidden = !drills.length;
     var q = $("bankSearch").value.trim();
     var pre = drills.filter(function (d) { return bankFilter === "all" || d.kind === bankFilter; });
     catNav($("bankCatNav"), pre, bankCatSt, renderBank);
