@@ -2742,10 +2742,27 @@ footer { color: var(--muted); font-size: .82rem; }
         '<div class="acts">' + (mine[d.id] ? '<button class="btn small done" type="button" disabled>בבנק שלי ✓</button>' : '<button class="btn small" type="button" data-libadd="' + esc(d.id) + '">הוסף לבנק שלי</button>') +
         '<button class="btn ghost small" type="button" data-libdraw="' + esc(d.id) + '">' + (d.diagram ? "הצג סרטוט" : "סרטט") + "</button>" +
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<button class="btn ghost small" type="button" data-anim="L:' + esc(d.id) + '">▶ הפעל</button>' : "") +
+        (canEditLib && !d.source ? '<button class="btn ghost small" type="button" data-liborig="' + esc(d.id) + '">' + (d.original ? "הסר מ-Originals" : "★ הפוך ל-Original") + "</button>" : "") +
         (canEditLib ? '<button class="btn danger small" type="button" data-libdel="' + esc(d.id) + '">מחק</button>' : "") + "</div></article>";
     }).join("") + "</div>" : '<div class="empty">אין תוצאות.</div>') +
       (items.length > libShown ? '<div class="actions no-export" style="justify-content:center; margin-top:12px;"><button class="btn ghost" type="button" id="libMore">הצג עוד (' + (items.length - libShown) + ")</button></div>" : "");
     var more = $("libMore"); if (more) more.addEventListener("click", function () { libShown += 60; renderLibrary(); });
+    /* admin: mark a drill he drew himself (no outside source) as KnowBall Originals, or undo */
+    $("libList").querySelectorAll("[data-liborig]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = library.find(function (x) { return x.id === b.dataset.liborig; });
+        if (!d || !canEditLib || !db || d.source) return;
+        var out = {};
+        LIB_FIELDS.forEach(function (k) { if (d[k] != null && d[k] !== "") out[k] = d[k]; });
+        if (d.original) { out.original = false; out.sourceName = "תרגיל של המאמן"; }
+        else { out.original = true; out.sourceName = "KnowBall Originals"; }
+        out.updatedAt = Date.now();
+        b.disabled = true;
+        db.collection("library").doc(d.id).set(out).then(function () {
+          toast(out.original ? "סומן כ-KnowBall Original ✓" : "הוסר מ-Originals");
+        }, function (e) { b.disabled = false; toast(dbError(e)); });
+      });
+    });
     $("libList").querySelectorAll("[data-libadd]").forEach(function (b) {
       b.addEventListener("click", function () {
         var d = library.find(function (x) { return x.id === b.dataset.libadd; }); if (!d || !profileRef) return;
