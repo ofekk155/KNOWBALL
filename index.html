@@ -454,13 +454,23 @@ footer { color: var(--muted); font-size: .82rem; }
       p.then(res, rej);
     });
   }
+  /* the chat sends the whole conversation as [{role, content}]; the server takes one text, so write it out in order */
+  function promptText(prompt) {
+    if (!Array.isArray(prompt)) return typeof prompt === "string" ? prompt : String(prompt == null ? "" : (prompt.content || prompt.text || ""));
+    var last = prompt.length - 1;
+    return prompt.map(function (m, i) {
+      var c = m && typeof m.content === "string" ? m.content : (m && Array.isArray(m.content) ? m.content.map(function (x) { return x && x.text || ""; }).join("\n") : "");
+      if (i === 0) return c;                                   // first message carries the instructions + first question
+      return (m.role === "assistant" ? "תשובה קודמת שלך:\n" : (i === last ? "השאלה החדשה של המאמן (ענה עליה):\n" : "המאמן:\n")) + c;
+    }).join("\n\n");
+  }
   function runAi(prompt, opts, json) {
     opts = opts || {};
     var imgs = (opts.images || []).slice(0, 16);
     var p = Promise.all(imgs.map(function (b) {
       return b && b.type ? blobToB64(b).then(function (d) { return { mime: b.type || "image/jpeg", data: d }; }) : null;
     })).then(function (images) {
-      return callable("ai", 300000)({ prompt: String(prompt), images: images.filter(Boolean), json: !!json, tier: opts.modelTier || "default" });
+      return callable("ai", 300000)({ prompt: promptText(prompt), images: images.filter(Boolean), json: !!json, tier: opts.modelTier || "default" });
     }).then(function (r) { return json ? r.data.json : { text: r.data.text }; }, function (e) { throw aiErr(e); });
     return withAbort(p, opts.signal);
   }
