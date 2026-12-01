@@ -255,6 +255,10 @@ details.box[open] summary { margin-bottom: 10px; }
 /* X&O board */
 .court-svg { width: 100%; height: auto; display: block; }
 .court-svg .fl { fill: var(--bg); }
+.tag.origtag { background: var(--ink); color: #fff; border: 0; }
+.chip.orig { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.chip.orig[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.drill.orig { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .court-svg .ln { fill: none; stroke: var(--muted); stroke-width: .34; }
 .court-svg .rim { fill: none; stroke: var(--accent); stroke-width: .45; }
 .court-svg .off circle { fill: var(--surface); stroke: var(--ink); stroke-width: .42; }
@@ -983,6 +987,7 @@ footer { color: var(--muted); font-size: .82rem; }
     return library.map(function (d) {
       var hay = [d.name, d.category, (d.tags || []).join(" "), d.description].join(" ").toLowerCase(), sc = 0;
       words.forEach(function (w) { if (hay.indexOf(w) !== -1) sc += String(d.name).toLowerCase().indexOf(w) !== -1 ? 3 : 1; });
+      if (sc > 0 && d.original) sc += 2;
       return { d: d, sc: sc };
     }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, max || 12).map(function (x) { return x.d; });
   }
@@ -990,7 +995,8 @@ footer { color: var(--muted); font-size: .82rem; }
     return items.map(function (d) {
       return "- {L:" + d.id + "} " + d.name + (d.category ? " | " + d.category : "") +
         (d.description ? " | " + String(d.description).replace(/\s+/g, " ").slice(0, 160) : "") +
-        " | מקור: " + (d.source ? (d.sourceName || "יש") : "אין") + (d.sourceNote ? " (" + d.sourceNote + ")" : "");
+        (d.original ? " | מקור: KnowBall Originals, תרגיל שהמאמן של KnowBall בנה ובדק באימונים (אם מתאים לשאלה, הצע אותו קודם וציין שנבנה ע״י המאמן)" :
+        " | מקור: " + (d.source ? (d.sourceName || "יש") : "אין") + (d.sourceNote ? " (" + d.sourceNote + ")" : ""));
     }).join("\n");
   }
   // a bank item copied from the library always uses the library's current (verified) source
@@ -1872,11 +1878,14 @@ footer { color: var(--muted); font-size: .82rem; }
     var cnt = {}, gcnt = {};
     items.forEach(function (d) { var c = d.category || ""; if (!c) return; cnt[c] = (cnt[c] || 0) + 1; var g = groupOf(c); gcnt[g] = (gcnt[g] || 0) + 1; });
     var groups = CAT_GROUPS.map(function (g) { return g[0]; }).concat(["Other"]).filter(function (g) { return gcnt[g]; });
-    if (st.g && !gcnt[st.g]) { st.g = ""; st.c = ""; }
+    var orig = items.filter(function (d) { return d.original; }).length;
+    if (st.g === ORIG && !orig) st.g = "";
+    if (st.g && st.g !== ORIG && !gcnt[st.g]) { st.g = ""; st.c = ""; }
     if (st.c && !cnt[st.c]) st.c = "";
     var chip = function (attr, val, label, on, n) { return '<button type="button" class="chip" ' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + (n != null ? "<small>(" + n + ")</small>" : "") + "</button>"; };
-    var h = '<div class="crow groups">' + chip("data-cg", "", "הכול", !st.g, items.length) + groups.map(function (g) { return chip("data-cg", g, g, st.g === g, gcnt[g]); }).join("") + "</div>";
-    if (st.g) {
+    var h = '<div class="crow groups">' + chip("data-cg", "", "הכול", !st.g, items.length) +
+      (orig ? chip("data-cg", ORIG, "★ KnowBall Originals", st.g === ORIG, orig).replace('class="chip"', 'class="chip orig"') : "") + groups.map(function (g) { return chip("data-cg", g, g, st.g === g, gcnt[g]); }).join("") + "</div>";
+    if (st.g && st.g !== ORIG) {
       var subs = st.g === "Other" ? Object.keys(cnt).filter(function (c) { return groupOf(c) === "Other"; }).sort() : (CAT_GROUPS.filter(function (g) { return g[0] === st.g; })[0] || [0, []])[1].filter(function (c) { return cnt[c]; });
       h += '<div class="crow subs">' + chip("data-cc", "", "כל " + st.g, !st.c) + subs.map(function (c) { return chip("data-cc", c, c, st.c === c, cnt[c]); }).join("") + "</div>";
     }
@@ -1884,7 +1893,9 @@ footer { color: var(--muted); font-size: .82rem; }
     el.querySelectorAll("[data-cg]").forEach(function (b) { b.addEventListener("click", function () { st.g = b.dataset.cg; st.c = ""; onPick(); }); });
     el.querySelectorAll("[data-cc]").forEach(function (b) { b.addEventListener("click", function () { st.c = b.dataset.cc; onPick(); }); });
   }
-  function catMatch(st, c) { if (st.c) return c === st.c; if (st.g) return groupOf(c || "") === st.g && !!c; return true; }
+  var ORIG = "__originals";   /* drills built by the KnowBall coach himself */
+  function catMatch(st, c, d) { if (st.g === ORIG) return !!(d && d.original); if (st.c) return c === st.c; if (st.g) return groupOf(c || "") === st.g && !!c; return true; }
+  function origBadge(d) { return d && d.original ? '<span class="tag origtag">✍ נבנה ע״י המאמן</span> ' : ""; }
   var libCatSt = { g: "", c: "" }, bankCatSt = { g: "", c: "" };
   var seedState = { lib: false, drills: false, meta: null, edit: null, running: false };
   function runSeeds() {
@@ -2154,7 +2165,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var pre = drills.filter(function (d) { return bankFilter === "all" || d.kind === bankFilter; });
     catNav($("bankCatNav"), pre, bankCatSt, renderBank);
     var items = pre.filter(function (d) {
-      if (!catMatch(bankCatSt, d.category)) return false;
+      if (!catMatch(bankCatSt, d.category, d)) return false;
       if (!q) return true;
       return [d.name, d.category, d.description, (d.points || []).join(" ")].join(" ").indexOf(q) !== -1;
     });
@@ -2166,7 +2177,7 @@ footer { color: var(--muted); font-size: .82rem; }
     }
     if (!items.length) { $("bankList").innerHTML = '<div class="empty">אין תוצאות.</div>'; return; }
     $("bankList").innerHTML = '<div class="drills">' + items.map(function (d) {
-      return '<article class="drill"><div><span class="tag ' + (d.kind === "play" ? "play" : "bank") + '">' + (d.kind === "play" ? "מהלך משחק" : "תרגיל אימון") + "</span> " +
+      return '<article class="drill' + (d.original ? " orig" : "") + '"><div>' + origBadge(d) + '<span class="tag ' + (d.kind === "play" ? "play" : "bank") + '">' + (d.kind === "play" ? "מהלך משחק" : "תרגיל אימון") + "</span> " +
         (d.category ? '<span class="tag">' + esc(d.category) + "</span>" : "") + "</div>" +
         "<h4>" + esc(d.name) + "</h4>" +
         '<div class="facts">' + [d.level, d.players ? d.players + " שחקנים" : "", d.minutes ? d.minutes + " דק'" : ""].filter(Boolean).map(esc).join(" · ") + "</div>" +
@@ -2204,14 +2215,14 @@ footer { color: var(--muted); font-size: .82rem; }
   $("bankSearch").addEventListener("input", renderBank);
 
   /* admin: copy a bank drill (e.g. one drawn on the X&O board) into the shared library */
-  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote"];
+  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original"];
   function publishToLibrary(d, btn) {
     if (!canEditLib || !db) return;
     if (!d.category) { toast("קודם בחר קטגוריה לתרגיל (ערוך ← קטגוריה)"); return; }
     var src = plainDoc(d), out = {};
     LIB_FIELDS.forEach(function (k) { if (src[k] != null && src[k] !== "") out[k] = src[k]; });
     out.kind = out.kind || "practice";
-    if (!out.source && !out.sourceName) out.sourceName = "תרגיל של המאמן";
+    if (!out.source && (!out.sourceName || out.sourceName === "תרגיל של המאמן")) { out.sourceName = "KnowBall Originals"; out.original = true; }
     out.updatedAt = Date.now();
     var id = d.libId || ("my-" + d.id);
     if (btn) btn.disabled = true;
@@ -2309,7 +2320,7 @@ footer { color: var(--muted); font-size: .82rem; }
     return library.filter(function (d) {
       if (k && d.kind !== k) return false;
       if (lv && d.level && d.level !== "כל הגילאים" && d.level !== lv) return false;
-      if (!skipCat && !catMatch(libCatSt, d.category)) return false;
+      if (!skipCat && !catMatch(libCatSt, d.category, d)) return false;
       if (src && d.sourceName !== src) return false;
       if (lg && (d.leagues || []).indexOf(lg) === -1) return false;
       if (!q) return true;
@@ -2330,11 +2341,11 @@ footer { color: var(--muted); font-size: .82rem; }
     if (!db) { $("libList").innerHTML = '<div class="empty">הספרייה לא זמינה בתצוגה הזו.</div>'; $("libMeta").textContent = ""; return; }
     if (!library.length) { $("libList").innerHTML = '<div class="empty">הספרייה עדיין ריקה. התרגילים יתווספו כאן מהמקורות שתבחר.</div>'; $("libMeta").textContent = ""; return; }
     catNav($("libCatNav"), libFiltered(true), libCatSt, function () { libShown = 60; renderLibrary(); });
-    var items = libFiltered();
+    var items = libFiltered().slice().sort(function (a, b) { return (b.original ? 1 : 0) - (a.original ? 1 : 0); });
     $("libMeta").textContent = items.length + " תרגילים" + (items.length !== library.length ? " מתוך " + library.length : "");
     var mine = {}; drills.forEach(function (d) { if (d.libId) mine[d.libId] = true; });
     $("libList").innerHTML = (items.length ? '<div class="drills">' + items.slice(0, libShown).map(function (d) {
-      return '<article class="drill"><div><span class="tag ' + (d.kind === "play" ? "play" : "bank") + '">' + (d.kind === "play" ? "מהלך משחק" : "תרגיל אימון") + "</span> " +
+      return '<article class="drill' + (d.original ? " orig" : "") + '"><div>' + origBadge(d) + '<span class="tag ' + (d.kind === "play" ? "play" : "bank") + '">' + (d.kind === "play" ? "מהלך משחק" : "תרגיל אימון") + "</span> " +
         (d.category ? '<span class="tag">' + esc(d.category) + "</span>" : "") +
         (d.leagues || []).map(function (x) { return ' <span class="tag" style="background:var(--bg); color:var(--muted); border:1px solid var(--line);">' + esc(x) + "</span>"; }).join("") + "</div>" +
         "<h4>" + esc(d.name) + "</h4>" +
@@ -2342,7 +2353,7 @@ footer { color: var(--muted); font-size: .82rem; }
         (d.description ? '<div class="desc">' + esc(d.description) + "</div>" : "") +
         (d.points && d.points.length ? list(d.points) : "") +
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<div class="mini">' + courtSVG({ court: d.diagram.court, steps: d.diagram.steps }, 0) + "</div>" : "") +
-        (d.source ? '<a class="hint" href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" : "") +
+        (d.source ? '<a class="hint" href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" : (d.original ? '<div class="hint">מקור: KnowBall Originals · תרגיל שנבנה ונבדק באימונים</div>' : "")) +
         (d.sourceNote ? '<div class="hint">' + esc(d.sourceNote) + "</div>" : "") +
         '<a class="hint" href="' + esc(ytSearch(d.name)) + '" target="_blank" rel="noopener">▶ חיפוש סרטון ביוטיוב ↗</a>' +
         '<div class="acts">' + (mine[d.id] ? '<button class="btn small done" type="button" disabled>בבנק שלי ✓</button>' : '<button class="btn small" type="button" data-libadd="' + esc(d.id) + '">הוסף לבנק שלי</button>') +
@@ -2357,7 +2368,7 @@ footer { color: var(--muted); font-size: .82rem; }
         var d = library.find(function (x) { return x.id === b.dataset.libadd; }); if (!d || !profileRef) return;
         b.disabled = true;
         addDrill({ kind: d.kind || "practice", name: d.name, category: d.category || "", level: d.level || "כל הגילאים", players: d.players || "", minutes: d.minutes || null,
-          description: d.description || "", points: (d.points || []).slice(), source: d.source || "", sourceName: d.sourceName || "", sourceNote: d.sourceNote || "", libId: d.id,
+          description: d.description || "", points: (d.points || []).slice(), source: d.source || "", sourceName: d.sourceName || "", sourceNote: d.sourceNote || "", libId: d.id, original: !!d.original,
           diagram: d.diagram ? JSON.parse(JSON.stringify(d.diagram)) : null }).catch(function () { b.disabled = false; });
       });
     });
