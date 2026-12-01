@@ -492,10 +492,10 @@ footer { color: var(--muted); font-size: .82rem; }
       <h2>לשרטט בעצמך</h2>
       <p class="hint" style="margin-top:0;">פותחים מגרש, ומשרטטים עם סרגל הכלים שמעל המגרש.</p>
       <div class="actions">
-        <button class="btn small" type="button" data-blank="five">חצי מגרש עם 5 שחקנים</button>
-        <button class="btn ghost small" type="button" data-blank="five-d">5 על 5 (עם שומרים)</button>
-        <button class="btn ghost small" type="button" data-blank="half">חצי מגרש ריק</button>
-        <button class="btn ghost small" type="button" data-blank="full">מגרש מלא ריק</button>
+        <button class="btn ghost small" type="button" data-blank="five" aria-pressed="false">חצי מגרש עם 5 שחקנים</button>
+        <button class="btn ghost small" type="button" data-blank="five-d" aria-pressed="false">5 על 5 (עם שומרים)</button>
+        <button class="btn ghost small" type="button" data-blank="half" aria-pressed="false">חצי מגרש ריק</button>
+        <button class="btn ghost small" type="button" data-blank="full" aria-pressed="false">מגרש מלא ריק</button>
       </div>
     </div>
     <form class="card" id="boardForm">
@@ -3136,6 +3136,7 @@ footer { color: var(--muted); font-size: .82rem; }
   });
 
   function renderBoard(dg, isExample) {
+    markBlank(null);
     boardDiagram = JSON.parse(JSON.stringify(dg)); dg = boardDiagram; boardDirty = false;
     var inBank = boardDrillId && drills.some(function (d) { return d.id === boardDrillId; });
     var html = '<div class="sheet-head"><div>' +
@@ -3276,6 +3277,12 @@ footer { color: var(--muted); font-size: .82rem; }
     }).catch(function (err) { $("boardOut").innerHTML = '<div class="error">' + esc(aiError(err)) + "</div>"; })
       .then(function () { clearInterval(tick); btn.disabled = false; });
   });
+  /* show which empty court the coach picked: the picked button is filled, the others outlined */
+  function markBlank(on) {
+    document.querySelectorAll("[data-blank]").forEach(function (x) {
+      var me = x === on; x.classList.toggle("ghost", !me); x.setAttribute("aria-pressed", me ? "true" : "false");
+    });
+  }
   document.querySelectorAll("[data-blank]").forEach(function (b) {
     b.addEventListener("click", function () {
       var k = b.dataset.blank, O = [[25, 30], [8, 22], [42, 22], [17, 9], [33, 9]], players = [];
@@ -3285,6 +3292,7 @@ footer { color: var(--muted); font-size: .82rem; }
       boardTool.mode = players.length ? "arrow" : "addO"; boardTool.pending = null;
       renderBoard({ name: "סרטוט חדש", kind: "play", category: "", level: "", players: "", description: "", points: [], court: k === "full" ? "full" : "half",
         steps: [{ caption: "", players: players, actions: [] }] }, false);
+      markBlank(b);
       var h = $("boardOut"); if (h && h.scrollIntoView) h.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
