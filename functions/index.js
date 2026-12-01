@@ -47,13 +47,14 @@ async function takeQuota(uid, kind) {
 /* a model that answered "busy" is skipped for 10 minutes, so the next calls go straight to one that works */
 const BUSY_UNTIL = {};
 
-async function generate(key, parts, { json, system, lowRes } = {}) {
+async function generate(key, parts, { json, system, lowRes, think } = {}) {
   const body = {
     contents: [{ role: "user", parts }],
     generationConfig: json ? { responseMimeType: "application/json", temperature: 0.4 } : { temperature: 0.7 },
   };
   if (lowRes) body.generationConfig.mediaResolution = "MEDIA_RESOLUTION_LOW"; // enough to read sets, much faster
   if (system) body.systemInstruction = { parts: [{ text: system }] };
+  if (think) body.generationConfig.thinkingConfig = { thinkingLevel: think };   // "low" = fast answers for chat
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
   let lastErr = null, busy = false;
   const now = Date.now();
@@ -82,6 +83,7 @@ async function generate(key, parts, { json, system, lowRes } = {}) {
       if (r.status === 429) { busy = true; BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }          // this model's quota is used up: try the next model
       if (r.status === 404 || r.status === 403) break;       // model not available for this key: try the next model
       if (r.status === 402) throw new HttpsError("failed-precondition", "אין יתרה בחשבון Gemini.");
+      if (r.status === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; attempt--; continue; }   // model does not take the thinking setting: ask again without it
       if (r.status === 400) throw new HttpsError("invalid-argument", "Gemini לא קיבל את הבקשה (ייתכן שהקובץ או הטקסט גדולים מדי).");
       throw new HttpsError("internal", "Gemini החזיר שגיאה.");
     }
@@ -110,7 +112,7 @@ exports.ai = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "5
     .filter((im) => im && typeof im.data === "string" && /^image\//.test(im.mime || ""))
     .map((im) => ({ inline_data: { mime_type: im.mime, data: im.data } }));
   parts.push({ text: prompt });
-  const r = await generate(GEMINI_API_KEY.value(), parts, { json: !!d.json, system: d.system ? String(d.system).slice(0, 20000) : undefined });
+  const r = await generate(GEMINI_API_KEY.value(), parts, { json: !!d.json, system: d.system ? String(d.system).slice(0, 20000) : undefined, think: d.json ? undefined : "low" });
   return d.json ? { json: parseJson(r.text), model: r.model } : { text: r.text, model: r.model };
 });
 
