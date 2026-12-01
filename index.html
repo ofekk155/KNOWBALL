@@ -273,6 +273,8 @@ details.box[open] summary { margin-bottom: 10px; }
 .court-svg .arrowhead.shot { fill: var(--accent); }
 .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .steps.small { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+#boardOut .steps:not(.small) { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+#boardOut .steps:not(.small) .court-svg { max-width: 520px; margin-inline: auto; display: block; width: 100%; }
 .step { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
 .step .cap { font-size: .88rem; }
 .step .cap b { color: var(--court); font-family: var(--font-display); font-weight: 400; margin-inline-end: 4px; }
@@ -840,7 +842,8 @@ footer { color: var(--muted); font-size: .82rem; }
 
   <!-- X&O BOARD -->
   <section class="panel" id="panel-board" role="tabpanel">
-    <div class="card" id="drawOwn" style="margin-bottom:14px;">
+    <div class="side-stack" style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+    <div class="card" id="drawOwn">
       <h2>לשרטט בעצמך</h2>
       <p class="hint" style="margin-top:0;">פותחים מגרש, ומשרטטים עם סרגל הכלים שמעל המגרש.</p>
       <div class="actions">
@@ -894,6 +897,7 @@ footer { color: var(--muted); font-size: .82rem; }
       <button class="btn" type="submit" id="boardBtn">צור סרטוט</button>
       <p class="hint" id="b-imgHint" style="margin:0;"></p>
     </form>
+    </div>
     <div class="sheet" id="boardOut" aria-live="polite"></div>
   </section>
 
