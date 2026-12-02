@@ -31871,7 +31871,391 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/252090/play-Olympiacos--STS-Flare",
    "sourceName": "FastModel PlayBank – Kostas Kalogeropoulos (2017-18)",
    "youtube": "u2MjHWcaKH4",
-   "ytLen": 27
+   "ytLen": 27,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "1 מוסר ל-4; 5 חוסם ל-3 שעולה לכנף (הטעיה)",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 26
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 14,
+        "y": 6
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 36,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 20,
+        "y": 13
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          17,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          19,
+          14
+         ],
+         [
+          10,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מכדרר ל-1 ומוסר לו מיד ליד",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 10,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 36,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 11
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "4",
+        "path": [
+         [
+          29,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          25,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "4",
+        "to": "1"
+       }
+      ]
+     },
+     {
+      "caption": "2 חוסם בבייסליין ל-5 שעובר לבלוק הימני",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 29,
+        "y": 27
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 10,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 36,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 11
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          23,
+          9
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          26,
+          7
+         ],
+         [
+          33,
+          6
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 חוסם ל-2 (חסימה לחוסם); 3 מתפנה לפינה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 29,
+        "y": 27
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 10,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 23,
+        "y": 9
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 6
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          26,
+          13
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          24,
+          15
+         ],
+         [
+          34,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          3,
+          3
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 מוסר ל-2; 5 עולה ומציב פלייר ל-1",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 26,
+        "y": 13
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 34,
+        "y": 24
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 6
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          28,
+          18
+         ],
+         [
+          22,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          14,
+          25
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 מוסר ל-1 לשלשה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 14,
+        "y": 25
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 26,
+        "y": 13
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 34,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 22,
+        "y": 25
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "shot",
+        "from": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -31905,7 +32289,244 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/254699/play-Olympiacos--Transition-Double-Drag",
    "sourceName": "FastModel PlayBank – Kostas Kalogeropoulos",
    "youtube": "N-FiD6dJtd8",
-   "ytLen": 27
+   "ytLen": 27,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "1 מכדרר ומוסר לכנף",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 40,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 22,
+        "y": 36
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 36
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          25,
+          32
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 מחזיר ל-1; 4 ו-5 מציבים דאבל דראג",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 32
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 22,
+        "y": 36
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 36
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          23,
+          30
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          27,
+          29
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 תוקף; x2 נמשך לצלילה של 5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 32,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 23,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 27,
+        "y": 29
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          30,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          28,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          15,
+          27
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 מוסר ל-2 הפתוח לשלשה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 30,
+        "y": 27,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 15,
+        "y": 27
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 10
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "shot",
+        "from": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -31938,7 +32559,214 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/412313/play-Real-Madrid--Zipper-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2021-22)",
    "youtube": "ztEMGmhQSRA",
-   "ytLen": 11
+   "ytLen": 11,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 מציב זיפר ל-2 שעולה לכנף; 1 מוסר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          33,
+          12
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          34,
+          15
+         ],
+         [
+          40,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "5 עולה לפיק אנד רול עם 2; 4 יורד נמוך",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 12
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          26,
+          20
+         ],
+         [
+          37,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          42,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          20,
+          28
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 תוקף מהחסימה ו-5 מתגלגל; 2 קורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 20,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 42,
+        "y": 8
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 37,
+        "y": 25
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          32,
+          22
+         ],
+         [
+          29,
+          16
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          31,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -31973,7 +32801,258 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/433390/play-Real-Madrid--Pin-Down-Handoff-Flare",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2022-23)",
    "youtube": "vfdfkSLEok8",
-   "ytLen": 16
+   "ytLen": 16,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 מציב פין דאון ל-2; 1 מוסר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 15
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          33,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          14
+         ],
+         [
+          38,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 מכדרר ל-1 ומוסר מיד ליד; 4 עולה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 38,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          31,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          29,
+          29
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          17,
+          19
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מציב פלייר ל-2; 1 מוסר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 29,
+        "y": 29,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 31,
+        "y": 27
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          27,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 קורא: זריקה או חדירה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 29,
+        "y": 29
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 36,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 27,
+        "y": 24
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "shot",
+        "from": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32008,7 +33087,283 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/464105/play-Real-Madrid--STS-Zoom-Spain",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "68R6ZIXEprg",
-   "ytLen": 30
+   "ytLen": 30,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "הורנס: 1 מוסר ל-4 וחותך לפוסט",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          26,
+          18
+         ],
+         [
+          31,
+          8
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "חסימה לחוסם: 1 חוסם ל-5, ו-5 חוסם ל-3 שעולה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 31,
+        "y": 8
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "1",
+        "path": [
+         [
+          33,
+          15
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          31,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          40,
+          10
+         ],
+         [
+          37,
+          24
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "זום: 4 מכדרר ל-3 ומוסר מיד ליד; 4 נפתח לכנף",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 33,
+        "y": 15
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 31,
+        "y": 10
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 37,
+        "y": 24
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "4",
+        "path": [
+         [
+          32,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "4",
+        "to": "3"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          42,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "ספיין: 5 חוסם ל-3, ו-1 חוסם בגב לשומר של 5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 33,
+        "y": 15
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 31,
+        "y": 10
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 37,
+        "y": 24,
+        "ball": true
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          31,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "3",
+        "path": [
+         [
+          26,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "1",
+        "path": [
+         [
+          30,
+          17
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          28,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32040,7 +33395,214 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/470576/play-Real-Madrid--Stagger-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "Z0r9uiARa3Q",
-   "ytLen": 12
+   "ytLen": 12,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 ו-5 מציבים סטאגר ל-2; 1 מוסר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 4
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 21,
+        "y": 10
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 17
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          19,
+          8
+         ],
+         [
+          18,
+          15
+         ],
+         [
+          12,
+          23
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 משחק פיק אנד רול עם 5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 12,
+        "y": 23,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 21,
+        "y": 10
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 17
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          14,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          18,
+          23
+         ],
+         [
+          24,
+          18
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          3,
+          3
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          33,
+          27
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מתגלגל, 2 קורא את ההגנה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 33,
+        "y": 27
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 24,
+        "y": 18,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 14,
+        "y": 24
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          20,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          26,
+          13
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32075,7 +33637,215 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/395185/play-Panathinaikos--Pin-Down-to-Double-Drag",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2021-22)",
    "youtube": "QzjwMQmR0Co",
-   "ytLen": 13
+   "ytLen": 13,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 מציב פין דאון ל-3; 2 חותך לפינה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 32,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 20,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 14
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 36,
+        "y": 18
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 42,
+        "y": 24
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          20,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          17,
+          15
+         ],
+         [
+          21,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          47,
+          3
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "3 ו-5 מציבים דאבל דראג ל-1 לצד ימין; 4 מציב פלייר ל-3",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 32,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 21,
+        "y": 27
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 20,
+        "y": 11
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 42,
+        "y": 24
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          28,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          34,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          30,
+          30
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 דוחה את החסימה ותוקף שמאלה וקורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 32,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 30,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 34,
+        "y": 26
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          18,
+          26
+         ],
+         [
+          17,
+          17
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          26,
+          10
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32109,7 +33879,225 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/450450/play-Panathinaikos--DHO-Ghost-Spain-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
    "youtube": "UW1995uSnpU",
-   "ytLen": 12
+   "ytLen": 12,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 עולה לראש; 1 מוסר ל-4 וחותך לפינה; 3 למרפק",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 25,
+        "y": 14
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          26,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          20,
+          15
+         ],
+         [
+          3,
+          3
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          17,
+          19
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מכדרר ל-2 ומוסר מיד ליד",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 26,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "4",
+        "path": [
+         [
+          35,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          38,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "4",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 משחק פיק אנד רול עם 5; 3 יוצא (ספיין)",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 35,
+        "y": 25
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 38,
+        "y": 25,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          35,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          31,
+          22
+         ],
+         [
+          27,
+          16
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          25,
+          27
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32143,7 +34131,216 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/470573/play-Panathinaikos--Step-Up-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "i6ullua96W8",
-   "ytLen": 13
+   "ytLen": 13,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 מציב פיק אנד רול הטעיה ל-1; 1 מוסר ל-4, ו-4 ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 25,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 27
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          24,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       },
+       {
+        "type": "pass",
+        "from": "4",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 משחק פיק אנד פופ עם 4; 4 פותח",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 24,
+        "y": 27
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 27
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 8,
+        "y": 22,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          10,
+          23
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          14,
+          20
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          12,
+          28
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 מוסר ל-1; 5 חוסם ל-1 – פיק אנד רול",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 24,
+        "y": 27
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 12,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 14,
+        "y": 20,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          27,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          31,
+          24
+         ],
+         [
+          30,
+          17
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          24,
+          9
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32175,7 +34372,249 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/471676/play-Panathinaikos--STS-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "ZJNhmgzU-wg",
-   "ytLen": 17
+   "ytLen": 17,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "3 מציב שאפל ל-4 שיורד; 5 מציב דאון סקרין ל-3; 1 מוסר ל-3",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 9
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "3",
+        "path": [
+         [
+          30,
+          17
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          29,
+          12
+         ],
+         [
+          47,
+          3
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          22,
+          13
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          19,
+          17
+         ],
+         [
+          18,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "3"
+       }
+      ]
+     },
+     {
+      "caption": "3 מכדרר ל-2 ומוסר מיד ליד",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 18,
+        "y": 27,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 22,
+        "y": 13
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "3",
+        "path": [
+         [
+          28,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          31,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "3",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          8,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 משחק פיק אנד רול עם 5 וקורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 28,
+        "y": 28
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 22,
+        "y": 13
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 31,
+        "y": 28,
+        "ball": true
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          33,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          28,
+          22
+         ],
+         [
+          26,
+          15
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          30,
+          7
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32209,7 +34648,190 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/424670/play-Fenerbahce--Choice-to-Flare",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "PdoB3Tk521c",
-   "ytLen": 21
+   "ytLen": 21,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "2 יוצא מהחסימה של 4; 1 מוסר ל-2; 3 חותך לפינה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 8
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 29,
+        "y": 12
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          31,
+          9
+         ],
+         [
+          37,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          47,
+          3
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 מחזיר ל-1; 5 מציב פלייר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 37,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 29,
+        "y": 12
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          31,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          41,
+          28
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 מוסר ל-2: שלשה, או פיק אנד רול בצד 2-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 41,
+        "y": 28
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 29,
+        "y": 12
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 31,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "shot",
+        "from": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32243,7 +34865,185 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/431803/play-Fenerbahce--Horns-Set-vs-Hedge",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "zMEkTLMa7UA",
-   "ytLen": 19
+   "ytLen": 19,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "הורנס: 5 חוסם ל-1; ההגנה עושה הדג'",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          28,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          21,
+          25
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 פותח החוצה ומקבל; 4 חותך לסל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 21,
+        "y": 25,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 27
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          34,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "5"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          23,
+          9
+         ],
+         [
+          25,
+          5
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "אם אין טאג מהצד החלש – 4 לבד מתחת לסל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 21,
+        "y": 25
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 25,
+        "y": 5
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 34,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "5",
+        "to": "4"
+       },
+       {
+        "type": "shot",
+        "from": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32278,7 +35078,224 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/440074/play-Fenerbahce--Drag-Screen-vs-Switch",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "lAu12XqKkE4",
-   "ytLen": 38
+   "ytLen": 38,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "דראג 1-5; ההגנה מחליפה ו-5 מתגלגל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 38,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 27,
+        "y": 33
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          27,
+          35
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          31,
+          30
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          30,
+          12
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 מוסר ל-2, ו-2 פנימה ל-5 (מיסמאץ'); 4 עולה למרפק",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 31,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 30,
+        "y": 12
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "5"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          12,
+          12
+         ],
+         [
+          19,
+          19
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          3,
+          3
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מציב פלייר ל-2 – שלשה מהראש כשההגנה עוזרת על 5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 31,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 30,
+        "y": 12,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 19,
+        "y": 19
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          27,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          34,
+          27
+         ],
+         [
+          25,
+          31
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "5",
+        "to": "2"
+       },
+       {
+        "type": "shot",
+        "from": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32312,7 +35329,235 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/487940/play-Fenerbahce-Spain-PnR-SLOB",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2026-27)",
    "youtube": "KKsjba-OmFg",
-   "ytLen": 14
+   "ytLen": 14,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 ו-5 מציבים סטאגר ל-2; 1 מכניס ל-2; 4 לפינה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 50.5,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 30,
+        "y": 10
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 30,
+        "y": 20
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 30,
+        "y": 26
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 10,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          15
+         ],
+         [
+          38,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          47,
+          3
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 נכנס; 2 מכדרר ומוסר ל-1 מיד ליד; 3 לצבע",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 50.5,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 38,
+        "y": 27,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 30,
+        "y": 26
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 10,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          42,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          20,
+          12
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          30,
+          24
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "ספיין: 5 חוסם ל-1, ו-2 חוסם בגב לשומר של 5; 2 לפינה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 42,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 30,
+        "y": 24
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 30,
+        "y": 26
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 20,
+        "y": 12
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          39,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          33,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          28,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          25,
+          18
+         ],
+         [
+          3,
+          3
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32346,7 +35591,263 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/476277/play-Fenerbahce--Zoom-Pin-Punch-Smash-STS",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis (2024-25)",
    "youtube": "mMP_CuwhwUo",
-   "ytLen": 29
+   "ytLen": 29,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 מציב טרנאאוט ל-3; זום של 1 עם 3",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 14
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 13
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 6
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          34,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          38,
+          12
+         ],
+         [
+          33,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "1",
+        "to": "3"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          42,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מציב פין דאון ל-2; 3 מוסר ל-2, ו-2 מוסר ל-4 בפוסט",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 33,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 34,
+        "y": 10
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 13
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 6
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          18,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          15,
+          15
+         ],
+         [
+          14,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "3",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          18,
+          7
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "4"
+       }
+      ]
+     },
+     {
+      "caption": "5 מציב Smash ל-3; 2 מציב דאון סקרין ל-5 – שלשה ל-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 33,
+        "y": 26
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 34,
+        "y": 10
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 7,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 14,
+        "y": 25
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          30,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          24,
+          14
+         ],
+         [
+          21,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          24,
+          20
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          26,
+          24
+         ],
+         [
+          25,
+          30
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "4",
+        "to": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32380,7 +35881,224 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/430333/play-Valencia--Zipper-Pin-Down",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2022-23)",
    "youtube": "T4hNY9Q0ylY",
-   "ytLen": 20
+   "ytLen": 20,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 מציב זיפר ל-2; 1 מוסר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          17,
+          12
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          15,
+          15
+         ],
+         [
+          12,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "5 מחליק מהחסימה ל-2; 2 מכדרר ל-3 ומוסר מיד ליד",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 12,
+        "y": 25,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 12
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          18,
+          22
+         ],
+         [
+          22,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          30,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          25,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "2",
+        "to": "3"
+       }
+      ]
+     },
+     {
+      "caption": "5 מציב פין דאון ל-4; 4 קורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 28
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 12
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 22,
+        "y": 10
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 30,
+        "y": 28,
+        "ball": true
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          17,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          16,
+          15
+         ],
+         [
+          10,
+          23
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "3",
+        "to": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32412,7 +36130,204 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/451387/play-Valencia--Guard-to-Guard-Ghost-Screen",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
    "youtube": "eZKm2LYENJI",
-   "ytLen": 15
+   "ytLen": 15,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 מציב דאון סקרין ל-2; 1 מוסר ל-2; 3 חותך פנימה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 15
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          33,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          14
+         ],
+         [
+          40,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          17,
+          17
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "3 בא כאילו לחסום ל-2 (גוסט) ובורח החוצה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 17,
+        "y": 17
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          36,
+          22
+         ],
+         [
+          25,
+          30
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          8,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 קורא: תוקף את הרווח או מוסר ל-3",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          35,
+          18
+         ],
+         [
+          30,
+          12
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32446,7 +36361,272 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/451388/play-Valencia--DHO-Slip-Screen",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
    "youtube": "GVNsEk1H87k",
-   "ytLen": 18
+   "ytLen": 18,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "1 מוסר ל-4 וחותך",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          22,
+          15
+         ],
+         [
+          18,
+          10
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מכדרר ל-3 ומוסר מיד ליד; 2 מציב דאון סקרין ל-1",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 18,
+        "y": 10
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 22,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "4",
+        "path": [
+         [
+          38,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "4",
+        "to": "3"
+       },
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          18,
+          13
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          17,
+          17
+         ],
+         [
+          22,
+          28
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "3 מכדרר ל-1 ומוסר מיד ליד; 2 יוצא לצד החלש",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 22,
+        "y": 28
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 38,
+        "y": 24
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 18,
+        "y": 13
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "3",
+        "path": [
+         [
+          28,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "3",
+        "to": "1"
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          8,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 עולה כאילו לחסום ומחליק לסל; 1 קורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 22,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 38,
+        "y": 24
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 28,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          20,
+          24
+         ],
+         [
+          24,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          20,
+          20
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32480,7 +36660,293 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/453245/play-Valencia--Horns-Spain-PNR",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "yw0iE8EkwCM",
-   "ytLen": 21
+   "ytLen": 21,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 מציב חסימה רוחבית ל-4; 1 מוסר ל-4",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          21,
+          18
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          25,
+          22
+         ],
+         [
+          34,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       }
+      ]
+     },
+     {
+      "caption": "1 מציב דאון סקרין ל-2 שעושה קרל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 34,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 18
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "1",
+        "path": [
+         [
+          8,
+          12
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          10,
+          9
+         ],
+         [
+          18,
+          14
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 מכדרר ל-1 ומוסר מיד ליד; 1 נפתח לכנף",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 8,
+        "y": 12
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 34,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 18
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 18,
+        "y": 14
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          15,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "4",
+        "path": [
+         [
+          19,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "4",
+        "to": "1"
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          8,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "ספיין: 5 חוסם ל-1, ו-2 חוסם בגב לשומר של 5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 15,
+        "y": 25,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 18
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 18,
+        "y": 14
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          19,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          25,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          21,
+          20
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          25,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32513,7 +36979,221 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/457311/play-Monaco--Ram-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
    "youtube": "KsYTsaUBn1U",
-   "ytLen": 13
+   "ytLen": 13,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 משחק פיק אנד פופ עם 1; 2 חוסם ל-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          28,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          22,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          34,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          15,
+          18
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 צולל לפוסט הנמוך; 2 לראש; 5 עולה לחסום ל-1",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 22,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 34,
+        "y": 27
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 15,
+        "y": 18
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          32,
+          7
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          27,
+          31
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          19,
+          24
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 משחק פיק אנד רול עם 5 וקורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 22,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 19,
+        "y": 24
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 27,
+        "y": 31
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          20,
+          20
+         ],
+         [
+          23,
+          14
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          19,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32547,7 +37227,199 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/466881/play-Monaco--Stack-Stagger-Away-Reject",
    "sourceName": "FastModel PlayBank – Dawson Dean (2023-24)",
    "youtube": "0lWpyP3spSc",
-   "ytLen": 8
+   "ytLen": 8,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "סידור Stack: 3 פותח החוצה ומקבל מ-1",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 31,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 22,
+        "y": 18
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 18
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 14
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 25,
+        "y": 10
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          12,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "3"
+       }
+      ]
+     },
+     {
+      "caption": "1 נכנס לסטאגר עם 5 ו-4 לצד הרחוק",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 31
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 12,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 28,
+        "y": 18
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 14
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 25,
+        "y": 10
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          30,
+          22
+         ],
+         [
+          38,
+          15
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          35,
+          21
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          36,
+          13
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 מתחיל לסטאגר ודוחה אותו – חתך לסל; 3 מוסר ללייאפ",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 38,
+        "y": 15
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 12,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 35,
+        "y": 21
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 14
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 36,
+        "y": 13
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          31,
+          18
+         ],
+         [
+          27,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "3",
+        "to": "2"
+       },
+       {
+        "type": "shot",
+        "from": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32580,7 +37452,226 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/479972/play-Monaco-Pin-down-PnR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "ebuJCZicG54",
-   "ytLen": 17
+   "ytLen": 17,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "1 משחק פיק אנד רול עם 4; 5 מציב פין דאון ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 14
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          22,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          30,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          33,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          13
+         ],
+         [
+          40,
+          24
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 מוסר ל-2; 2 משחק פיק אנד רול עם 5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 30,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 22,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 10
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          38,
+          21
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          34,
+          20
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          25,
+          30
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 מוסר בטוח ל-1; היי-לו מ-1 ל-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 22,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 34,
+        "y": 20,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 38,
+        "y": 21
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          30,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32613,7 +37704,225 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/479821/play-Monaco-Flash-DHO",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "f24tgluwosM",
-   "ytLen": 13
+   "ytLen": 13,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "2 חוסם ל-5 שעולה; 1 מוסר ל-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          32,
+          12
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          35,
+          14
+         ],
+         [
+          36,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "5"
+       }
+      ]
+     },
+     {
+      "caption": "2 מציב חסימה בגב ל-1 שחותך לסל; 4 עולה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 32,
+        "y": 12
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 36,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          27,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          23,
+          18
+         ],
+         [
+          22,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          20,
+          28
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מכדרר ל-2 ומוסר מיד ליד; 2 קורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 22,
+        "y": 6
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 27,
+        "y": 26
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 36,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 20,
+        "y": 28
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          31,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "5",
+        "path": [
+         [
+          33,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "5",
+        "to": "2"
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          28,
+          20
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32645,7 +37954,243 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/448694/play-Barcelona--Stagger-PNR",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
    "youtube": "7YY8d0QsRaI",
-   "ytLen": 14
+   "ytLen": 14,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 ו-5 מציבים סטאגר ל-3; 4 לפינה; 1 מוסר ל-3 וחותך לפינה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 25,
+        "y": 4
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 29,
+        "y": 10
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 29,
+        "y": 17
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          31,
+          8
+         ],
+         [
+          33,
+          15
+         ],
+         [
+          38,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          47,
+          3
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "3"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          20,
+          15
+         ],
+         [
+          3,
+          3
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "3 מכדרר ל-2 ומוסר מיד ליד",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 38,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 29,
+        "y": 17
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          24,
+          29
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "3",
+        "path": [
+         [
+          29,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "3",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          42,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 משחק פיק אנד רול עם 5 וקורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 47,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 29,
+        "y": 17
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 24,
+        "y": 29,
+        "ball": true
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          23,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          19,
+          23
+         ],
+         [
+          21,
+          15
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          25,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32680,7 +38225,397 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/465771/play-Barcelona--Zipper-Shuffle-Flare",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "OfwJiHucuDk",
-   "ytLen": 36
+   "ytLen": 36,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "זיפר: 4 חוסם ל-2 שעולה; 1 מכניס ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 50.5,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 6
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 25,
+        "y": 14
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          29,
+          10
+         ],
+         [
+          33,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          42,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מציב שאפל ל-1 שחותך לסל; 2 מוסר ל-4",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 33,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 25,
+        "y": 14
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          34,
+          20
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          31,
+          15
+         ],
+         [
+          28,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          24,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "4"
+       }
+      ]
+     },
+     {
+      "caption": "אופציה 1: 5 מציב פלייר ל-2 – מסירת סקיפ לשלשה",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 28,
+        "y": 6
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 33,
+        "y": 26
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 24,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 34,
+        "y": 20
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          36,
+          23
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          42,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "4",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "אם אין זריקה: 2 מחזיר ל-4, ו-4 מוסר ל-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 28,
+        "y": 6
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 25,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 24,
+        "y": 28
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 36,
+        "y": 23
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "2",
+        "to": "4"
+       },
+       {
+        "type": "pass",
+        "from": "4",
+        "to": "5"
+       }
+      ]
+     },
+     {
+      "caption": "1 עולה ומציב חסימה בגב ל-4 שחותך לסל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 28,
+        "y": 6
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 25
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 24,
+        "y": 28
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 36,
+        "y": 23,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "1",
+        "path": [
+         [
+          26,
+          15
+         ],
+         [
+          24,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          20,
+          18
+         ],
+         [
+          21,
+          7
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 יוצא לראש ומקבל מ-5; 5 חוסם לו – פיק אנד רול בראש",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 24,
+        "y": 25
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 25
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 21,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 36,
+        "y": 23,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          26,
+          30
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "5",
+        "to": "1"
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          30,
+          28
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32713,7 +38648,208 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/470769/play-Barcelona--Diamond-Cross",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "CT1wakvXT7A",
-   "ytLen": 16
+   "ytLen": 16,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 מציב טרנאאוט ל-3; 1 מוסר ל-3 ו-3 מחזיר",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 25,
+        "y": 8
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 20,
+        "y": 12
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          19,
+          9
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          16,
+          7
+         ],
+         [
+          11,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "3"
+       },
+       {
+        "type": "pass",
+        "from": "3",
+        "to": "1"
+       }
+      ]
+     },
+     {
+      "caption": "3 מציב חסימה רוחבית ל-4; 2 ל-45",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 11,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 19,
+        "y": 9
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "3",
+        "path": [
+         [
+          17,
+          12
+         ],
+         [
+          24,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          30,
+          11
+         ],
+         [
+          19,
+          9
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          10,
+          25
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "1 מוסר ל-4 ליד הסל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 24,
+        "y": 11
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 19,
+        "y": 9
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 19,
+        "y": 9
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 10,
+        "y": 25
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "4"
+       },
+       {
+        "type": "shot",
+        "from": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32747,7 +38883,301 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/479820/play-Barcelona-Pin-Turn-out",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
    "youtube": "TmHr9JLHB7M",
-   "ytLen": 16
+   "ytLen": 16,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "4 ו-5 מציבים סטאגר ל-2; 1 מוסר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 25,
+        "y": 4
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 21,
+        "y": 10
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 17
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          19,
+          8
+         ],
+         [
+          17,
+          15
+         ],
+         [
+          12,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "2 מכדרר ל-1 ומוסר מיד ליד; 2 חותך לצבע",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 12,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 21,
+        "y": 10
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 17
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          18,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          21,
+          29
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "2",
+        "to": "1"
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          24,
+          12
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מציב וויר ל-1; 4 יורד נמוך",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 21,
+        "y": 29,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 24,
+        "y": 12
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 21,
+        "y": 10
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 21,
+        "y": 17
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          23,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "1",
+        "path": [
+         [
+          30,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          18,
+          7
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מציב פין דאון ל-3; 4 מציב טרנאאוט ל-2; 1 קורא",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 30,
+        "y": 26,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 24,
+        "y": 12
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 23,
+        "y": 27
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          40,
+          16
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          42,
+          13
+         ],
+         [
+          45,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          23,
+          9
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          20,
+          9
+         ],
+         [
+          11,
+          22
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32781,7 +39211,255 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/448376/play-Maccabi-Tel-Aviv--PNR-Flare",
    "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
    "youtube": "v11OsB0o3UU",
-   "ytLen": 18
+   "ytLen": 18,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "5 פותח החוצה; 1 מוסר ל-5 וחותך; 4 מציב פין ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 18,
+        "y": 7
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          33,
+          27
+         ]
+        ]
+       },
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "5"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          26,
+          14
+         ],
+         [
+          28,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          18,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          16,
+          15
+         ],
+         [
+          21,
+          27
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מכדרר ל-2 ומוסר מיד ליד; 1 חוסם ל-5",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 28,
+        "y": 6
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 27,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 11
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 21,
+        "y": 27
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "5",
+        "path": [
+         [
+          26,
+          28
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "5",
+        "to": "2"
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          18,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "1",
+        "path": [
+         [
+          28,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 משחק פיק אנד רול עם 5; 4 מציב פלייר ל-1",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 28,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 26,
+        "y": 28
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 18,
+        "y": 11
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 18,
+        "y": 22,
+        "ball": true
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          20,
+          24
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          24,
+          18
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          30,
+          23
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          38,
+          26
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32815,7 +39493,287 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/455629/play-Maccabi-Tel-Aviv--Delay-to-Double-Drag",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "kWXJOGlpuGM",
-   "ytLen": 26
+   "ytLen": 26,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "1 מכניס ל-5; 4 מציב פין דאון ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 25,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 32,
+        "y": 7
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 15
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "5"
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          33,
+          11
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          14
+         ],
+         [
+          33,
+          22
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מוסר ל-2 מיד ליד; 1 חותך לכנף הנגדית; 2 מכדרר לכנף",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 25,
+        "y": 19,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 33,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "handoff",
+        "from": "5",
+        "to": "2"
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          17,
+          25
+         ],
+         [
+          8,
+          22
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "3",
+        "path": [
+         [
+          3,
+          3
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          40,
+          24
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "4 ו-5 מציבים דאבל דראג ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 25,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 33,
+        "y": 11
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          36,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "5",
+        "path": [
+         [
+          33,
+          23
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "2 חודר; 4 פותח, 5 צולל – 2 קורא ומגיב",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 23
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 40,
+        "y": 24,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 36,
+        "y": 25
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 3,
+        "y": 3
+       }
+      ],
+      "actions": [
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          30,
+          24
+         ],
+         [
+          25,
+          18
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          33,
+          29
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "5",
+        "path": [
+         [
+          28,
+          7
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  },
  {
@@ -32849,7 +39807,282 @@
    "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/455735/play-Maccabi-Tel-Aviv--Elbow-Pitch-STS-SPNR",
    "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
    "youtube": "wKXGyQU4DSw",
-   "ytLen": 35
+   "ytLen": 35,
+   "diagram": {
+    "court": "half",
+    "steps": [
+     {
+      "caption": "1 מכניס ל-5 במרפק; 2 נכנס מתחת לסל",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30,
+        "ball": true
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "1",
+        "to": "5"
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          36,
+          10
+         ],
+         [
+          28,
+          7
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "חסימה לחוסם: 2 מציב חסימה בגב ל-1, ו-4 מציב פלייר ל-2",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 25,
+        "y": 30
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 28,
+        "y": 7
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 17,
+        "y": 19
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "2",
+        "path": [
+         [
+          27,
+          25
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "1",
+        "path": [
+         [
+          29,
+          16
+         ],
+         [
+          40,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          24,
+          23
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "2",
+        "path": [
+         [
+          17,
+          28
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "caption": "5 מוסר ל-4; 4 מוסר ל-2 מיד ליד",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 40,
+        "y": 8
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19,
+        "ball": true
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 28
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 24,
+        "y": 23
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "pass",
+        "from": "5",
+        "to": "4"
+       },
+       {
+        "type": "dribble",
+        "from": "4",
+        "path": [
+         [
+          19,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "handoff",
+        "from": "4",
+        "to": "2"
+       }
+      ]
+     },
+     {
+      "caption": "פיק אנד רול צד 2-4",
+      "players": [
+       {
+        "id": "1",
+        "team": "O",
+        "x": 40,
+        "y": 8
+       },
+       {
+        "id": "5",
+        "team": "O",
+        "x": 33,
+        "y": 19
+       },
+       {
+        "id": "2",
+        "team": "O",
+        "x": 17,
+        "y": 28,
+        "ball": true
+       },
+       {
+        "id": "4",
+        "team": "O",
+        "x": 19,
+        "y": 26
+       },
+       {
+        "id": "3",
+        "team": "O",
+        "x": 8,
+        "y": 22
+       }
+      ],
+      "actions": [
+       {
+        "type": "screen",
+        "from": "4",
+        "path": [
+         [
+          15,
+          26
+         ]
+        ]
+       },
+       {
+        "type": "dribble",
+        "from": "2",
+        "path": [
+         [
+          14,
+          22
+         ],
+         [
+          17,
+          14
+         ]
+        ]
+       },
+       {
+        "type": "cut",
+        "from": "4",
+        "path": [
+         [
+          20,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sourceNote": "הסרטוט שלנו, לפי השלבים במקור ובסרטון."
   }
  }
 ]
