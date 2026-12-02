@@ -1004,10 +1004,17 @@ footer { color: var(--muted); font-size: .82rem; }
       return "- {L:" + d.id + "} " + d.name + (d.category ? " | " + d.category : "") +
         (d.description ? " | " + String(d.description).replace(/\s+/g, " ").slice(0, 160) : "") +
         (d.original ? " | מקור: KnowBall Originals, תרגיל שהמאמן של KnowBall בנה ובדק באימונים (אם מתאים לשאלה, הצע אותו קודם וציין שנבנה ע״י המאמן. אין לו סרטון ביוטיוב, אז אל תוסיף לו [[YT:...]])" :
-        " | מקור: " + (d.source ? (d.sourceName || "יש") : "אין") + (d.sourceNote ? " (" + d.sourceNote + ")" : ""));
+        " | מקור: " + (d.source ? (d.sourceName || "יש") : "אין") + (d.sourceNote ? " (" + d.sourceNote + ")" : "") +
+        (srcOf(d).youtube ? " | יש לו סרטון ביוטיוב שנבדק (מופיע אוטומטית עם [[SRC]], בלי [[YT]])" : ""));
     }).join("\n");
   }
   // a bank item copied from the library always uses the library's current (verified) source
+  function ytUrl(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id || "")) ? "https://www.youtube.com/watch?v=" + id : ""; }
+  function vidLink(d, cls) {
+    var u = ytUrl(srcOf(d).youtube);
+    if (u) return '<a class="' + (cls || "hint") + '" href="' + u + '" target="_blank" rel="noopener">▶ צפה בסרטון ביוטיוב ↗</a>';
+    return d.original ? "" : '<a class="hint" href="' + esc(ytSearch(d.name)) + '" target="_blank" rel="noopener">▶ חיפוש סרטון ביוטיוב ↗</a>';
+  }
   function srcOf(d) {
     if (d && d.libId) { var l = library.find(function (x) { return x.id === d.libId; }); if (l) return l; }
     return d;
@@ -1033,7 +1040,8 @@ footer { color: var(--muted); font-size: .82rem; }
       if (!d) return "";
       if (!d.source) return '<span class="hint">(אין מקור שמור לתרגיל הזה)</span>';
       return '<a href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" +
-        (d.sourceNote ? ' <span class="hint">(' + esc(d.sourceNote) + ")</span>" : "");
+        (d.sourceNote ? ' <span class="hint">(' + esc(d.sourceNote) + ")</span>" : "") +
+        (ytUrl(d.youtube) && ytUrl(d.youtube) !== d.source ? ' · <a href="' + ytUrl(d.youtube) + '" target="_blank" rel="noopener">▶ סרטון ↗</a>' : "");
     });
     h = h.replace(/\{[LB]:[^}]+\}/g, "");
     h = h.replace(/\[\[YT:\s*([^\]]+?)\]\]/g, function (m, q) {
@@ -2215,7 +2223,7 @@ footer { color: var(--muted); font-size: .82rem; }
         (d.videoUrl ? '<video controls preload="metadata" playsinline src="' + esc(d.videoUrl) + '"></video>' : "") +
         (srcOf(d).source ? '<a class="hint" href="' + esc(srcOf(d).source) + '" target="_blank" rel="noopener">מקור' + (srcOf(d).sourceName ? ": " + esc(srcOf(d).sourceName) : "") + " ↗</a>" : "") +
         (srcOf(d).sourceNote ? '<div class="hint">' + esc(srcOf(d).sourceNote) + "</div>" : "") +
-        (d.original ? "" : '<a class="hint" href="' + esc(ytSearch(d.name)) + '" target="_blank" rel="noopener">▶ חיפוש סרטון ביוטיוב ↗</a>') +
+        vidLink(d) +
         '<div class="acts">' + (d.diagram && d.diagram.steps ? '<button class="btn ghost small" type="button" data-board="' + esc(d.id) + '">הצג סרטוט</button><button class="btn ghost small" type="button" data-anim="B:' + esc(d.id) + '">▶ הפעל</button>'
           : '<button class="btn ghost small" type="button" data-mkdg="' + esc(d.id) + '">צור סרטוט</button>') +
         '<button class="btn ghost small" type="button" data-edit="' + esc(d.id) + '">ערוך</button>' +
@@ -2243,7 +2251,7 @@ footer { color: var(--muted); font-size: .82rem; }
   $("bankSearch").addEventListener("input", renderBank);
 
   /* admin: copy a bank drill (e.g. one drawn on the X&O board) into the shared library */
-  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original"];
+  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original", "youtube"];
   function publishToLibrary(d, btn) {
     if (!canEditLib || !db) return;
     if (!d.category) { toast("קודם בחר קטגוריה לתרגיל (ערוך ← קטגוריה)"); return; }
@@ -2383,7 +2391,7 @@ footer { color: var(--muted); font-size: .82rem; }
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<div class="mini">' + courtSVG({ court: d.diagram.court, steps: d.diagram.steps }, 0) + "</div>" : "") +
         (d.source ? '<a class="hint" href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" : (d.original ? '<div class="hint">מקור: KnowBall Originals · תרגיל שנבנה ונבדק באימונים</div>' : "")) +
         (d.sourceNote ? '<div class="hint">' + esc(d.sourceNote) + "</div>" : "") +
-        (d.original ? "" : '<a class="hint" href="' + esc(ytSearch(d.name)) + '" target="_blank" rel="noopener">▶ חיפוש סרטון ביוטיוב ↗</a>') +
+        vidLink(d) +
         '<div class="acts">' + (mine[d.id] ? '<button class="btn small done" type="button" disabled>בבנק שלי ✓</button>' : '<button class="btn small" type="button" data-libadd="' + esc(d.id) + '">הוסף לבנק שלי</button>') +
         '<button class="btn ghost small" type="button" data-libdraw="' + esc(d.id) + '">' + (d.diagram ? "הצג סרטוט" : "סרטט") + "</button>" +
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<button class="btn ghost small" type="button" data-anim="L:' + esc(d.id) + '">▶ הפעל</button>' : "") +
@@ -2602,7 +2610,7 @@ footer { color: var(--muted); font-size: .82rem; }
       if (rel.length) ctx += "\n\nתרגילים ומהלכים מהספרייה המשותפת שקשורים לשאלה, עם המקור שלהם:\n" + sourcedText(rel);
       ctx += "\n\nמקורות (חובה): כל פריט ברשימות למעלה מסומן במזהה בסוגריים מסולסלים, למשל {L:abc} או {B:xyz}. כשאתה מזכיר פריט מהרשימות, כתוב אחריו [[SRC:המזהה]] (למשל [[SRC:L:abc]]) והעמוד יכניס את הקישור האמיתי למקור. " +
         "אסור לך לכתוב כתובות אינטרנט בעצמך, אף פעם, גם לא אם אתה זוכר כתובת. כתובת שתכתוב תימחק. " +
-        "אם המאמן מבקש סרטון או יוטיוב, כתוב [[YT: שם התרגיל באנגלית]] והעמוד יהפוך את זה לחיפוש ביוטיוב. אל תוסיף את זה כשלא ביקשו. " +
+        "אם המאמן מבקש סרטון: לפריט שמסומן שיש לו סרטון, [[SRC]] כבר מציג אותו. לפריט בלי סרטון כתוב [[YT: שם התרגיל באנגלית]] והעמוד יהפוך את זה לחיפוש ביוטיוב. אל תוסיף את זה כשלא ביקשו. " +
         "אם שואלים מאיפה תרגיל שאין לו מקור ברשימות (או שהוא רעיון שלך), אמור את זה ישירות, בלי לנחש מקור.";
       ctx += "\n\nענה רק על מה שנשאל, בקצרה. בלי כוכביות או סימוני Markdown.\n\n";
     }
