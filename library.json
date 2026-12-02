@@ -31837,5 +31837,1019 @@
    "youtube": "ai-2UZyboFg",
    "ytLen": 98
   }
+ },
+ {
+  "id": "el-oly-sts-flare",
+  "data": {
+   "kind": "play",
+   "category": "Off-Ball Screens & Cuts",
+   "name": "Olympiacos – STS Flare",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "סט של יאניס ספאירופולוס (יורוליג 2017-18): סטאגר בהטעיה וחסימה לחוסם מכריחים את ההגנה להתחייב, ואז הסנטר מציב חסימת פלייר לרכז – קשה לעצור בלי להחליף ביג על הרכז.",
+   "points": [
+    "1 מוסר ל-4 בראש; סטאגר ל-3 (הטעיה)",
+    "1 מקבל חזרה במסירת יד מ-4",
+    "2 חוסם בבייסליין ל-5, ו-4 חוסם ל-2 (חסימה לחוסם)",
+    "3 מתפנה לפינה – פינה ריקה; 1 מוסר ל-2",
+    "5 מציב פלייר ל-1 – לשלשה"
+   ],
+   "tags": [
+    "sts",
+    "flare",
+    "need a 3",
+    "ato",
+    "פלייר",
+    "olympiacos",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/252090/play-Olympiacos--STS-Flare",
+   "sourceName": "FastModel PlayBank – Kostas Kalogeropoulos (2017-18)",
+   "youtube": "u2MjHWcaKH4",
+   "ytLen": 27
+  }
+ },
+ {
+  "id": "el-oly-transition-double-drag",
+  "data": {
+   "kind": "play",
+   "category": "Drag",
+   "name": "Olympiacos – Transition Double Drag",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מהלך של דייוויד בלאט באולימפיאקוס: דאבל דראג מהיר בטראנזישן, כשההגנה עסוקה בתקשורת על הפיק אנד רול – לשלשה פתוחה.",
+   "points": [
+    "1 מכדרר ומוסר לכנף",
+    "1 ו-5 מציבים דאבל פיק אנד רול",
+    "x2 נמשך לצלילה של 5",
+    "1 פתוח לשלשה"
+   ],
+   "tags": [
+    "double drag",
+    "transition",
+    "need a 3",
+    "דאבל דראג",
+    "olympiacos",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/254699/play-Olympiacos--Transition-Double-Drag",
+   "sourceName": "FastModel PlayBank – Kostas Kalogeropoulos",
+   "youtube": "N-FiD6dJtd8",
+   "ytLen": 27
+  }
+ },
+ {
+  "id": "el-rm-zipper-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Pin-Down",
+   "name": "Real Madrid – Zipper PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ריאל מדריד, פלייאוף יורוליג 2021-22: זיפר לפיק אנד רול, והשוטינג גארד בוחר אופציות.",
+   "points": [
+    "4 מציב זיפר ל-2; 1 מוסר ל-2",
+    "2 משחק פיק אנד רול עם 5",
+    "4 יורד נמוך",
+    "2 קורא את ההגנה"
+   ],
+   "tags": [
+    "zipper",
+    "pick and roll",
+    "זיפר",
+    "real madrid",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/412313/play-Real-Madrid--Zipper-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2021-22)",
+   "youtube": "ztEMGmhQSRA",
+   "ytLen": 11
+  }
+ },
+ {
+  "id": "el-rm-pin-handoff-flare",
+  "data": {
+   "kind": "play",
+   "category": "Pin-Down",
+   "name": "Real Madrid – Pin Down, Handoff, Flare",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ריאל מדריד, יורוליג 2022-23: דאון סקרין, מסירת יד ואחריה פלייר לקלע.",
+   "points": [
+    "5 מציב פין דאון ל-2; 1 מוסר ל-2",
+    "1 ו-2 במסירת יד; 4 עולה",
+    "4 מציב פלייר ל-2; 1 מוסר ל-2",
+    "2 קורא את ההגנה"
+   ],
+   "tags": [
+    "pin down",
+    "handoff",
+    "flare",
+    "need a 3",
+    "ato",
+    "real madrid",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/433390/play-Real-Madrid--Pin-Down-Handoff-Flare",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2022-23)",
+   "youtube": "vfdfkSLEok8",
+   "ytLen": 16
+  }
+ },
+ {
+  "id": "el-rm-sts-zoom-spain",
+  "data": {
+   "kind": "play",
+   "category": "Horns",
+   "name": "Real Madrid – STS – Zoom – Spain",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ריאל מדריד מול בסקוניה בפלייאוף: הורנס לחסימה לחוסם, ממשיך לזום, ונגמר בספיין פיק אנד רול.",
+   "points": [
+    "הורנס, מסירה ל-4; 1 חותך לפוסט",
+    "חסימה לחוסם ואז פעולת זום",
+    "4 נפתח לכנף; 2 ו-3 מחליפים מקומות",
+    "ספיין פיק אנד רול"
+   ],
+   "tags": [
+    "horns",
+    "sts",
+    "zoom",
+    "spain",
+    "ספיין",
+    "real madrid",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/464105/play-Real-Madrid--STS-Zoom-Spain",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "68R6ZIXEprg",
+   "ytLen": 30
+  }
+ },
+ {
+  "id": "el-rm-stagger-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Stagger",
+   "name": "Real Madrid – Stagger PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ריאל מדריד, יורוליג 2024-25: סטאגר שמוביל לפיק אנד רול.",
+   "points": [
+    "4 ו-5 מציבים סטאגר ל-2; 1 מוסר ל-2",
+    "2 משחק פיק אנד רול עם 5",
+    "2 קורא את ההגנה"
+   ],
+   "tags": [
+    "stagger",
+    "pick and roll",
+    "סטאגר",
+    "real madrid",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/470576/play-Real-Madrid--Stagger-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "Z0r9uiARa3Q",
+   "ytLen": 12
+  }
+ },
+ {
+  "id": "el-pao-pin-double-drag",
+  "data": {
+   "kind": "play",
+   "category": "Drag",
+   "name": "Panathinaikos – Pin Down to Double Drag",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "פנאתינייקוס, יורוליג 2021-22: פין דאון לדאבל דראג עם פלייר; הרכז דוחה (Reject) את הפיק אנד רול.",
+   "points": [
+    "5 מציב פין דאון ל-3; 2 חותך לפינה",
+    "3 ו-5 מציבים דאבל דראג ל-1; 4 מציב פלייר ל-3",
+    "1 דוחה את החסימה ותוקף לכיוון השני",
+    "1 קורא את ההגנה"
+   ],
+   "tags": [
+    "double drag",
+    "pin down",
+    "flare",
+    "reject",
+    "דאבל דראג",
+    "panathinaikos",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/395185/play-Panathinaikos--Pin-Down-to-Double-Drag",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2021-22)",
+   "youtube": "QzjwMQmR0Co",
+   "ytLen": 13
+  }
+ },
+ {
+  "id": "el-pao-dho-spain",
+  "data": {
+   "kind": "play",
+   "category": "Zoom & DHO",
+   "name": "Panathinaikos – DHO to Spain PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "פנאתינייקוס, יורוליג 2023-24: מסירת יד שמובילה לפיק אנד רול עם יציאת ספיין.",
+   "points": [
+    "4 עולה לראש; 1 מוסר ל-4 וחותך לפינה; 3 למרפק",
+    "4 במסירת יד עם 2",
+    "2 משחק פיק אנד רול עם 5; 3 יוצא (ספיין)",
+    "2 קורא את ההגנה"
+   ],
+   "tags": [
+    "dho",
+    "spain",
+    "pick and roll",
+    "ספיין",
+    "panathinaikos",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/450450/play-Panathinaikos--DHO-Ghost-Spain-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
+   "youtube": "UW1995uSnpU",
+   "ytLen": 12
+  }
+ },
+ {
+  "id": "el-pao-step-up-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Pick & Roll",
+   "name": "Panathinaikos – Step Up PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "פנאתינייקוס, יורוליג 2024-25: פיק אנד רול הטעיה, פיק אנד פופ, ואז סטפ-אפ אמיתי.",
+   "points": [
+    "5 מציב פיק אנד רול הטעיה ל-1; 1 מוסר ל-4, ו-4 ל-2",
+    "2 משחק פיק אנד פופ עם 4",
+    "2 מוסר ל-1 (או ל-5 אם סוגרים את 1)",
+    "1 משחק פיק אנד רול עם 5 וקורא את ההגנה"
+   ],
+   "tags": [
+    "step up",
+    "pick and pop",
+    "pick and roll",
+    "סטפ אפ",
+    "panathinaikos",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/470573/play-Panathinaikos--Step-Up-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "i6ullua96W8",
+   "ytLen": 13
+  }
+ },
+ {
+  "id": "el-pao-sts-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Pick & Roll",
+   "name": "Panathinaikos – STS PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "פנאתינייקוס, יורוליג 2024-25: חסימה לחוסם שמובילה לפיק אנד רול לשוטינג גארד.",
+   "points": [
+    "3 מציב שאפל ל-4; 5 מציב דאון סקרין ל-3; 1 מוסר ל-3",
+    "4 יוצא לפינה; 3 במסירת יד עם 2",
+    "2 משחק פיק אנד רול עם 5 וקורא את ההגנה"
+   ],
+   "tags": [
+    "sts",
+    "shuffle",
+    "pick and roll",
+    "panathinaikos",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/471676/play-Panathinaikos--STS-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "ZJNhmgzU-wg",
+   "ytLen": 17
+  }
+ },
+ {
+  "id": "el-fb-choice-flare",
+  "data": {
+   "kind": "play",
+   "category": "Off-Ball Screens & Cuts",
+   "name": "Fenerbahce – Choice to Flare",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "פעולה פשוטה של איטודיס מול מכבי: סט Choice לפלייר – שלשה פתוחה או פיק אנד רול בצד.",
+   "points": [
+    "2 יוצא מול 4; 1 מוסר ל-2; 3 חותך לפינה",
+    "2 מחזיר ל-1",
+    "5 מציב פלייר ל-2; 1 מוסר ל-2",
+    "אופציה 1: שלשה אם השומר נתקע. אופציה 2: פיק אנד רול צד 2-5"
+   ],
+   "tags": [
+    "choice",
+    "flare",
+    "ato",
+    "פלייר",
+    "fenerbahce",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/424670/play-Fenerbahce--Choice-to-Flare",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "PdoB3Tk521c",
+   "ytLen": 21
+  }
+ },
+ {
+  "id": "el-fb-horns-vs-hedge",
+  "data": {
+   "kind": "play",
+   "category": "Horns",
+   "name": "Fenerbahce – Horns vs Hedge",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "איטודיס פתח איתו את הרבע השני מול פרטיזן: הורנס נגד הגנת הדג' – ביג אחד פותח החוצה והשני חותך. אם אין טאג מהצד החלש, 4 לבד מתחת לסל.",
+   "points": [
+    "הורנס; 1 משתמש בחסימה של 5",
+    "ההגנה עושה הדג'; 5 פותח החוצה",
+    "1 מוסר ל-5",
+    "4 חותך לסל – פתוח אם אין טאג"
+   ],
+   "tags": [
+    "horns",
+    "hedge",
+    "ato",
+    "הורנס",
+    "fenerbahce",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/431803/play-Fenerbahce--Horns-Set-vs-Hedge",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "zMEkTLMa7UA",
+   "ytLen": 19
+  }
+ },
+ {
+  "id": "el-fb-drag-vs-switch",
+  "data": {
+   "kind": "play",
+   "category": "Drag",
+   "name": "Fenerbahce – Drag Screen vs Switch",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "איך איטודיס תוקף החלפה בדראג: מסירה פנימה למיסמאץ', ובזמן שההגנה נדחסת לעזור – פלייר לשלשה פתוחה מהראש.",
+   "points": [
+    "דראג 1-5; ההגנה מחליפה",
+    "1 מוסר ל-2, ו-2 פנימה ל-5 (מיסמאץ')",
+    "4 עולה מהפינה למרפק; 3 לפינה ואז חתך בייסליין",
+    "4 מציב פלייר ל-2 – שלשה פתוחה כשההגנה עוזרת על 5"
+   ],
+   "tags": [
+    "drag",
+    "switch",
+    "mismatch",
+    "flare",
+    "החלפה",
+    "fenerbahce",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/440074/play-Fenerbahce--Drag-Screen-vs-Switch",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "lAu12XqKkE4",
+   "ytLen": 38
+  }
+ },
+ {
+  "id": "el-fb-spain-slob",
+  "data": {
+   "kind": "play",
+   "category": "SLOB",
+   "name": "Fenerbahce – Spain PnR SLOB",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "פנרבחצ'ה, יורוליג 2026-27: החזרת צד – סטאגר שמוביל לספיין פיק אנד רול.",
+   "points": [
+    "4 ו-5 מציבים סטאגר ל-2; 1 מכניס ל-2; 4 לפינה",
+    "2 במסירת יד עם 1; 3 נכנס לצבע",
+    "1 משחק ספיין פיק אנד רול וקורא; 2 לפינה"
+   ],
+   "tags": [
+    "slob",
+    "spain",
+    "stagger",
+    "החזרת צד",
+    "ספיין",
+    "fenerbahce",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/487940/play-Fenerbahce-Spain-PnR-SLOB",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2026-27)",
+   "youtube": "KKsjba-OmFg",
+   "ytLen": 14
+  }
+ },
+ {
+  "id": "el-fb-zoom-punch-smash",
+  "data": {
+   "kind": "play",
+   "category": "Zoom & DHO",
+   "name": "Fenerbahce – Zoom – Pin – Smash STS",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "יאסיקביצ'יוס בפנרבחצ'ה, 2024-25: זום עם פין דאון, ונגמר בחסימה לחוסם לשלשה של 5.",
+   "points": [
+    "5 מציב טרנאאוט ל-3; זום של 1 עם 3",
+    "4 מציב פין דאון ל-2; 3 מוסר ל-2, ו-2 ל-4",
+    "5 מציב Smash (חסימה בגב כשהכדור בפוסט הנמוך) ל-3",
+    "2 מציב דאון סקרין ל-5 – שלשה ל-5"
+   ],
+   "tags": [
+    "zoom",
+    "sts",
+    "smash",
+    "need a 3",
+    "fenerbahce",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/476277/play-Fenerbahce--Zoom-Pin-Punch-Smash-STS",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis (2024-25)",
+   "youtube": "mMP_CuwhwUo",
+   "ytLen": 29
+  }
+ },
+ {
+  "id": "el-val-zipper-pin",
+  "data": {
+   "kind": "play",
+   "category": "Pin-Down",
+   "name": "Valencia – Zipper Pin Down",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ולנסיה, יורוליג 2022-23: זיפר עם סליפ, ופין דאון ראשי לזריקה.",
+   "points": [
+    "4 מציב זיפר ל-2; 1 מוסר ל-2",
+    "5 מחליק (סליפ) מהחסימה ל-2; 2 במסירת יד עם 3",
+    "5 מציב פין דאון ל-4",
+    "4 קורא את ההגנה"
+   ],
+   "tags": [
+    "zipper",
+    "slip",
+    "pin down",
+    "זיפר",
+    "valencia",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/430333/play-Valencia--Zipper-Pin-Down",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2022-23)",
+   "youtube": "T4hNY9Q0ylY",
+   "ytLen": 20
+  }
+ },
+ {
+  "id": "el-val-ghost",
+  "data": {
+   "kind": "play",
+   "category": "Ghost",
+   "name": "Valencia – Guard-to-Guard Ghost",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ולנסיה, יורוליג 2023-24: גוסט בין שני גארדים, והשוטינג גארד קורא.",
+   "points": [
+    "4 מציב דאון סקרין ל-2; 1 מוסר ל-2; 3 חותך פנימה",
+    "3 עושה גוסט ל-2",
+    "2 קורא את ההגנה"
+   ],
+   "tags": [
+    "ghost",
+    "guard to guard",
+    "גוסט",
+    "valencia",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/451387/play-Valencia--Guard-to-Guard-Ghost-Screen",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
+   "youtube": "eZKm2LYENJI",
+   "ytLen": 15
+  }
+ },
+ {
+  "id": "el-val-dho-slip",
+  "data": {
+   "kind": "play",
+   "category": "Zoom & DHO",
+   "name": "Valencia – DHO Slip Screen",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ולנסיה, יורוליג 2023-24: שרשרת מסירות יד שנגמרת בסליפ של 5, והרכז קורא.",
+   "points": [
+    "1 מוסר ל-4 וחותך",
+    "4 במסירת יד עם 3; 2 מציב דאון סקרין ל-1",
+    "3 במסירת יד עם 1; 2 יוצא לצד החלש",
+    "5 מחליק מהחסימה ל-1; 1 קורא את ההגנה"
+   ],
+   "tags": [
+    "dho",
+    "slip",
+    "ato",
+    "סליפ",
+    "valencia",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/451388/play-Valencia--DHO-Slip-Screen",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
+   "youtube": "GVNsEk1H87k",
+   "ytLen": 18
+  }
+ },
+ {
+  "id": "el-val-horns-spain",
+  "data": {
+   "kind": "play",
+   "category": "Horns",
+   "name": "Valencia – Horns Spain PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ולנסיה פתחה איתו את הרבע השני מול ברצלונה: הורנס עם חסימה רוחבית, דאון סקרין, מסירת יד – ונגמר בספיין.",
+   "points": [
+    "5 מציב חסימה רוחבית ל-4; 1 מוסר ל-4",
+    "1 מציב דאון סקרין ל-2 שעושה קרל",
+    "4 במסירת יד עם 1, ונפתח לכנף",
+    "ספיין פיק אנד רול"
+   ],
+   "tags": [
+    "horns",
+    "spain",
+    "cross screen",
+    "ספיין",
+    "valencia",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/453245/play-Valencia--Horns-Spain-PNR",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "yw0iE8EkwCM",
+   "ytLen": 21
+  }
+ },
+ {
+  "id": "el-mon-ram-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Ram",
+   "name": "Monaco – Ram PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מונאקו, יורוליג 2023-24: ראם לפיק אנד רול, והרכז קורא.",
+   "points": [
+    "4 משחק פיק אנד פופ עם 1; 2 חוסם ל-5",
+    "4 פותח ואז צולל לפוסט הנמוך; 2 לראש",
+    "5 משחק פיק אנד רול עם 1",
+    "1 קורא את ההגנה"
+   ],
+   "tags": [
+    "ram",
+    "pick and roll",
+    "ראם",
+    "monaco",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/457311/play-Monaco--Ram-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
+   "youtube": "KsYTsaUBn1U",
+   "ytLen": 13
+  }
+ },
+ {
+  "id": "el-mon-stagger-reject",
+  "data": {
+   "kind": "play",
+   "category": "Stagger",
+   "name": "Monaco – Stack Stagger Away Reject",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מונאקו 2023-24 למייק ג'יימס: מסידור Stack, סטאגר רחוק מהכדור – והוא דוחה את הסטאגר ללייאפ בדלת האחורית.",
+   "points": [
+    "סידור Stack; 3 פותח החוצה לקבל מ-1",
+    "1 נכנס לסטאגר עם 5",
+    "2 דוחה (Reject) את הסטאגר – חתך לסל"
+   ],
+   "tags": [
+    "stagger",
+    "reject",
+    "backdoor",
+    "late game",
+    "דלת אחורית",
+    "monaco",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/466881/play-Monaco--Stack-Stagger-Away-Reject",
+   "sourceName": "FastModel PlayBank – Dawson Dean (2023-24)",
+   "youtube": "0lWpyP3spSc",
+   "ytLen": 8
+  }
+ },
+ {
+  "id": "el-mon-pin-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Pin-Down",
+   "name": "Monaco – Pin Down PnR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מונאקו, פלייאוף יורוליג: פין דאון לפיק אנד רול לשוטינג גארד.",
+   "points": [
+    "1 משחק פיק אנד רול עם 4; 5 מציב פין דאון ל-2",
+    "1 מוסר ל-2",
+    "2 משחק פיק אנד רול עם 5",
+    "מסירה בטוחה ל-1, ומשם היי-לו ל-5"
+   ],
+   "tags": [
+    "pin down",
+    "pick and roll",
+    "high low",
+    "monaco",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/479972/play-Monaco-Pin-down-PnR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "ebuJCZicG54",
+   "ytLen": 17
+  }
+ },
+ {
+  "id": "el-mon-flash-dho",
+  "data": {
+   "kind": "play",
+   "category": "Zoom & DHO",
+   "name": "Monaco – Flash DHO",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מונאקו, פלייאוף יורוליג: סט שבנוי סביב מסירת יד של הביג, והשוטינג גארד קורא.",
+   "points": [
+    "2 חוסם ל-5; 1 מוסר ל-5",
+    "2 מציב חסימה בגב ל-1; 4 עולה",
+    "5 במסירת יד עם 2",
+    "2 קורא את ההגנה"
+   ],
+   "tags": [
+    "dho",
+    "flash",
+    "back screen",
+    "monaco",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/479821/play-Monaco-Flash-DHO",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "f24tgluwosM",
+   "ytLen": 13
+  }
+ },
+ {
+  "id": "el-bar-stagger-pnr",
+  "data": {
+   "kind": "play",
+   "category": "Stagger",
+   "name": "Barcelona – Stagger – DHO – PNR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ברצלונה, יורוליג 2023-24: סטאגר, מסירת יד ופיק אנד רול.",
+   "points": [
+    "4 ו-5 מציבים סטאגר ל-3; 4 לפינה; 1 מוסר ל-3 וחותך לפינה",
+    "2 ו-3 במסירת יד",
+    "2 משחק פיק אנד רול עם 5 וקורא"
+   ],
+   "tags": [
+    "stagger",
+    "dho",
+    "pick and roll",
+    "barcelona",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/448694/play-Barcelona--Stagger-PNR",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
+   "youtube": "7YY8d0QsRaI",
+   "ytLen": 14
+  }
+ },
+ {
+  "id": "el-bar-slob-zipper-shuffle-flare",
+  "data": {
+   "kind": "play",
+   "category": "SLOB",
+   "name": "Barcelona – SLOB Zipper – Shuffle – Flare",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "החזרת צד של ברצלונה עם כמה פעולות ברצף: זיפר, שאפל, פלייר לקלע הטוב – ונגמר בחסימה בגב ופיק אנד רול 1-5.",
+   "points": [
+    "זיפר; 1 מכניס ל-2",
+    "5 מציב שאפל ל-1; 2 מוסר ל-4",
+    "אופציה 1: 5 מציב פלייר ל-2 – מסירת סקיפ לשלשה",
+    "4 מוסר ל-5; 1 מציב חסימה בגב ל-4; 5 מוסר ל-1 ופיק אנד רול בראש"
+   ],
+   "tags": [
+    "slob",
+    "zipper",
+    "shuffle",
+    "flare",
+    "החזרת צד",
+    "barcelona",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/465771/play-Barcelona--Zipper-Shuffle-Flare",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "OfwJiHucuDk",
+   "ytLen": 36
+  }
+ },
+ {
+  "id": "el-bar-diamond-cross",
+  "data": {
+   "kind": "play",
+   "category": "Off-Ball Screens & Cuts",
+   "name": "Barcelona – Diamond Cross",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ברצלונה, יורוליג 2024-25: סידור יהלום עם חסימה רוחבית לזריקה.",
+   "points": [
+    "5 מציב טרנאאוט ל-3; 1 מוסר ל-3 ו-3 מחזיר",
+    "3 מציב חסימה רוחבית ל-4; 2 ל-45",
+    "1 מוסר ל-4"
+   ],
+   "tags": [
+    "diamond",
+    "cross screen",
+    "turnout",
+    "חסימה רוחבית",
+    "barcelona",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/470769/play-Barcelona--Diamond-Cross",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "CT1wakvXT7A",
+   "ytLen": 16
+  }
+ },
+ {
+  "id": "el-bar-pin-turnout",
+  "data": {
+   "kind": "play",
+   "category": "Pin-Down",
+   "name": "Barcelona – Pin / Turn Out",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "ברצלונה, פלייאוף יורוליג: אופציה של פין דאון או טרנאאוט, והרכז קורא.",
+   "points": [
+    "4 ו-5 מציבים סטאגר ל-2; 1 מוסר ל-2; 2 במסירת יד עם 1",
+    "2 חותך לצבע; 5 מציב וויר ל-1; 4 יורד נמוך",
+    "5 מציב פין דאון ל-3; 4 טרנאאוט ל-2",
+    "1 קורא את ההגנה"
+   ],
+   "tags": [
+    "pin down",
+    "turnout",
+    "veer",
+    "טרנאאוט",
+    "barcelona",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/479820/play-Barcelona-Pin-Turn-out",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2024-25)",
+   "youtube": "TmHr9JLHB7M",
+   "ytLen": 16
+  }
+ },
+ {
+  "id": "el-mac-pnr-flare",
+  "data": {
+   "kind": "play",
+   "category": "Pick & Roll",
+   "name": "Maccabi Tel Aviv – PnR Flare",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מכבי, יורוליג 2023-24: פיק אנד רול ופלייר לזריקה.",
+   "points": [
+    "5 פותח החוצה; 1 מוסר ל-5 וחותך; 4 מציב פין ל-2",
+    "5 במסירת יד עם 2; 2 מכדרר למרפק; 1 חוסם ל-5",
+    "2 משחק פיק אנד רול עם 5; 4 מציב פלייר ל-1",
+    "1 קורא את ההגנה"
+   ],
+   "tags": [
+    "pick and roll",
+    "flare",
+    "dho",
+    "פלייר",
+    "maccabi tel aviv",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/448376/play-Maccabi-Tel-Aviv--PNR-Flare",
+   "sourceName": "FastModel PlayBank – Antonios Kourmoulis (2023-24)",
+   "youtube": "v11OsB0o3UU",
+   "ytLen": 18
+  }
+ },
+ {
+  "id": "el-mac-delay-double-drag",
+  "data": {
+   "kind": "play",
+   "category": "Delay",
+   "name": "Maccabi Tel Aviv – Delay to Double Drag",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מכבי פתחה איתו מול וירטוס: דיליי – פין רחב, מסירת יד מהביג, ונגמר בדאבל דראג.",
+   "points": [
+    "1 מכניס ל-5; 4 מציב פין דאון ל-2",
+    "5 במסירת יד עם 2; 1 חותך לכנף הנגדית",
+    "4 ו-5 מציבים דאבל דראג ל-2",
+    "2 חודר; 4 פותח, 5 צולל – 2 קורא ומגיב"
+   ],
+   "tags": [
+    "delay",
+    "double drag",
+    "dho",
+    "דיליי",
+    "maccabi tel aviv",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/455629/play-Maccabi-Tel-Aviv--Delay-to-Double-Drag",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "kWXJOGlpuGM",
+   "ytLen": 26
+  }
+ },
+ {
+  "id": "el-mac-elbow-pitch-sts",
+  "data": {
+   "kind": "play",
+   "category": "Pick & Roll",
+   "name": "Maccabi Tel Aviv – Elbow Pitch – STS – Side PnR",
+   "level": "בוגרים",
+   "players": "5 על 5",
+   "leagues": [
+    "EuroLeague"
+   ],
+   "minutes": null,
+   "description": "מכבי מול וירטוס: מסירה למרפק, חסימה לחוסם עם פלייר, מסירת יד – ונגמר בפיק אנד רול בצד.",
+   "points": [
+    "1 מכניס ל-5; 2 נכנס מתחת לסל",
+    "2 מציב חסימה בגב ל-1; 4 מציב פלייר ל-2",
+    "5 מוסר ל-4; 4 במסירת יד עם 2",
+    "פיק אנד רול צד 2-4"
+   ],
+   "tags": [
+    "elbow",
+    "sts",
+    "flare",
+    "side pick and roll",
+    "maccabi tel aviv",
+    "euroleague",
+    "יורוליג"
+   ],
+   "source": "https://playbank.fastmodelsports.com/library/basketball/fastdraw/455735/play-Maccabi-Tel-Aviv--Elbow-Pitch-STS-SPNR",
+   "sourceName": "FastModel PlayBank – Stavros Evgeniadis",
+   "youtube": "wKXGyQU4DSw",
+   "ytLen": 35
+  }
  }
 ]
