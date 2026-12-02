@@ -297,6 +297,10 @@ details.box[open] summary { margin-bottom: 10px; }
 .toast { position: fixed; bottom: 18px; inset-inline-start: 50%; transform: translateX(50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .toast.show { opacity: 1; }
 footer { color: var(--muted); font-size: .82rem; }
+  .vidbtn { display:inline-flex; align-items:center; gap:4px; margin:6px 0 2px; padding:5px 10px; border-radius:999px; border:1px solid #e5484d33; background:#fff5f5; color:#c4262b; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  .vidbtn.on { background:#c4262b; color:#fff; }
+  .vidbox { position:relative; width:100%; aspect-ratio:16/9; margin:6px 0 4px; border-radius:10px; overflow:hidden; background:#000; }
+  .vidbox iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -1365,11 +1369,28 @@ footer { color: var(--muted); font-size: .82rem; }
   }
   // a bank item copied from the library always uses the library's current (verified) source
   function ytUrl(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id || "")) ? "https://www.youtube.com/watch?v=" + id : ""; }
-  function vidLink(d, cls) {
-    var u = ytUrl(srcOf(d).youtube);
-    if (u) return '<a class="' + (cls || "hint") + '" href="' + u + '" target="_blank" rel="noopener">▶ צפה בסרטון ביוטיוב ↗</a>';
+  function fmtLen(n) { n = Math.round(n || 0); return Math.floor(n / 60) + ":" + ("0" + (n % 60)).slice(-2); }
+  function vidLink(d) {
+    var l = srcOf(d), id = l.youtube;
+    if (ytUrl(id)) {
+      var st = +l.ytStart || 0, url = ytUrl(id) + (st ? "&t=" + st + "s" : "");
+      var len = l.ytLen ? " (" + fmtLen(l.ytLen) + ")" : "";
+      if (l.ytNoEmbed) return '<a class="hint" href="' + url + '" target="_blank" rel="noopener">▶ סרטון' + len + " ↗</a>";
+      return '<button type="button" class="vidbtn" data-yt="' + esc(id) + '" data-yts="' + st + '" data-yte="' + (+l.ytEnd || "") + '">▶ צפה בסרטון' + len + "</button>";
+    }
     return d.original ? "" : '<a class="hint" href="' + esc(ytSearch(d.name)) + '" target="_blank" rel="noopener">▶ חיפוש סרטון ביוטיוב ↗</a>';
   }
+  // inline player: opens inside the card, no jump to YouTube
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-yt]"); if (!b) return;
+    var next = b.nextElementSibling;
+    if (next && next.classList.contains("vidbox")) { next.remove(); b.classList.remove("on"); return; }
+    var id = b.getAttribute("data-yt"); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var q = "autoplay=1&rel=0&playsinline=1&modestbranding=1" + (+b.getAttribute("data-yts") ? "&start=" + (+b.getAttribute("data-yts")) : "") + (+b.getAttribute("data-yte") ? "&end=" + (+b.getAttribute("data-yte")) : "");
+    var box = document.createElement("div"); box.className = "vidbox";
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + "?" + q + '" title="סרטון התרגיל" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+    b.after(box); b.classList.add("on");
+  });
   function srcOf(d) {
     if (d && d.libId) { var l = library.find(function (x) { return x.id === d.libId; }); if (l) return l; }
     return d;
@@ -1396,7 +1417,7 @@ footer { color: var(--muted); font-size: .82rem; }
       if (!d.source) return '<span class="hint">(אין מקור שמור לתרגיל הזה)</span>';
       return '<a href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" +
         (d.sourceNote ? ' <span class="hint">(' + esc(d.sourceNote) + ")</span>" : "") +
-        (ytUrl(d.youtube) && ytUrl(d.youtube) !== d.source ? ' · <a href="' + ytUrl(d.youtube) + '" target="_blank" rel="noopener">▶ סרטון ↗</a>' : "");
+        (ytUrl(d.youtube) ? " " + vidLink(d) : "");
     });
     h = h.replace(/\{[LB]:[^}]+\}/g, "");
     h = h.replace(/\[\[YT:\s*([^\]]+?)\]\]/g, function (m, q) {
@@ -2606,7 +2627,7 @@ footer { color: var(--muted); font-size: .82rem; }
   $("bankSearch").addEventListener("input", renderBank);
 
   /* admin: copy a bank drill (e.g. one drawn on the X&O board) into the shared library */
-  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original", "youtube"];
+  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original", "youtube", "ytStart", "ytEnd", "ytLen", "ytNoEmbed"];
   function publishToLibrary(d, btn) {
     if (!canEditLib || !db) return;
     if (!d.category) { toast("קודם בחר קטגוריה לתרגיל (ערוך ← קטגוריה)"); return; }

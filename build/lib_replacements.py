@@ -153,3 +153,57 @@ SOURCE_FIX = {
  "cov-blitz-rot": (YT + "02XXe-gDDK0", "UnforgivingHoops (YouTube)"),
  "pd-slip": (YT + "sw62XYBlxZ0", "Effective Basketball (YouTube)"),
 }
+
+# Round 2 (short videos): long videos (> ~5 min) swapped for short exact ones, or trimmed to the chapter.
+SHORT_VIDEO = {  # id -> (youtube, start, end)
+ "cc-23zone-offense": ("TYSBWUAR0qE", 32, 153),
+ "cc-transition-offense": ("IrOszzy0e34", 82, 256),
+ "pd-reads": ("KUwCc7ShcRQ", 21, 200),
+ "cc-one-more": ("UF4D1iSPHms", None, None),
+ "cc-read-react": ("sm1vwxIzU54", None, None),
+ "cc-rebound-outlet": ("rgnJhadgdb4", None, None),
+ "cc-stationary-circle": ("IC9WsV0vkTo", None, None),
+ "cc-wissel-leadup": ("zFZEqPFnhPA", None, None),
+ "cc-wissel-offdribble": ("_Nal6rMynR8", None, None),
+ "delay-split": ("vtNaPBiA1MI", None, None),
+ "flp-elbow": ("8G2ZpMALHcY", None, None),
+ "ghost-flare-late": ("HL0tAjXtInQ", None, None),
+ "ghost-mismatch": ("BOu-6JYnBes", None, None),
+ "pb-chicago": ("TSoNsTwms8Q", None, None),
+ "pb-iverson": ("N4c0EMfU8nM", None, None),
+ "pb-rescreen": ("sWHo8fjjSR4", None, None),
+ "pb-step-up": ("rTUT4II11jU", None, None),
+ "pb-zoom": ("lTk55cz37rQ", None, None),
+ "pb-zoom-hg": ("7D0rg1da-x8", None, None),
+ "pd-zipper": ("yavr1yVhmks", None, None),
+ "z-tri2": ("ai-2UZyboFg", None, None),
+}
+DROP_VIDEO = ["pb-side-pnr"]  # no short exact video found -> search link only
+
+# Round 2: replacement drills whose own video was long -> rebuilt on a short video
+REPL2 = {
+ "yt-iisalo-transition-spacing": R("yt-traversi-transition-a-shots", "practice", "Transition", "3-Player Transition Drill: Pace, Spacing, A-Shots (Missy Traversi)", "נוער", "שלשות",
+   "תרגיל טראנזישן לשלושה שחקנים של מיסי טרברסי (מרימאק קולג'): ספרינט עם מטרה, יצירת זוויות מסירה, מילוי הריווח הנכון וסיום בריצה. סופרים חזרות ומתרגלים זריקות איכותיות (A shots) בקצב משחק.",
+   ["ספרינט עם מטרה – לא סתם לרוץ", "ליצור זווית מסירה ולמלא את הריווח הנכון", "לסיים בריצה, בזריקה טובה", "לספור חזרות"],
+   ["transition", "spacing", "pace", "טראנזישן", "ריווח"], "zQWQ5F3D7SU", "Championship Productions", ["NCAA"]),
+ "yt-late-switch-pick-pop": R("yt-virginia-pick-pop-defense", "play", "Pick & Roll Defense", "Defending the Pick and Pop (Virginia)", "בוגרים", "2 על 2 + קלעים",
+   "איך וירג'יניה מגינה על פיק אנד פופ – קטע וידאו קצר מתוך ההגנה שלהם.",
+   ["לא לתת ל-Popper זריקה פתוחה", "תקשורת בין שני השומרים"],
+   ["pick and pop", "ball screen defense", "פיק אנד פופ"], "v2ypa79bZP8", "Tucker and Thorson Basketball", ["NCAA"]),
+ "yt-villanova-late-wrap-switch": R("yt-randall-ball-screen-defense-drill", "practice", "Pick & Roll Defense", "Ball Screen Defense Drill (Lance Randall)", "בוגרים", "2 על 2 + קלעים",
+   "תרגיל הגנה על חסימה על הכדור של לאנס רנדל (מאמן סיינט ליאו, ומאמן בליגת הקיץ של מינסוטה).",
+   ["תקשורת לפני החסימה", "שני השומרים עובדים יחד"],
+   ["ball screen defense", "drill", "הגנה על פיק אנד רול"], "MTZeGO4djLM", "Championship Productions"),
+ "yt-hedge-and-plug": R("yt-iisalo-hedge-plug", "play", "Pick & Roll Defense", "Hedge & Plug (Tuomas Iisalo)", "בוגרים", "2 על 2 + קלעים",
+   "ההגנה של טואמס איסאלו (טלקום בון) על פיק אנד רול: הביג יוצא בהדג' אגרסיבי על הכדור, והשומר של הכדור לא רודף מעל – הוא סוגר (Plug) את הגלגול הקצר ואת מסירת הכיס, במקום ששניים יהיו על הכדור.",
+   ["הביג – הדג' אגרסיבי על הכדרר", "השומר של הכדור סוגר את הגלגול הקצר / מסירת הכיס", "לא שני שומרים על הכדור"],
+   ["hedge", "plug", "short roll", "הדג'", "גלגול קצר"], "78hqNkdbNuI", "Slappin' Glass", ["FIBA"]),
+ "yt-spain-pnr-nba": R("yt-simple-spain-set", "play", "Pick & Roll", "Simple Spain – Pick and Roll Set", "נוער", "5 על 5",
+   "סט פשוט שמשתמש בפעולת ספיין – חסימה על השומר של המתגלגל – בתוך פיק אנד רול, כדי לפתוח שחקנים.",
+   ["חסימה בגב לשומר של המתגלגל", "הקלע שחסם יוצא לשלוש אם עוזרים"],
+   ["spain", "pick and roll", "ספיין"], "UtczkbgEs2Q", "Hoops Companion"),
+ "yt-razooky-sg-workout": R("yt-duke-5-shot", "practice", "Shooting", "Duke 5-Shot Series (Jon Scheyer)", "נוער", "אישי עם מכונת קליעה",
+   "תרגיל שג'ון שייר מריץ בכל אימון של דיוק: 5 זריקות ברצף, כל אחת מנקודה אחרת במשחק – זריקה מפלייר, זריקת מגע בצבע, שלשה מהראש אחרי חסימה וחזרה, זריקת מגע מריבאונד התקפה, ושלשה אחרי גוסט. קלעת או החטאת – זזים מיד לזריקה הבאה.",
+   ["5 זריקות ברצף, כל אחת ממצב משחק אחר", "קלעת או החטאת – ממשיכים מיד", "קשיחות מנטלית"],
+   ["shooting", "duke", "game shots", "קליעה"], "O1A2Q41d81g", "Shoot-A-Way", ["NCAA"]),
+}
