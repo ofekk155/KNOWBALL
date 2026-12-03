@@ -168,6 +168,12 @@ th { color: var(--muted); font-size: .82rem; }
 .chip { font: inherit; font-size: .85rem; background: var(--bg); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; text-align: start; }
 .modal { position: fixed; inset: 0; background: rgba(20,20,20,.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 12px; }
 .modal[hidden] { display: none !important; }
+.fbk-fab { position: fixed; left: 12px; bottom: 12px; z-index: 40; border: 1px solid var(--line, #ddd); background: var(--card, #fff); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .85rem; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; }
+.fbk-fab[hidden] { display: none; }
+@media print { .fbk-fab { display: none; } }
+.fbk-item { border: 1px solid var(--line, #ddd); border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: .88rem; }
+.fbk-item.done { opacity: .55; }
+.fbk-item .meta { font-size: .78rem; color: var(--muted, #777); }
 .modal-card { background: var(--bg); border-radius: 14px; padding: 14px 16px; width: min(560px, 100%); max-height: 94vh; overflow: auto; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .modal-head h3 { margin: 0; }
@@ -771,6 +777,24 @@ footer { color: var(--muted); font-size: .82rem; }
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<button type="button" class="fbk-fab no-export" id="fbkOpen" title="דווח על בעיה או שלח הצעה">💬 דיווח / הצעה</button>
+<div class="modal" id="fbkModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbkTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="fbkTitle">דיווח על בעיה / הצעה</h3><button type="button" class="btn ghost small" id="fbkClose" aria-label="סגור">✕</button></div>
+    <p class="hint" style="margin-top:0;">מה לא עבד, מה חסר, או מה היה עוזר לך. ההודעה מגיעה ישירות למי שבונה את KnowBall, יחד עם המסך שבו היית.</p>
+    <label>סוג
+      <select id="fbkKind"><option value="bug">משהו לא עובד</option><option value="idea">הצעה / משהו שחסר</option><option value="drill">תרגיל או סרטוט לא מדויק</option><option value="other">אחר</option></select>
+    </label>
+    <label>מה קרה? <textarea id="fbkText" rows="5" maxlength="3000" placeholder="למשל: בלוח X&amp;O לחצתי על 'הפעל' והאנימציה נעצרה בשלב 2"></textarea></label>
+    <p class="hint" id="fbkCtx" style="margin:4px 0 0;"></p>
+    <p class="hint" style="margin:4px 0 0;">לא לכתוב כאן מידע רגיש על שחקנים (פציעות, מידע רפואי).</p>
+    <div class="actions" style="margin-top:10px;"><button class="btn small" type="button" id="fbkSend">שלח</button><span class="hint" id="fbkMsg"></span></div>
+    <div id="fbkAdmin" hidden style="border-top:1px solid var(--line,#ddd); margin-top:12px; padding-top:10px;">
+      <strong>דיווחים שהתקבלו</strong> <span class="hint" id="fbkCount"></span>
+      <div id="fbkList" style="margin-top:6px;"></div>
+    </div>
+  </div>
+</div>
 <div class="modal" id="animModal" hidden role="dialog" aria-modal="true" aria-labelledby="animTitle">
   <div class="modal-card">
     <div class="modal-head"><h3 id="animTitle"></h3><button type="button" class="btn ghost small" id="animClose" aria-label="סגור">✕</button></div>
@@ -2011,6 +2035,51 @@ footer { color: var(--muted); font-size: .82rem; }
       if (nc !== (d.category || "") && !catFixed[d.id]) { catFixed[d.id] = 1; profileRef.collection("drills").doc(d.id).update({ category: nc }).catch(function () {}); }
     });
   }
+  /* ---------- feedback: "report a problem / suggestion" ---------- */
+  var FBK_KIND = { bug: "משהו לא עובד", idea: "הצעה", drill: "תרגיל / סרטוט", other: "אחר" };
+  function fbkContext() {
+    var tabName = (typeof TAB_NAMES !== "undefined" && TAB_NAMES[curTab]) || (curTab === "board" ? "לוח X&O" : curTab);
+    var c = "מסך: " + tabName;
+    if (curTab === "board" && typeof boardDiagram !== "undefined" && boardDiagram && boardDiagram.name) c += " · סרטוט: " + boardDiagram.name;
+    return c;
+  }
+  function fbkOpen() {
+    $("fbkCtx").textContent = "יצורף אוטומטית: " + fbkContext();
+    $("fbkMsg").textContent = ""; $("fbkSend").disabled = false;
+    $("fbkModal").hidden = false; setTimeout(function () { try { $("fbkText").focus(); } catch (e) {} }, 50);
+    if (canEditLib && db) fbkLoad();
+  }
+  $("fbkOpen").addEventListener("click", fbkOpen);
+  $("fbkClose").addEventListener("click", function () { $("fbkModal").hidden = true; });
+  $("fbkModal").addEventListener("click", function (e) { if (e.target === $("fbkModal")) $("fbkModal").hidden = true; });
+  $("fbkSend").addEventListener("click", function () {
+    var text = $("fbkText").value.trim();
+    if (!text) { $("fbkMsg").textContent = "כתוב כמה מילים על מה שקרה."; return; }
+    if (!db || !uid) { $("fbkMsg").textContent = "צריך להיות מחובר כדי לשלוח."; return; }
+    var email = ""; try { email = (window.firebase && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.email) || ""; } catch (e) {}
+    $("fbkSend").disabled = true; $("fbkMsg").textContent = "שולח…";
+    db.collection("feedback").add({ uid: uid, email: email, kind: $("fbkKind").value, text: text.slice(0, 3000), tab: curTab, context: fbkContext(),
+      ua: String(navigator.userAgent || "").slice(0, 200), createdAt: Date.now(), status: "new" }).then(function () {
+      $("fbkText").value = ""; $("fbkMsg").textContent = ""; $("fbkModal").hidden = true; toast("תודה! הדיווח נשלח");
+    }, function (e) { $("fbkSend").disabled = false; $("fbkMsg").textContent = "השליחה לא הצליחה. נסה שוב."; });
+  });
+  /* admin: read the reports inside the same window */
+  function fbkLoad() {
+    $("fbkAdmin").hidden = false; $("fbkList").innerHTML = '<p class="hint">טוען…</p>';
+    db.collection("feedback").get().then(function (qs) {
+      var items = qs.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; }).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      var open = items.filter(function (x) { return x.status !== "done"; }).length;
+      $("fbkCount").textContent = items.length ? "(" + open + " פתוחים מתוך " + items.length + ")" : "";
+      $("fbkList").innerHTML = items.length ? items.map(function (x) {
+        return '<div class="fbk-item' + (x.status === "done" ? " done" : "") + '"><div class="meta">' + esc(new Date(x.createdAt || 0).toLocaleString("he-IL")) + " · " + esc(x.email || x.uid || "") + " · " + esc(FBK_KIND[x.kind] || x.kind || "") + " · " + esc(x.context || "") + '</div><div style="white-space:pre-wrap;">' + esc(x.text || "") + "</div>" +
+          (x.status === "done" ? "" : '<button class="btn ghost small" type="button" data-fbkdone="' + esc(x.id) + '" style="margin-top:4px;">טופל ✓</button>') + "</div>";
+      }).join("") : '<p class="hint">אין דיווחים עדיין.</p>';
+      $("fbkList").querySelectorAll("[data-fbkdone]").forEach(function (b) {
+        b.addEventListener("click", function () { b.disabled = true; db.collection("feedback").doc(b.dataset.fbkdone).update({ status: "done" }).then(fbkLoad, function () { b.disabled = false; toast("לא הצלחתי לעדכן"); }); });
+      });
+    }, function () { $("fbkList").innerHTML = '<p class="hint">אין גישה לדיווחים.</p>'; });
+  }
+
   /* ---------- tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-tab]"));
   var curTab = "practice", tabHist = [];
@@ -3286,7 +3355,7 @@ footer { color: var(--muted); font-size: .82rem; }
       boardHist.push({ dg: JSON.stringify(boardDiagram), ex: boardIsEx, id: boardDrillId, link: boardLink, from: boardFromTab });
       if (boardHist.length > 15) boardHist.shift();
     }
-    if (!boardRestoring && curTab !== "board") boardFromTab = curTab;
+    if (!boardRestoring && curTab !== "board") boardFromTab = isExample ? null : curTab;
     boardIsEx = !!isExample;
     boardDiagram = JSON.parse(JSON.stringify(dg)); dg = boardDiagram; boardDirty = false;
     var inBank = boardDrillId && drills.some(function (d) { return d.id === boardDrillId; });

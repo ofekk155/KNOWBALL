@@ -25,6 +25,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: What changed (deploy the server only when its code changed, so running video analyses are not cut off)
+        id: changed
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" != "push" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            echo "functions=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qE '^(functions/|firebase.json|\.github/workflows/deploy-backend.yml)'; then
+            echo "functions=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "functions=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,7 +66,11 @@ jobs:
             echo "Gemini key already in Secret Manager."
           fi
       - name: Deploy functions and Firestore rules
+        if: steps.changed.outputs.functions == 'true'
         run: npx -y firebase-tools@latest deploy --only functions,firestore:rules --project "$PROJECT" --non-interactive --force
+      - name: Deploy Firestore rules only (server code unchanged)
+        if: steps.changed.outputs.functions != 'true'
+        run: npx -y firebase-tools@latest deploy --only firestore:rules --project "$PROJECT" --non-interactive
       - name: Deploy Storage rules
         continue-on-error: true
         run: npx -y firebase-tools@latest deploy --only storage --project "$PROJECT" --non-interactive
