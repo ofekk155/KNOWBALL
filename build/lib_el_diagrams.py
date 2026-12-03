@@ -3,8 +3,10 @@ def D(start, steps, court="half"):
     pos = {k: [v[0], v[1]] for k, v in start.items()}
     ball = next(k for k, v in start.items() if len(v) > 2 and v[2])
     out = []
-    for cap, acts in steps:
-        players = [{"id": k, "team": "O", "x": p[0], "y": p[1], **({"ball": True} if k == ball else {})} for k, p in pos.items()]
+    for st in steps:
+        cap, acts = st[0], st[1]
+        if len(st) > 2: ball = st[2]
+        players = [{"id": k, "team": ("X" if k.startswith("x") else "O"), "x": p[0], "y": p[1], **({"ball": True} if k == ball else {})} for k, p in pos.items()]
         actions, newball = [], ball
         for a in acts:
             t = a[0]
