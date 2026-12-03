@@ -69,6 +69,7 @@ h1 .dot { color: var(--accent); }
 .led.off { background: #c0392b; }
 
 nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab.backtab { background: var(--card, #fff); border-style: dashed; font-weight: 600; }
 @media (max-width: 600px) {
   .wrap { padding: 12px 12px 40px; gap: 12px; }
   header { padding-bottom: 8px; gap: 6px; }
@@ -337,6 +338,7 @@ footer { color: var(--muted); font-size: .82rem; }
   </details>
 
   <nav class="tabs" role="tablist">
+    <button class="tab backtab" type="button" id="navBack" title="חזרה למסך הקודם" aria-label="חזרה למסך הקודם" hidden>→ חזרה</button>
     <button class="tab" role="tab" aria-selected="true" data-tab="practice">מערך אימון</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="week">תכנון שבועי</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="scout">סקאוט יריב</button>
@@ -2010,14 +2012,40 @@ footer { color: var(--muted); font-size: .82rem; }
     });
   }
   /* ---------- tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  function showTab(name) {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-tab]"));
+  var curTab = "practice", tabHist = [];
+  function syncNavBack() { var b = $("navBack"); if (b) b.hidden = !tabHist.length && !(curTab === "board" && boardHist.length); }
+  function showTab(name, fromHistory) {
+    if (!fromHistory && name !== curTab) {
+      tabHist.push(curTab); if (tabHist.length > 30) tabHist.shift();
+    }
+    curTab = name;
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
     document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + name); });
     var cur = tabs.find ? tabs.find(function (t) { return t.dataset.tab === name; }) : null;
     try { if (cur && window.innerWidth <= 600) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {}
+    syncNavBack();
   }
   tabs.forEach(function (t) { t.addEventListener("click", function () { showTab(t.dataset.tab); }); });
+  /* one step back: first undo the last board change (when on the board), otherwise the previous screen */
+  function goBack() {
+    if (curTab === "board" && boardHist.length) { boardBack(); return true; }
+    if (!tabHist.length) return false;
+    showTab(tabHist.pop(), true); syncNavBack(); return true;
+  }
+  $("navBack").addEventListener("click", goBack);
+  /* phone / browser Back button: we keep one guard entry in the history (added on a click, since browsers skip entries added
+     without one). Back lands on the base entry: we run our own back step, and the next click re-arms the guard.
+     With nothing left to go back to, Back leaves the page as usual. */
+  var navArmed = false;
+  function armBack() { if (navArmed) return; try { window.history.pushState({ kbGuard: 1 }, ""); navArmed = true; } catch (e) {} }
+  document.addEventListener("click", armBack, true);
+  window.addEventListener("popstate", function (e) {
+    if (e.state && e.state.kbGuard) { navArmed = true; return; }
+    navArmed = false;
+    if (!goBack()) { try { window.history.back(); } catch (er) {} }
+  });
+
 
   /* ---------- practice plan render ---------- */
   function planBlocksHTML(plan, withActions) {
@@ -3137,6 +3165,16 @@ footer { color: var(--muted); font-size: .82rem; }
 
   var imagesOk = false, maxImages = 5;
   var boardFiles = [], boardDiagram = null, boardDrillId = null, boardLink = "";
+  var boardHist = [], boardIsEx = true, boardFromTab = null, boardRestoring = false;
+  var TAB_NAMES = { practice: "מערך אימון", week: "תכנון שבועי", scout: "סקאוט יריב", game: "תוכנית משחק", library: "ספריית תרגילים", bank: "בנק תרגילים", roster: "סגל", journal: "יומן אימונים", chat: "שאל את העוזר" };
+  function boardBack() {
+    var h = boardHist.pop(); if (!h) return;
+    if (boardDirty && !confirm("יש שינויים בסרטוט שלא נשמרו. לחזור בכל זאת?")) { boardHist.push(h); return; }
+    boardRestoring = true;
+    boardDrillId = h.id; boardLink = h.link; boardFromTab = h.from;
+    renderBoard(JSON.parse(h.dg), h.ex);
+    boardRestoring = false; markBlank(null); syncNavBack();
+  }
 
   function extractFrames(file, n, maxW) {
     return new Promise(function (resolve, reject) {
@@ -3244,13 +3282,22 @@ footer { color: var(--muted); font-size: .82rem; }
 
   function renderBoard(dg, isExample) {
     markBlank(null);
+    if (!boardRestoring && boardDiagram && dg !== boardDiagram) {
+      boardHist.push({ dg: JSON.stringify(boardDiagram), ex: boardIsEx, id: boardDrillId, link: boardLink, from: boardFromTab });
+      if (boardHist.length > 15) boardHist.shift();
+    }
+    if (!boardRestoring && curTab !== "board") boardFromTab = curTab;
+    boardIsEx = !!isExample;
     boardDiagram = JSON.parse(JSON.stringify(dg)); dg = boardDiagram; boardDirty = false;
     var inBank = boardDrillId && drills.some(function (d) { return d.id === boardDrillId; });
     var html = '<div class="sheet-head"><div>' +
       (isExample ? '<span class="tag">דוגמה. העלה סרטון או כתוב תיאור ולחץ "צור סרטוט"</span>' : '<span class="tag ' + (dg.kind === "play" ? "play" : "bank") + '">' + (dg.kind === "play" ? "מהלך משחק" : "תרגיל אימון") + "</span>") +
       (isExample ? "<h2>" + esc(dg.name || "סרטוט") + "</h2>" : '<h2 contenteditable="true" id="boardName" dir="auto" title="לחץ כדי לשנות את השם" class="editable-title">' + esc(dg.name || "סרטוט") + "</h2>") +
       '<p class="meta">' + esc([dg.category, dg.level, dg.players ? dg.players + " שחקנים" : ""].filter(Boolean).join(" · ")) + "</p></div>" +
-      '<div class="actions no-export">' + (!isExample && db ? '<button class="btn small" type="button" id="boardSave">' + (inBank ? "עדכן בבנק" : "שמור לבנק") + "</button>" : "") +
+      '<div class="actions no-export">' +
+      (boardHist.length ? '<button class="btn ghost small" type="button" id="boardBack" title="ביטול – חזרה לסרטוט שהיה לפני">↩ חזרה לסרטוט הקודם</button>' : "") +
+      (boardFromTab && TAB_NAMES[boardFromTab] ? '<button class="btn ghost small" type="button" id="boardBackTab">→ חזרה ל' + TAB_NAMES[boardFromTab] + "</button>" : "") +
+      (!isExample && db ? '<button class="btn small" type="button" id="boardSave">' + (inBank ? "עדכן בבנק" : "שמור לבנק") + "</button>" : "") +
       (!isExample && db && assetsNs && boardVideoFile && !boardDrillId ? '<label style="flex-direction:row; align-items:center; gap:6px; font-weight:400; font-size:.85rem;"><input type="checkbox" id="b-attachVid" style="width:auto;"' + (boardVideoFile.size <= 20 * 1048576 ? " checked" : " disabled") + "> לשמור גם את הסרטון" + (boardVideoFile.size > 20 * 1048576 ? " (גדול מ-20MB)" : "") + "</label>" : "") +
       (dg.steps && dg.steps.length ? '<button class="btn ghost small" type="button" data-anim="board">▶ הפעל</button>' : "") + shareButtons("shBoard") + "</div></div>";
     if (!isExample) html += '<div class="edit-hint no-export">תיקון ידני: בחר כלי בסרגל (הזזה, הוספת שחקן או שומר, כדור, חץ, מחיקה) ולחץ על המגרש. אחרי שינוי לחץ "' + (inBank ? "עדכן בבנק" : "שמור לבנק") + '".</div>';
@@ -3270,6 +3317,9 @@ footer { color: var(--muted); font-size: .82rem; }
     }
     wireShare("shBoard", $("boardOut"), dg.name || "סרטוט", (dg.name || "") + "\n" + (dg.description || "") + ((dg.points || []).length ? "\n\nדגשים:\n• " + dg.points.join("\n• ") : "") + (boardLink ? "\n\nמקור: " + boardLink : ""));
     var sv = $("boardSave"); if (sv) sv.addEventListener("click", function () { saveBoardToBank(sv); });
+    var bb = $("boardBack"); if (bb) bb.addEventListener("click", boardBack);
+    var bt = $("boardBackTab"); if (bt) bt.addEventListener("click", function () { var t = boardFromTab; if (t) showTab(t); });
+    if (typeof syncNavBack === "function") syncNavBack();
     var ff = $("fixForm");
     if (ff) ff.addEventListener("submit", function (e) {
       e.preventDefault(); var t = $("fixText").value.trim(); if (!t || !sample) return;
@@ -3395,7 +3445,7 @@ footer { color: var(--muted); font-size: .82rem; }
       var k = b.dataset.blank, O = [[25, 30], [8, 22], [42, 22], [17, 9], [33, 9]], players = [];
       if (k === "five" || k === "five-d") O.forEach(function (q, i) { players.push({ id: String(i + 1), team: "O", x: q[0], y: q[1], ball: i === 0 }); });
       if (k === "five-d") O.forEach(function (q, i) { var dx = 25 - q[0], dy = 5.25 - q[1], L = Math.hypot(dx, dy) || 1; players.push({ id: "x" + (i + 1), team: "X", x: Math.round((q[0] + dx / L * 3) * 10) / 10, y: Math.round((q[1] + dy / L * 3) * 10) / 10 }); });
-      boardDrillId = null; boardLink = ""; boardVideoFile = null;
+      boardDrillId = null; boardLink = ""; boardVideoFile = null; boardFromTab = null;
       boardTool.mode = players.length ? "arrow" : "addO"; boardTool.pending = null;
       renderBoard({ name: "סרטוט חדש", kind: "play", category: "", level: "", players: "", description: "", points: [], court: k === "full" ? "full" : "half",
         steps: [{ caption: "", players: players, actions: [] }] }, false);
