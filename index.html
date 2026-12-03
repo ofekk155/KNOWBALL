@@ -299,6 +299,10 @@ details.box[open] summary { margin-bottom: 10px; }
 footer { color: var(--muted); font-size: .82rem; }
   .vidbtn { display:inline-flex; align-items:center; gap:4px; margin:6px 0 2px; padding:5px 10px; border-radius:999px; border:1px solid #e5484d33; background:#fff5f5; color:#c4262b; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
   .vidbtn.on { background:#c4262b; color:#fff; }
+  .pbbtn { margin-inline-start:6px; background:#f3f6ff; color:#2b4bb0; border-color:#2b4bb033; }
+  .pbbtn.on { background:#2b4bb0; color:#fff; }
+  .pbbox { width:100%; margin:6px 0 4px; overflow:hidden; border-radius:10px; background:#fff; }
+  .pbbox iframe { display:block; border:0; max-width:100%; }
   .vidbox { position:relative; width:100%; aspect-ratio:16/9; margin:6px 0 4px; border-radius:10px; overflow:hidden; background:#000; }
   .vidbox iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 </style>
@@ -1380,6 +1384,24 @@ footer { color: var(--muted); font-size: .82rem; }
     }
     return d.original ? "" : '<a class="hint" href="' + esc(ytSearch(d.name)) + '" target="_blank" rel="noopener">▶ חיפוש סרטון ביוטיוב ↗</a>';
   }
+  // original PlayBank diagram via FastModel's official embed (allowed by their embed terms; credits + link back are inside the embed)
+  function pbLink(d) {
+    var l = srcOf(d);
+    if (!/^\d{3,9}$/.test(String(l.pbId || ""))) return "";
+    return '<button type="button" class="vidbtn pbbtn" data-pb="' + l.pbId + '" data-pbn="' + (+l.pbFrames || 1) + '">📋 הסרטוט המקורי (PlayBank)</button>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pb]"); if (!b) return;
+    var next = b.nextElementSibling;
+    if (next && next.classList.contains("pbbox")) { next.remove(); b.classList.remove("on"); return; }
+    var id = b.getAttribute("data-pb"), n = Math.max(1, Math.min(8, +b.getAttribute("data-pbn") || 1));
+    if (!/^\d{3,9}$/.test(id)) return;
+    var box = document.createElement("div"); box.className = "pbbox"; b.after(box);
+    var w = Math.max(260, Math.min(640, box.clientWidth || 320)), cols = w >= 460 ? 2 : 1, fw = w / cols;
+    var h = Math.ceil(n / cols) * Math.round(fw * 0.78) + 44;
+    box.innerHTML = '<iframe src="https://content.fastmodelsports.com/embedImage.jsp?pageId=' + id + "&start=1&count=" + n + "&width=" + w + "&columns=" + cols + '&backgroundColor=%23FFFFFF" width="' + w + '" height="' + h + '" frameborder="0" scrolling="no" loading="lazy" title="סרטוט מקורי – FastModel PlayBank"></iframe>';
+    b.classList.add("on");
+  });
   // inline player: opens inside the card, no jump to YouTube
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-yt]"); if (!b) return;
@@ -2599,7 +2621,7 @@ footer { color: var(--muted); font-size: .82rem; }
         (d.videoUrl ? '<video controls preload="metadata" playsinline src="' + esc(d.videoUrl) + '"></video>' : "") +
         (srcOf(d).source ? '<a class="hint" href="' + esc(srcOf(d).source) + '" target="_blank" rel="noopener">מקור' + (srcOf(d).sourceName ? ": " + esc(srcOf(d).sourceName) : "") + " ↗</a>" : "") +
         (srcOf(d).sourceNote ? '<div class="hint">' + esc(srcOf(d).sourceNote) + "</div>" : "") +
-        vidLink(d) +
+        vidLink(d) + pbLink(d) +
         '<div class="acts">' + (d.diagram && d.diagram.steps ? '<button class="btn ghost small" type="button" data-board="' + esc(d.id) + '">הצג סרטוט</button><button class="btn ghost small" type="button" data-anim="B:' + esc(d.id) + '">▶ הפעל</button>'
           : '<button class="btn ghost small" type="button" data-mkdg="' + esc(d.id) + '">צור סרטוט</button>') +
         '<button class="btn ghost small" type="button" data-edit="' + esc(d.id) + '">ערוך</button>' +
@@ -2627,7 +2649,7 @@ footer { color: var(--muted); font-size: .82rem; }
   $("bankSearch").addEventListener("input", renderBank);
 
   /* admin: copy a bank drill (e.g. one drawn on the X&O board) into the shared library */
-  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original", "youtube", "ytStart", "ytEnd", "ytLen", "ytNoEmbed"];
+  var LIB_FIELDS = ["kind", "name", "category", "level", "players", "minutes", "description", "points", "tags", "diagram", "leagues", "source", "sourceName", "sourceNote", "original", "youtube", "ytStart", "ytEnd", "ytLen", "ytNoEmbed", "pbId", "pbFrames"];
   function publishToLibrary(d, btn) {
     if (!canEditLib || !db) return;
     if (!d.category) { toast("קודם בחר קטגוריה לתרגיל (ערוך ← קטגוריה)"); return; }
@@ -2767,7 +2789,7 @@ footer { color: var(--muted); font-size: .82rem; }
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<div class="mini">' + courtSVG({ court: d.diagram.court, steps: d.diagram.steps }, 0) + "</div>" : "") +
         (d.source ? '<a class="hint" href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" : (d.original ? '<div class="hint">מקור: KnowBall Originals · תרגיל שנבנה ונבדק באימונים</div>' : "")) +
         (d.sourceNote ? '<div class="hint">' + esc(d.sourceNote) + "</div>" : "") +
-        vidLink(d) +
+        vidLink(d) + pbLink(d) +
         '<div class="acts">' + (mine[d.id] ? '<button class="btn small done" type="button" disabled>בבנק שלי ✓</button>' : '<button class="btn small" type="button" data-libadd="' + esc(d.id) + '">הוסף לבנק שלי</button>') +
         '<button class="btn ghost small" type="button" data-libdraw="' + esc(d.id) + '">' + (d.diagram ? "הצג סרטוט" : "סרטט") + "</button>" +
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<button class="btn ghost small" type="button" data-anim="L:' + esc(d.id) + '">▶ הפעל</button>' : "") +
