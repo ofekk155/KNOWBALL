@@ -1398,7 +1398,7 @@ footer { color: var(--muted); font-size: .82rem; }
     if (!/^\d{3,9}$/.test(id)) return;
     var box = document.createElement("div"); box.className = "pbbox"; b.after(box);
     var w = Math.max(260, Math.min(640, box.clientWidth || 320)), cols = w >= 460 ? 2 : 1, fw = w / cols;
-    var h = Math.ceil(n / cols) * Math.round(fw * 0.78) + 44;
+    var h = Math.ceil(n / cols) * Math.round(fw * (cols > 1 ? 0.92 : 0.8)) + 44;
     box.innerHTML = '<iframe src="https://content.fastmodelsports.com/embedImage.jsp?pageId=' + id + "&start=1&count=" + n + "&width=" + w + "&columns=" + cols + '&backgroundColor=%23FFFFFF" width="' + w + '" height="' + h + '" frameborder="0" scrolling="no" loading="lazy" title="סרטוט מקורי – FastModel PlayBank"></iframe>';
     b.classList.add("on");
   });
