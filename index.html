@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KnowBall</title>
+<title>KNOWBALL</title>
+<meta name="apple-mobile-web-app-title" content="KNOWBALL">
+<meta name="application-name" content="KNOWBALL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -643,7 +645,7 @@ footer { color: var(--muted); font-size: .82rem; }
 <body>
 <div id="kbAuth" dir="rtl">
   <form class="card" id="kbForm" novalidate>
-    <h1 dir="ltr">Know<span class="dot">Ball</span></h1>
+    <h1 dir="ltr">KNOW<span class="dot">BALL</span></h1>
     <p class="kb-tag" dir="ltr">The AI assistant for basketball coaches</p>
     <div id="kbTitle" style="font-weight:700; margin-bottom:4px;">כניסה</div>
     <label for="kbEmail">אימייל</label>
@@ -660,7 +662,7 @@ footer { color: var(--muted); font-size: .82rem; }
     </div>
   </form>
   <div class="card" id="kbVerify" hidden>
-    <h1 dir="ltr">Know<span class="dot">Ball</span></h1>
+    <h1 dir="ltr">KNOW<span class="dot">BALL</span></h1>
     <div style="font-weight:700; margin:14px 0 6px;">אימות כתובת המייל</div>
     <p style="margin:0 0 6px;">שלחנו מייל עם קישור אימות אל <strong id="kbVerEmail" dir="ltr"></strong>.</p>
     <p class="hint" style="margin:0 0 12px;">לוחצים על הקישור במייל (בדוק גם בספאם), חוזרים לכאן ולוחצים "אישרתי".</p>
@@ -673,7 +675,7 @@ footer { color: var(--muted); font-size: .82rem; }
 <div class="wrap">
   <header>
     <div>
-      <h1 dir="ltr" style="text-align:right">Know<span class="dot">Ball</span></h1>
+      <h1 dir="ltr" style="text-align:right">KNOW<span class="dot">BALL</span></h1>
       <p class="sub" dir="ltr" style="text-align:right">The AI assistant for basketball coaches</p>
     </div>
     <div class="status">
@@ -1128,7 +1130,7 @@ footer { color: var(--muted); font-size: .82rem; }
     </div>
   </section>
 
-  <footer>KnowBall · אב-טיפוס. התשובות נוצרות ע"י AI. תמיד תפעיל שיקול דעת מקצועי, ובמיוחד בעניינים של פציעות ועומסים. הבנק והיומן פרטיים לכל מאמן שנכנס לעמוד.</footer>
+  <footer>KNOWBALL · אב-טיפוס. התשובות נוצרות ע"י AI. תמיד תפעיל שיקול דעת מקצועי, ובמיוחד בעניינים של פציעות ועומסים. הבנק והיומן פרטיים לכל מאמן שנכנס לעמוד.</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1136,7 +1138,7 @@ footer { color: var(--muted); font-size: .82rem; }
 <div class="modal" id="fbkModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbkTitle">
   <div class="modal-card">
     <div class="modal-head"><h3 id="fbkTitle">דיווח על בעיה / הצעה</h3><button type="button" class="btn ghost small" id="fbkClose" aria-label="סגור">✕</button></div>
-    <p class="hint" style="margin-top:0;">מה לא עבד, מה חסר, או מה היה עוזר לך. ההודעה מגיעה ישירות למי שבונה את KnowBall, יחד עם המסך שבו היית.</p>
+    <p class="hint" style="margin-top:0;">מה לא עבד, מה חסר, או מה היה עוזר לך. ההודעה מגיעה ישירות למי שבונה את KNOWBALL, יחד עם המסך שבו היית.</p>
     <label>סוג
       <select id="fbkKind"><option value="bug">משהו לא עובד</option><option value="idea">הצעה / משהו שחסר</option><option value="drill">תרגיל או סרטוט לא מדויק</option><option value="other">אחר</option></select>
     </label>
@@ -1567,7 +1569,7 @@ footer { color: var(--muted); font-size: .82rem; }
     return "<!DOCTYPE html>\n<html lang=\"he\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
       "<title>" + esc(title) + "</title><style>" + css +
       "\nbody{padding:14px;max-width:820px;margin:0 auto}.pb-item{margin-bottom:16px}.pb-ok{background:#d8f0dc!important;border-color:#2e8b57!important}.pb-bad{background:#f7d9d6!important;border-color:#c0392b!important}.pb-anim .court-svg,.pb-static .court-svg{max-width:420px}</style></head><body>" +
-      "<header><h1>" + esc(title) + "</h1><p class=\"meta\">" + items.length + " פריטים · נוצר ב-KnowBall · לחץ \"הפעל\" כדי לראות כל מהלך זז, ובחר את המספר שלך כדי לראות את התפקיד שלך.</p></header>" +
+      "<header><h1>" + esc(title) + "</h1><p class=\"meta\">" + items.length + " פריטים · נוצר ב-KNOWBALL · לחץ \"הפעל\" כדי לראות כל מהלך זז, ובחר את המספר שלך כדי לראות את התפקיד שלך.</p></header>" +
       '<main id="pb"></main><script>window.__PB=' + json + ";\nwindow.__PEOPLE=" + JSON.stringify(people).replace(/</g, "\\u003c") + ";\nvar svgSeq=0;\n" + fns + "\n" + viewer + "</scr" + "ipt></body></html>";
   }
   $("pbBuild").addEventListener("click", function () {
@@ -2324,7 +2326,7 @@ footer { color: var(--muted); font-size: .82rem; }
     if (st.c && !cnt[st.c]) st.c = "";
     var chip = function (attr, val, label, on, n) { return '<button type="button" class="chip" ' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + (n != null ? "<small>(" + n + ")</small>" : "") + "</button>"; };
     var h = '<div class="crow groups">' + chip("data-cg", "", "הכול", !st.g, items.length) +
-      (orig ? chip("data-cg", ORIG, "★ KnowBall Originals", st.g === ORIG, orig).replace('class="chip"', 'class="chip orig"') : "") + groups.map(function (g) { return chip("data-cg", g, g, st.g === g, gcnt[g]); }).join("") + "</div>";
+      (orig ? chip("data-cg", ORIG, "★ KNOWBALL Originals", st.g === ORIG, orig).replace('class="chip"', 'class="chip orig"') : "") + groups.map(function (g) { return chip("data-cg", g, g, st.g === g, gcnt[g]); }).join("") + "</div>";
     if (st.g && st.g !== ORIG) {
       var subs = st.g === "Other" ? Object.keys(cnt).filter(function (c) { return groupOf(c) === "Other"; }).sort() : (CAT_GROUPS.filter(function (g) { return g[0] === st.g; })[0] || [0, []])[1].filter(function (c) { return cnt[c]; });
       h += '<div class="crow subs">' + chip("data-cc", "", "כל " + st.g, !st.c) + subs.map(function (c) { return chip("data-cc", c, c, st.c === c, cnt[c]); }).join("") + "</div>";
@@ -2884,7 +2886,7 @@ footer { color: var(--muted); font-size: .82rem; }
         (d.description ? '<div class="desc">' + esc(d.description) + "</div>" : "") +
         (d.points && d.points.length ? list(d.points) : "") +
         (d.diagram && d.diagram.steps && d.diagram.steps.length ? '<div class="mini">' + courtSVG({ court: d.diagram.court, steps: d.diagram.steps }, 0) + "</div>" : "") +
-        (d.source ? '<a class="hint" href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" : (d.original ? '<div class="hint">מקור: KnowBall Originals · תרגיל שנבנה ונבדק באימונים</div>' : "")) +
+        (d.source ? '<a class="hint" href="' + esc(d.source) + '" target="_blank" rel="noopener">מקור: ' + esc(d.sourceName || d.source) + " ↗</a>" : (d.original ? '<div class="hint">מקור: KNOWBALL Originals · תרגיל שנבנה ונבדק באימונים</div>' : "")) +
         (d.sourceNote ? '<div class="hint">' + esc(d.sourceNote) + "</div>" : "") +
         vidLink(d) + pbLink(d) +
         '<div class="acts">' + (mine[d.id] ? '<button class="btn small done" type="button" disabled>בבנק שלי ✓</button>' : '<button class="btn small" type="button" data-libadd="' + esc(d.id) + '">הוסף לבנק שלי</button>') +
@@ -2907,7 +2909,7 @@ footer { color: var(--muted); font-size: .82rem; }
         out.updatedAt = Date.now();
         b.disabled = true;
         db.collection("library").doc(d.id).set(out).then(function () {
-          toast(out.original ? "סומן כ-KnowBall Original ✓" : "הוסר מ-Originals");
+          toast(out.original ? "סומן כ-KNOWBALL Original ✓" : "הוסר מ-Originals");
         }, function (e) { b.disabled = false; toast(dbError(e)); });
       });
     });
@@ -3982,7 +3984,7 @@ footer { color: var(--muted); font-size: .82rem; }
         saveProfile("הגיבוי יובא");
         $("bkHint").textContent = "יובאו " + done + " פריטים ✓";
       });
-    }).catch(function (er) { $("bkHint").textContent = ""; toast(er && er.message === "bad" ? "זה לא קובץ גיבוי של KnowBall" : dbError(er)); });
+    }).catch(function (er) { $("bkHint").textContent = ""; toast(er && er.message === "bad" ? "זה לא קובץ גיבוי של KNOWBALL" : dbError(er)); });
   });
   $("loadSave").addEventListener("click", function () { saveProfile("נשמר: משחקים ותוכנית מאמן הכושר"); });
   var savedGames = lsGet("coach-games"); if (savedGames) $("games").value = savedGames;
