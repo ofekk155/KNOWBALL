@@ -701,7 +701,6 @@ footer { color: var(--muted); font-size: .82rem; }
   </details>
 
   <nav class="tabs" role="tablist">
-    <button class="tab backtab" type="button" id="navBack" title="חזרה למסך הקודם" aria-label="חזרה למסך הקודם" hidden>→ חזרה</button>
     <button class="tab" role="tab" aria-selected="true" data-tab="practice">מערך אימון</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="week">תכנון שבועי</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="scout">סקאוט יריב</button>
@@ -2459,7 +2458,7 @@ footer { color: var(--muted); font-size: .82rem; }
     if (!tabHist.length) return false;
     showTab(tabHist.pop(), true); syncNavBack(); return true;
   }
-  $("navBack").addEventListener("click", goBack);
+  if ($("navBack")) $("navBack").addEventListener("click", goBack);
   /* phone / browser Back button: we keep one guard entry in the history (added on a click, since browsers skip entries added
      without one). Back lands on the base entry: we run our own back step, and the next click re-arms the guard.
      With nothing left to go back to, Back leaves the page as usual. */
