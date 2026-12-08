@@ -20,7 +20,7 @@ setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-3.7-flash" });
-const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
 const API = "https://generativelanguage.googleapis.com";
 const LIMITS = { ai: 300, video: 8 };            // per coach per day
 const ADMIN_UIDS = ["Yn57zYtYsDdSF2PFT4nNAQJpWJE3"]; // higher limits for the owner
@@ -47,6 +47,10 @@ async function takeQuota(uid, kind) {
 
 /* a model that answered "busy" is skipped for 10 minutes, so the next calls go straight to one that works */
 const BUSY_UNTIL = {};
+const GONE = {};   // models this key cannot use (404/403): never tried again by this server instance
+/* when every model is overloaded, wait a little and go round again (Google's "high demand" spikes usually pass within a minute) */
+const ROUND_WAIT_MS = [4000, 8000, 12000, 16000, 20000];
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 async function generate(key, parts, { json, system, lowRes, think, perTryMs, deadline } = {}) {
   const body = {
@@ -59,10 +63,19 @@ async function generate(key, parts, { json, system, lowRes, think, perTryMs, dea
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
   let lastErr = null, busy = false;
   const now = Date.now();
-  const fresh = models.filter((m) => !(BUSY_UNTIL[m] > now));
-  for (const model of (fresh.length ? fresh : models)) {
+  const fresh = models.filter((m) => !(BUSY_UNTIL[m] > now) && !GONE[m]);
+  const rounds = deadline ? ROUND_WAIT_MS.length + 1 : 2;
+  roundLoop:
+  for (let round = 0; round < rounds; round++) {
+  if (round > 0) {
+    if (!busy || (deadline && Date.now() + ROUND_WAIT_MS[round - 1] > deadline - 20000)) break;
+    console.warn("all models busy, waiting before round", round + 1);
+    await sleep(ROUND_WAIT_MS[round - 1]);
+  }
+  const list = round === 0 && fresh.length ? fresh : models.filter((m) => !GONE[m]);
+  for (const model of list) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      if (deadline && Date.now() > deadline - 15000) { busy = true; break; }
+      if (deadline && Date.now() > deadline - 15000) { busy = true; break roundLoop; }
       let r, out, timer = null;
       /* a model that hangs (overloaded) is given up after perTryMs, and the next model is tried */
       const ctl = perTryMs ? new AbortController() : null;
@@ -93,12 +106,13 @@ async function generate(key, parts, { json, system, lowRes, think, perTryMs, dea
       console.warn("gemini error", lastErr);
       if (r.status === 503 || r.status === 500) { busy = true; if (attempt === 0) { await new Promise((res) => setTimeout(res, 1500)); continue; } BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }
       if (r.status === 429) { busy = true; BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }          // this model's quota is used up: try the next model
-      if (r.status === 404 || r.status === 403) break;       // model not available for this key: try the next model
+      if (r.status === 404 || r.status === 403) { GONE[model] = true; break; }       // model not available for this key: try the next model
       if (r.status === 402) throw new HttpsError("failed-precondition", "אין יתרה בחשבון Gemini.");
       if (r.status === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; attempt--; continue; }   // model does not take the thinking setting: ask again without it
       if (r.status === 400) throw new HttpsError("invalid-argument", "Gemini לא קיבל את הבקשה (ייתכן שהקובץ או הטקסט גדולים מדי).");
       throw new HttpsError("internal", "Gemini החזיר שגיאה.");
     }
+  }
   }
   console.error("all models failed:", lastErr);
   if (busy) throw new HttpsError("resource-exhausted", "Gemini עמוס כרגע. נסה שוב בעוד דקה.");
@@ -146,12 +160,20 @@ exports.chat = onRequest({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memor
   const body = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, thinkingConfig: { thinkingLevel: "low" } } };
   if (d.system) body.systemInstruction = { parts: [{ text: String(d.system).slice(0, 20000) }] };
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
-  const now = Date.now(), fresh = models.filter((m) => !(BUSY_UNTIL[m] > now));
+  const now = Date.now(), fresh = models.filter((m) => !(BUSY_UNTIL[m] > now) && !GONE[m]);
   let r = null, busy = false;
   const t0 = Date.now();
-  for (const model of (fresh.length ? fresh : models)) {
+  roundLoop:
+  for (let round = 0; round <= ROUND_WAIT_MS.length; round++) {
+  if (round > 0) {
+    if (!busy || Date.now() - t0 + ROUND_WAIT_MS[round - 1] > 150000) break;
+    console.warn("chat: all models busy, waiting before round", round + 1);
+    await sleep(ROUND_WAIT_MS[round - 1]);
+  }
+  const list = round === 0 && fresh.length ? fresh : models.filter((m) => !GONE[m]);
+  for (const model of list) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      if (Date.now() - t0 > 200000) break;
+      if (Date.now() - t0 > 200000) break roundLoop;
       /* an overloaded model that does not start answering within 25 s is skipped */
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
       try {
@@ -169,10 +191,11 @@ exports.chat = onRequest({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memor
       if (st === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; attempt--; continue; }
       if (st === 503 || st === 500) { busy = true; if (attempt === 0) { await new Promise((ok) => setTimeout(ok, 1000)); continue; } BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }
       if (st === 429) { busy = true; BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }
-      if (st === 404 || st === 403) break;
+      if (st === 404 || st === 403) { GONE[model] = true; break; }
       return fail(502, "internal", "Gemini החזיר שגיאה.");
     }
-    if (r) break;
+    if (r) break roundLoop;
+  }
   }
   if (!r) return fail(busy ? 429 : 502, busy ? "rate_limited" : "internal", busy ? "Gemini עמוס כרגע. נסה שוב בעוד דקה." : "לא נמצא מודל Gemini זמין.");
   res.status(200).set({ "content-type": "text/plain; charset=utf-8", "cache-control": "no-cache", "x-accel-buffering": "no" });
