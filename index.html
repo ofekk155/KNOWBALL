@@ -15,7 +15,7 @@
   --bg: #f3f1ec;
   --surface: #ffffff;
   --ink: #1d2230;
-  --muted: #5f6676;
+  --muted: #474e5c;
   --line: #dcd8cf;
   --accent: #d9601c;
   --accent-ink: #ffffff;
@@ -28,13 +28,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #12161f; --surface: #1b2130; --ink: #ecebe7; --muted: #a2a8b6;
+    --bg: #12161f; --surface: #1b2130; --ink: #ecebe7; --muted: #bfc4cf;
     --line: #2e3647; --accent: #f07a35; --accent-ink: #1a0d05; --court: #8fb3e0; --soft: #2a1f19; --good: #4cc07a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #12161f; --surface: #1b2130; --ink: #ecebe7; --muted: #a2a8b6;
+  --bg: #12161f; --surface: #1b2130; --ink: #ecebe7; --muted: #bfc4cf;
   --line: #2e3647; --accent: #f07a35; --accent-ink: #1a0d05; --court: #8fb3e0; --soft: #2a1f19; --good: #4cc07a;
   color-scheme: dark;
 }
@@ -100,7 +100,8 @@ label { display: flex; flex-direction: column; gap: 4px; font-weight: 500; font-
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; }
 textarea { resize: vertical; min-height: 72px; }
-.hint { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.hint { font-size: .85rem; color: var(--muted); font-weight: 400; }
+input::placeholder, textarea::placeholder { color: #80869a; opacity: 1; }
 .btn { font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 11px 16px; cursor: pointer; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
@@ -490,7 +491,9 @@ footer { color: var(--muted); font-size: .82rem; }
   var CHAT_STYLE = "אתה עוזר למאמן כדורסל ישראלי. כתוב תמיד בעברית, בטקסט רגיל וקריא כמו הודעה ממאמן עמית: פסקאות קצרות, ואם יש רשימה אז שורות שמתחילות במספר או במקף. " +
     "אסור לענות ב-JSON, בקוד, בסוגריים מסולסלים או בטבלה, ואסור להשתמש בכוכביות או בסימוני Markdown. " +
     "שמות של תרגילים ומהלכים מוכרים אפשר להשאיר באנגלית (למשל Spain PnR), אבל כל ההסבר בעברית. " +
-    "לכל תרגיל: שם, כמה דקות, איך מסדרים, מה עושים, ודגש אחד או שניים. שמור על הסימונים [[SRC:...]] ו-[[YT:...]] בדיוק כפי שהתבקשת.";
+    "לכל תרגיל: שם, כמה דקות, איך מסדרים, מה עושים, ודגש אחד או שניים. שמור על הסימונים [[SRC:...]] ו-[[YT:...]] בדיוק כפי שהתבקשת. " +
+    "אתה עוזר רק בנושאי כדורסל ואימון: אימונים, תרגילים, מהלכים, טקטיקה, ניהול קבוצה ומשחק, התפתחות שחקנים, סקאוטינג וחוקי המשחק. " +
+    "אם שואלים אותך על נושא אחר (למשל מתכונים, שיעורי בית, פוליטיקה, קוד או ידע כללי שלא קשור לכדורסל), ענה במשפט אחד בלבד שאתה עוזר רק בנושאי כדורסל ואימון, והצע שאלה כדורסלית שתוכל לעזור בה. אל תענה על השאלה עצמה.";
   function runAi(prompt, opts, json) {
     opts = opts || {};
     var imgs = (opts.images || []).slice(0, 16);
@@ -885,6 +888,7 @@ footer { color: var(--muted); font-size: .82rem; }
       </label>
       <div id="b-video" hidden style="display:flex; flex-direction:column; gap:8px;">
         <video id="b-vid" controls playsinline muted style="width:100%; border-radius:8px; background:#000;"></video>
+        <div class="edit-hint" id="b-vidWarn" hidden></div>
         <div class="actions no-export">
           <button type="button" class="btn small" id="b-grab">הוסף את הרגע הזה</button>
           <button type="button" class="btn ghost small" id="b-auto">חלץ אוטומטית</button>
@@ -1014,7 +1018,7 @@ footer { color: var(--muted); font-size: .82rem; }
     <div class="card side">
       <h2>חיפוש בספרייה</h2>
       <p class="hint" style="margin:0;">מאגר תרגילים ממקורות מקצועיים, עם קישור למקור בכל תרגיל. מה שמתאים לך מוסיפים לבנק האישי בלחיצה.</p>
-      <label for="lib-q">חיפוש <input id="lib-q" type="search" placeholder="למשל: closeout, ריבאונד, 3 על 2…"></label>
+      <label for="lib-q">חיפוש <input id="lib-q" type="search" placeholder="תרגיל, מהלך או קבוצה – למשל: closeout, ריבאונד, Boston"></label>
       <div><span class="hint" style="font-weight:600;">קטגוריה</span><div class="catnav" id="libCatNav"></div></div>
       <div class="row">
         <label for="lib-kind">סוג
@@ -1026,6 +1030,7 @@ footer { color: var(--muted); font-size: .82rem; }
       </div>
       <div class="row">
         <label for="lib-league">ליגה <select id="lib-league"><option value="">הכול</option></select></label>
+        <label for="lib-team">קבוצה <select id="lib-team"><option value="">כל הקבוצות</option></select></label>
       </div>
       <label for="lib-src">מקור <select id="lib-src"><option value="">כל המקורות</option></select></label>
       <details class="box" id="libImportBox" hidden>
@@ -1203,20 +1208,27 @@ footer { color: var(--muted); font-size: .82rem; }
   }
   function aiError(e) {
     var c = e && e.code, m = {
-      not_granted: "צריך לאשר לעמוד להשתמש ב-Claude. רענן את העמוד, לחץ שוב ואשר את הבקשה.",
+      not_granted: "צריך לאשר לעמוד להשתמש בעוזר. רענן את העמוד ונסה שוב.",
       rate_limited: "יותר מדי בקשות ברצף, או שהגעת למגבלת השימוש. חכה כמה דקות ונסה שוב.",
       image_rejected: "אחת התמונות לא התקבלה (גדולה מדי או בפורמט לא נתמך). נסה צילומי מסך רגילים.",
-      images_unavailable: "בתצוגה הזו אי אפשר לשלוח תמונות ל-Claude. כתוב תיאור במילים ונסה שוב.",
+      images_unavailable: "אי אפשר לשלוח תמונות כרגע. כתוב תיאור במילים ונסה שוב.",
       invalid_json: "העוזר החזיר תשובה לא שלמה. לחץ שוב, ואם זה חוזר נסה פחות תמונות או תרגיל קצר יותר.",
       refused: "העוזר לא הצליח לעבד את החומר הזה. נסה צילומי מסך אחרים או תיאור במילים.",
-      session_expired: "צריך להתחבר מחדש ל-Claude ולרענן את העמוד.",
-      sampling_disabled: "Claude לא זמין בחשבון הזה.",
+      session_expired: "צריך להתחבר מחדש ולרענן את העמוד.",
+      sampling_disabled: "העוזר לא זמין בחשבון הזה.",
+      internal: "העוזר החזיר תשובה לא תקינה. לחץ שוב – בדרך כלל זה עובר בניסיון השני.",
+      unavailable: "החיבור לעוזר נקטע באמצע. בדוק את האינטרנט ונסה שוב.",
+      "deadline-exceeded": "זה לקח יותר מדי זמן. נסה שוב, או קצר את התיאור / השתמש בפחות רגעים.",
+      "invalid-argument": "הבקשה גדולה מדי. נסה פחות רגעים או תיאור קצר יותר.",
+      "failed-precondition": "תקלה זמנית בשרת. נסה שוב מאוחר יותר.",
+      permission: "צריך להתחבר מחדש (ולאשר את המייל) כדי להשתמש בעוזר.",
       empty_completion: "העוזר לא החזיר תשובה. נסה שוב עם פחות תמונות.",
-      upstream_error: "תקלה זמנית בחיבור ל-Claude. נסה שוב בעוד רגע.",
+      upstream_error: "תקלה זמנית בחיבור לעוזר. נסה שוב בעוד רגע.",
       bad: "העוזר החזיר תשובה בלי סרטוט. נסה שוב או הוסף תיאור במילים.",
       cancelled: "בוטל."
     };
-    return (m[c] || "משהו השתבש. נסה שוב בעוד רגע.") + (c && c !== "cancelled" ? " (קוד: " + c + ")" : "");
+    var srv = e && e.message && /[\u0590-\u05FF]/.test(e.message) ? e.message : "";
+    return (m[c] || srv || "משהו השתבש. נסה שוב בעוד רגע.") + (c && c !== "cancelled" ? " (קוד: " + c + ")" : "");
   }
   function dbError(e) {
     if (e && e.code === "quota_exceeded") return "הבנק מלא. מחק פריטים ישנים ונסה שוב.";
@@ -2702,7 +2714,7 @@ footer { color: var(--muted); font-size: .82rem; }
       return [d.name, d.category, d.description, (d.points || []).join(" ")].join(" ").indexOf(q) !== -1;
     });
     $("bankCount").textContent = drills.length ? "(" + drills.length + ")" : "";
-    if (!db) { $("bankList").innerHTML = '<div class="empty">השמירה לא זמינה בתצוגה הזו. פתח את העמוד כשאתה מחובר ל-Claude.</div>'; return; }
+    if (!db) { $("bankList").innerHTML = '<div class="empty">השמירה לא זמינה בתצוגה הזו. נסה לרענן את העמוד.</div>'; return; }
     if (!drills.length) {
       $("bankList").innerHTML = '<div class="empty">הבנק ריק. הוסף תרגיל בטופס, הדבק כמה בבת אחת ב"ייבוא מהיר", או שמור תרגילים מתוך מערך אימון שהעוזר בנה.</div>';
       return;
@@ -2848,8 +2860,9 @@ footer { color: var(--muted); font-size: .82rem; }
   }
   var library = [], libShown = 60, canEditLib = false;
   function libFiltered(skipCat) {
-    var q = $("lib-q").value.trim().toLowerCase(), k = $("lib-kind").value, lv = $("lib-level").value, src = $("lib-src").value, lg = $("lib-league").value;
+    var q = $("lib-q").value.trim().toLowerCase(), k = $("lib-kind").value, lv = $("lib-level").value, src = $("lib-src").value, lg = $("lib-league").value, tm = $("lib-team").value;
     return library.filter(function (d) {
+      if (tm && teamOf(d) !== tm) return false;
       if (k && d.kind !== k) return false;
       if (lv && d.level && d.level !== "כל הגילאים" && d.level !== lv) return false;
       if (!skipCat && !catMatch(libCatSt, d.category, d)) return false;
@@ -2859,6 +2872,8 @@ footer { color: var(--muted); font-size: .82rem; }
       return [d.name, d.category, d.description, (d.points || []).join(" "), (d.tags || []).join(" ")].join(" ").toLowerCase().indexOf(q) !== -1;
     });
   }
+  /* pro sets are named "Team – Set name" */
+  function teamOf(d) { return d && /^(el|nba|nt)-/.test(String(d.id || "")) && / – /.test(d.name || "") ? d.name.split(" – ")[0] : ""; }
   function fillSelect(id, values, first) {
     var sel = $(id), cur = sel.value;
     sel.innerHTML = '<option value="">' + first + "</option>" + values.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("");
@@ -2870,6 +2885,8 @@ footer { color: var(--muted); font-size: .82rem; }
     fillSelect("lib-src", uniq(function (d) { return d.sourceName; }), "כל המקורות");
     var lgs = []; library.forEach(function (d) { (d.leagues || []).forEach(function (x) { if (lgs.indexOf(x) === -1) lgs.push(x); }); });
     fillSelect("lib-league", lgs.sort(), "הכול");
+    var lgNow = $("lib-league").value;
+    fillSelect("lib-team", uniq(function (d) { return (!lgNow || (d.leagues || []).indexOf(lgNow) !== -1) ? teamOf(d) : ""; }), "כל הקבוצות");
     if (!db) { $("libList").innerHTML = '<div class="empty">הספרייה לא זמינה בתצוגה הזו.</div>'; $("libMeta").textContent = ""; return; }
     if (!library.length) { $("libList").innerHTML = '<div class="empty">הספרייה עדיין ריקה. התרגילים יתווספו כאן מהמקורות שתבחר.</div>'; $("libMeta").textContent = ""; return; }
     catNav($("libCatNav"), libFiltered(true), libCatSt, function () { libShown = 60; renderLibrary(); });
@@ -2942,7 +2959,7 @@ footer { color: var(--muted); font-size: .82rem; }
       });
     });
   }
-  ["lib-q", "lib-kind", "lib-level", "lib-src", "lib-league"].forEach(function (id) { $(id).addEventListener(id === "lib-q" ? "input" : "change", function () { libShown = 60; renderLibrary(); }); });
+  ["lib-q", "lib-kind", "lib-level", "lib-src", "lib-league", "lib-team"].forEach(function (id) { $(id).addEventListener(id === "lib-q" ? "input" : "change", function () { libShown = 60; renderLibrary(); }); });
   $("libImpBtn").addEventListener("click", function () {
     var txt = $("libImpText").value.trim(), src = $("libImpSrc").value.trim(), srcName = $("libImpName").value.trim();
     if (!txt || !sample || !db) return;
@@ -3653,7 +3670,7 @@ footer { color: var(--muted); font-size: .82rem; }
     });
     var n = boardFrames.length, parts = n <= maxImages ? 1 : Math.ceil((n - 1) / Math.max(1, maxImages - 1));
     $("b-frameBar").hidden = !n;
-    $("b-frameInfo").textContent = n ? n + " רגעים" + (parts > 1 ? ". Claude ינתח אותם ב-" + parts + " חלקים ואז ירכיב סרטוט אחד" : "") : "";
+    $("b-frameInfo").textContent = n ? n + " רגעים" + (parts > 1 ? ". העוזר ינתח אותם ב-" + parts + " חלקים ואז ירכיב סרטוט אחד" : "") : "";
   }
   function addFrame(blob, t) {
     if (!blob || boardFrames.length >= MAX_FRAMES) { if (boardFrames.length >= MAX_FRAMES) toast("מקסימום " + MAX_FRAMES + " רגעים"); return; }
@@ -3678,6 +3695,8 @@ footer { color: var(--muted); font-size: .82rem; }
   });
   $("b-auto").addEventListener("click", function () {
     if (!boardVideoFile) return;
+    var vv = $("b-vid");
+    if (isFinite(vv.duration) && vv.duration > 120) { toast("חילוץ אוטומטי עובד בסרטון של עד 2 דקות. בסרטון ארוך סמן את הרגעים בעצמך עם \"הוסף את הרגע הזה\"."); return; }
     var n = Number($("b-autoN").value) || 16, btn = $("b-auto"); btn.disabled = true; btn.textContent = "מחלץ…";
     extractFrames(boardVideoFile, n).then(function (blobs) {
       var v = $("b-vid"), dur = isFinite(v.duration) && v.duration > 0 ? v.duration : null;
@@ -3697,6 +3716,11 @@ footer { color: var(--muted); font-size: .82rem; }
       var v = $("b-vid"); if (v.dataset.url) URL.revokeObjectURL(v.dataset.url);
       v.dataset.url = URL.createObjectURL(boardVideoFile); v.src = v.dataset.url;
       $("b-video").hidden = false;
+      v.onloadedmetadata = function () {
+        var long = isFinite(v.duration) && v.duration > 120, w = $("b-vidWarn");
+        w.hidden = !long;
+        if (long) w.textContent = "הסרטון ארוך (" + Math.round(v.duration / 60) + " דקות). הלוח מסרטט מהלך אחד: הרץ לקטע של המהלך ולחץ \"הוסף את הרגע הזה\" 4–8 פעמים. לניתוח משחק שלם השתמש בכרטיסייה \"סקאוט יריב\".";
+      };
       v.onerror = function () { $("b-video").hidden = true; toast("הדפדפן לא מצליח לנגן את הסרטון (סרטוני אייפון בפורמט HEVC לפעמים לא נפתחים). העלה צילומי מסך או MP4."); };
     }
     if (imgs.length) {
@@ -3836,7 +3860,7 @@ footer { color: var(--muted); font-size: .82rem; }
     boardLink = $("b-link").value.trim(); boardDrillId = null;
     var ctl = new AbortController(), t0 = Date.now();
     $("boardOut").innerHTML = '<div class="loading"><div class="ball" aria-hidden="true"></div><div><div id="bWait">' +
-      (boardFiles.length ? "שולח " + boardFiles.length + " תמונות, Claude צופה ומסרטט…" : "מסרטט…") +
+      (boardFiles.length ? "שולח " + boardFiles.length + " תמונות, העוזר צופה ומסרטט…" : "מסרטט…") +
       '</div><div class="hint">' + (boardFiles.length > maxImages ? "עם הרבה רגעים זה לוקח כמה דקות." : "סרטוט לוקח בדרך כלל 30 שניות עד 2 דקות.") + ' אם מופיעה בקשת אישור, צריך לאשר. <span id="bSecs"></span></div>' +
       '<button class="btn ghost small" type="button" id="bStop" style="margin-top:8px;">עצור</button></div></div>';
     var tick = setInterval(function () { var el = $("bSecs"); if (el) el.textContent = Math.round((Date.now() - t0) / 1000) + " שניות"; }, 1000);
@@ -3846,6 +3870,16 @@ footer { color: var(--muted); font-size: .82rem; }
       ? analyzeChunks(frames, text, ctl.signal, function (i, n) { var w = $("bWait"); if (w) w.textContent = "מנתח חלק " + i + " מתוך " + n + " (" + frames.length + " רגעים)…"; })
           .then(function (obs) { var w = $("bWait"); if (w) w.textContent = "מרכיב סרטוט מכל החלקים…"; return generateDiagram(text, pickEven(frames, maxImages), court, ctl.signal, obs, frames.length); })
       : generateDiagram(text, frames, court, ctl.signal);
+    var retried = false;
+    run = run.then(function (dg) { if (!dg || !dg.steps || !dg.steps.length) throw { code: "bad" }; return dg; }).catch(function (err) {
+      // a broken or empty answer usually works on the second try: retry once automatically
+      if (!retried && err && (err.code === "internal" || err.code === "bad" || err.code === "unavailable" || err.code === "invalid_json") && !ctl.signal.aborted) {
+        retried = true;
+        $("bWait") && ($("bWait").textContent = "מנסה שוב…");
+        return frames.length > maxImages ? generateDiagram(text, pickEven(frames, maxImages), court, ctl.signal) : generateDiagram(text, frames, court, ctl.signal);
+      }
+      throw err;
+    });
     run.catch(function (err) {
       // images refused: retry once with text only, if there is text
       if (err && (err.code === "images_unavailable" || err.code === "image_rejected") && text) {
