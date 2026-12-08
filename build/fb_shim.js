@@ -168,7 +168,7 @@
       if (!r.ok) {
         return r.json().catch(function () { return {}; }).then(function (j) {
           var e = new Error(j.error || "שגיאה בשרת"); e.code = j.code || "fallback";
-          if (r.status === 404 || r.status >= 500 && e.code !== "rate_limited") e.code = "fallback";
+          if (r.status === 404 || (r.status >= 500 && !j.code)) e.code = "fallback";   // no chat server yet, or it crashed: use the normal call
           throw e;
         });
       }

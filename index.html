@@ -511,7 +511,7 @@ footer { color: var(--muted); font-size: .82rem; }
       if (!r.ok) {
         return r.json().catch(function () { return {}; }).then(function (j) {
           var e = new Error(j.error || "שגיאה בשרת"); e.code = j.code || "fallback";
-          if (r.status === 404 || r.status >= 500 && e.code !== "rate_limited") e.code = "fallback";
+          if (r.status === 404 || (r.status >= 500 && !j.code)) e.code = "fallback";   // no chat server yet, or it crashed: use the normal call
           throw e;
         });
       }
@@ -1258,7 +1258,7 @@ footer { color: var(--muted); font-size: .82rem; }
       refused: "העוזר לא הצליח לעבד את החומר הזה. נסה צילומי מסך אחרים או תיאור במילים.",
       session_expired: "צריך להתחבר מחדש ולרענן את העמוד.",
       sampling_disabled: "העוזר לא זמין בחשבון הזה.",
-      internal: "העוזר החזיר תשובה לא תקינה. לחץ שוב – בדרך כלל זה עובר בניסיון השני.",
+      internal: "העוזר לא הצליח לענות הפעם (לפעמים שירות ה-AI של גוגל עמוס). לחץ שוב בעוד רגע.",
       unavailable: "החיבור לעוזר נקטע באמצע. בדוק את האינטרנט ונסה שוב.",
       "deadline-exceeded": "זה לקח יותר מדי זמן. נסה שוב, או קצר את התיאור / השתמש בפחות רגעים.",
       "invalid-argument": "הבקשה גדולה מדי. נסה פחות רגעים או תיאור קצר יותר.",
@@ -1270,7 +1270,7 @@ footer { color: var(--muted); font-size: .82rem; }
       cancelled: "בוטל."
     };
     var srv = e && e.message && /[\u0590-\u05FF]/.test(e.message) ? e.message : "";
-    return (m[c] || srv || "משהו השתבש. נסה שוב בעוד רגע.") + (c && c !== "cancelled" ? " (קוד: " + c + ")" : "");
+    return (srv || m[c] || "משהו השתבש. נסה שוב בעוד רגע.") + (c && c !== "cancelled" ? " (קוד: " + c + ")" : "");
   }
   function dbError(e) {
     if (e && e.code === "quota_exceeded") return "הבנק מלא. מחק פריטים ישנים ונסה שוב.";
