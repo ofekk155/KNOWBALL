@@ -151,8 +151,50 @@
     "לכל תרגיל: שם, כמה דקות, איך מסדרים, מה עושים, ודגש אחד או שניים. שמור על הסימונים [[SRC:...]] ו-[[YT:...]] בדיוק כפי שהתבקשת. " +
     "אתה עוזר רק בנושאי כדורסל ואימון: אימונים, תרגילים, מהלכים, טקטיקה, ניהול קבוצה ומשחק, התפתחות שחקנים, סקאוטינג וחוקי המשחק. " +
     "אם שואלים אותך על נושא אחר (למשל מתכונים, שיעורי בית, פוליטיקה, קוד או ידע כללי שלא קשור לכדורסל), ענה במשפט אחד בלבד שאתה עוזר רק בנושאי כדורסל ואימון, והצע שאלה כדורסלית שתוכל לעזור בה. אל תענה על השאלה עצמה.";
+  /* chat answers stream in word by word from the "chat" server function, so the coach sees the answer start at once.
+     If streaming is not available (old server, network trouble before any text arrived) it falls back to the normal call. */
+  var CHAT_URL = "https://europe-west1-knowball-32101.cloudfunctions.net/chat";
+  function streamChat(prompt, opts) {
+    var u = firebase.auth().currentUser;
+    if (!u || typeof u.getIdToken !== "function" || typeof fetch !== "function" || !window.TextDecoder) return null;
+    var got = "";
+    return u.getIdToken().then(function (tok) {
+      return fetch(CHAT_URL, {
+        method: "POST", signal: opts.signal,
+        headers: { "content-type": "application/json", authorization: "Bearer " + tok },
+        body: JSON.stringify({ prompt: promptText(prompt), system: CHAT_STYLE })
+      });
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          var e = new Error(j.error || "שגיאה בשרת"); e.code = j.code || "fallback";
+          if (r.status === 404 || r.status >= 500 && e.code !== "rate_limited") e.code = "fallback";
+          throw e;
+        });
+      }
+      if (!r.body || !r.body.getReader) return r.text().then(function (t) { got = t; return { text: t }; });
+      var rd = r.body.getReader(), dec = new TextDecoder();
+      return (function pump() {
+        return rd.read().then(function (x) {
+          if (x.done) { got += dec.decode(); if (!got.trim()) { var e = new Error("empty"); e.code = got ? "empty_completion" : "fallback"; throw e; } return { text: got }; }
+          got += dec.decode(x.value, { stream: true });
+          if (opts.onText) { try { opts.onText({ text: got }); } catch (er) {} }
+          return pump();
+        });
+      })();
+    }).catch(function (e) {
+      if (e && e.name === "AbortError") throw e;
+      if (!got && (!e || !e.code || e.code === "fallback" || e instanceof TypeError)) return "fallback";
+      if (got) return { text: got };          // the stream broke in the middle: keep what arrived
+      throw e;
+    });
+  }
   function runAi(prompt, opts, json) {
     opts = opts || {};
+    if (!json && Array.isArray(prompt) && opts.onText && !(opts.images || []).length && !opts.noStream) {
+      var st = streamChat(prompt, opts);
+      if (st) return st.then(function (r) { return r === "fallback" ? runAi(prompt, Object.assign({}, opts, { noStream: true }), false) : r; });
+    }
     var imgs = (opts.images || []).slice(0, 16);
     var p = Promise.all(imgs.map(function (b) {
       return b && b.type ? blobToB64(b).then(function (d) { return { mime: b.type || "image/jpeg", data: d }; }) : null;
