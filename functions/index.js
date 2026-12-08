@@ -20,7 +20,7 @@ setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 const GEMINI_MODEL = defineString("GEMINI_MODEL", { default: "gemini-3.7-flash" });
-const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
 const API = "https://generativelanguage.googleapis.com";
 const LIMITS = { ai: 300, video: 8 };            // per coach per day
 const ADMIN_UIDS = ["Yn57zYtYsDdSF2PFT4nNAQJpWJE3"]; // higher limits for the owner
@@ -48,7 +48,7 @@ async function takeQuota(uid, kind) {
 /* a model that answered "busy" is skipped for 10 minutes, so the next calls go straight to one that works */
 const BUSY_UNTIL = {};
 
-async function generate(key, parts, { json, system, lowRes, think } = {}) {
+async function generate(key, parts, { json, system, lowRes, think, perTryMs, deadline } = {}) {
   const body = {
     contents: [{ role: "user", parts }],
     generationConfig: json ? { responseMimeType: "application/json", temperature: 0.4 } : { temperature: 0.7 },
@@ -62,18 +62,29 @@ async function generate(key, parts, { json, system, lowRes, think } = {}) {
   const fresh = models.filter((m) => !(BUSY_UNTIL[m] > now));
   for (const model of (fresh.length ? fresh : models)) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      let r;
+      if (deadline && Date.now() > deadline - 15000) { busy = true; break; }
+      let r, out, timer = null;
+      /* a model that hangs (overloaded) is given up after perTryMs, and the next model is tried */
+      const ctl = perTryMs ? new AbortController() : null;
+      if (ctl) timer = setTimeout(() => ctl.abort(), Math.min(perTryMs, deadline ? Math.max(5000, deadline - 10000 - Date.now()) : perTryMs));
       try {
         r = await gfetch(`${API}/v1beta/models/${model}:generateContent`, {
           method: "POST",
           headers: { "content-type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify(body),
+          signal: ctl ? ctl.signal : undefined,
         });
+        out = await r.json().catch((e) => { if (ctl && ctl.signal.aborted) throw e; return {}; });
       } catch (e) {
+        clearTimeout(timer);
+        if (ctl && ctl.signal.aborted) {
+          console.warn("gemini too slow, trying the next model:", model);
+          busy = true; BUSY_UNTIL[model] = Date.now() + 3 * 60 * 1000; break;
+        }
         console.error("gemini network error", model, (e && (e.cause && e.cause.code)) || (e && e.message));
         throw new HttpsError("unavailable", "החיבור ל-Gemini נקטע באמצע. נסה שוב.");
       }
-      const out = await r.json().catch(() => ({}));
+      clearTimeout(timer);
       if (r.ok) {
         const text = (((out.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || "").join("");
         return { text, model, usage: out.usageMetadata || null };
@@ -103,6 +114,7 @@ function parseJson(text) {
 
 /* ---------- ai: text and images ---------- */
 exports.ai = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "512MiB" }, async (req) => {
+  const t0 = Date.now();
   const uid = requireCoach(req);
   const d = req.data || {};
   const prompt = String(d.prompt || "");
@@ -113,7 +125,8 @@ exports.ai = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "5
     .filter((im) => im && typeof im.data === "string" && /^image\//.test(im.mime || ""))
     .map((im) => ({ inline_data: { mime_type: im.mime, data: im.data } }));
   parts.push({ text: prompt });
-  const r = await generate(GEMINI_API_KEY.value(), parts, { json: !!d.json, system: d.system ? String(d.system).slice(0, 20000) : undefined, think: d.json ? undefined : "low" });
+  const r = await generate(GEMINI_API_KEY.value(), parts, { json: !!d.json, system: d.system ? String(d.system).slice(0, 20000) : undefined, think: d.json ? undefined : "low",
+    perTryMs: 100000, deadline: t0 + 285000 });
   return d.json ? { json: parseJson(r.text), model: r.model } : { text: r.text, model: r.model };
 });
 
@@ -135,13 +148,22 @@ exports.chat = onRequest({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memor
   const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
   const now = Date.now(), fresh = models.filter((m) => !(BUSY_UNTIL[m] > now));
   let r = null, busy = false;
+  const t0 = Date.now();
   for (const model of (fresh.length ? fresh : models)) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      if (Date.now() - t0 > 200000) break;
+      /* an overloaded model that does not start answering within 25 s is skipped */
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
       try {
         r = await gfetch(`${API}/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
-          method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body),
+          method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body), signal: ctl.signal,
         });
-      } catch (e) { return fail(503, "unavailable", "החיבור ל-Gemini נקטע. נסה שוב."); }
+        clearTimeout(timer);
+      } catch (e) {
+        clearTimeout(timer); r = null;
+        if (ctl.signal.aborted) { console.warn("gemini stream too slow, next model:", model); busy = true; BUSY_UNTIL[model] = Date.now() + 3 * 60 * 1000; break; }
+        return fail(503, "unavailable", "החיבור ל-Gemini נקטע. נסה שוב.");
+      }
       if (r.ok) break;
       const st = r.status; console.warn("gemini stream error", model, st, (await r.text().catch(() => "")).slice(0, 300)); r = null;
       if (st === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; attempt--; continue; }
