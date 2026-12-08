@@ -150,6 +150,19 @@ async function uploadToGemini(key, bucketFile, mime, size, displayName) {
   return f;
 }
 
+/* game videos are kept VIDEO_KEEP_DAYS days, then deleted (the scout report, its notes and drawings stay).
+   Runs at the start of every analysis, so no scheduler is needed. Never blocks the analysis. */
+const VIDEO_KEEP_DAYS = 2;
+async function cleanOldVideos() {
+  try {
+    const cutoff = Date.now() - VIDEO_KEEP_DAYS * 24 * 3600 * 1000;
+    const [files] = await admin.storage().bucket().getFiles({ prefix: "users/", autoPaginate: true });
+    const old = files.filter((f) => /^users\/[^/]+\/videos\//.test(f.name) && Date.parse(f.metadata && f.metadata.timeCreated) < cutoff);
+    await Promise.all(old.slice(0, 200).map((f) => f.delete().catch(() => {})));
+    if (old.length) console.log("deleted old videos:", Math.min(old.length, 200));
+  } catch (e) { console.warn("video cleanup skipped:", e && e.message); }
+}
+
 exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600, memory: "1GiB" }, async (req) => {
   const uid = requireCoach(req);
   const d = req.data || {};
@@ -158,6 +171,7 @@ exports.analyzeVideo = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 3600,
   const prompt = String(d.prompt || "");
   if (!prompt || prompt.length > 100000) throw new HttpsError("invalid-argument", "בקשה לא תקינה.");
   const file = admin.storage().bucket().file(path);
+  await cleanOldVideos();
   const [exists] = await file.exists();
   if (!exists) throw new HttpsError("not-found", "הסרטון לא נמצא.");
   const [meta] = await file.getMetadata();

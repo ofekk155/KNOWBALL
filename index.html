@@ -2219,7 +2219,7 @@ footer { color: var(--muted); font-size: .82rem; }
     var html = '<div class="sheet-head"><div><span class="tag">סקאוט</span><h2>' + esc(r.opp) + '</h2><p class="meta">' + esc(a.summary || "") + "</p></div>" +
       '<div class="actions no-export">' + (db ? '<button class="btn small' + (saved ? " done" : "") + '" type="button" id="scSave"' + (saved ? " disabled" : "") + ">" + (saved ? "נשמר ✓" : "שמור סקאוט") + "</button>" : "") +
       '<button class="btn ghost small" type="button" id="copyScout">העתק כטקסט</button>' + shareButtons("shScout") + "</div></div>";
-    if (r.video && r.video.url) html += '<video id="scVideo" controls playsinline preload="metadata" src="' + esc(r.video.url) + '" style="width:100%; max-height:360px; background:#000; border-radius:8px; margin:6px 0;"></video>'; if (r.video && r.video.url) html += '<div class="edit-hint" id="scVideoGone" hidden>הסרטון המקורי נמחק אוטומטית (סרטונים נשמרים 30 יום). הניתוח והסרטוטים נשארים.</div>';
+    if (r.video && r.video.url) html += '<video id="scVideo" controls playsinline preload="metadata" src="' + esc(r.video.url) + '" style="width:100%; max-height:360px; background:#000; border-radius:8px; margin:6px 0;"></video>'; if (r.video && r.video.url) html += '<div class="edit-hint" id="scVideoGone" hidden>הסרטון המקורי נמחק אוטומטית (סרטוני משחק נשמרים יומיים). הניתוח והסרטוטים נשארים.</div>';
     html += '<div class="actions no-export" style="margin:8px 0;"><button class="btn small" type="button" id="scToGame">בנה תוכנית משחק מהסקאוט</button>' +
       '<button class="btn ghost small" type="button" id="scToWeek">בנה שבוע הכנה</button>' +
       (scoutItems(r).length ? '<button class="btn ghost small" type="button" id="scCards">הורד כרטיסי קבוצת הדמיה</button>' : "") + "</div>";
