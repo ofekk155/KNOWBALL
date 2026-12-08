@@ -1,9 +1,10 @@
 /* KnowBall server: the only place that holds the Gemini API key.
    - ai:           text / images -> Gemini (used by practice plans, chat, drill import, board drawing)
+   - chat:         the assistant's answers, streamed word by word so the coach sees the answer start at once
    - analyzeVideo: a coach's uploaded game video (in Cloud Storage) -> Gemini Files API -> JSON
    Both require a signed-in coach with a verified email, and are limited per day. */
 "use strict";
-const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { onCall, onRequest, HttpsError } = require("firebase-functions/v2/https");
 const { defineSecret, defineString } = require("firebase-functions/params");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const admin = require("firebase-admin");
@@ -114,6 +115,62 @@ exports.ai = onCall({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "5
   parts.push({ text: prompt });
   const r = await generate(GEMINI_API_KEY.value(), parts, { json: !!d.json, system: d.system ? String(d.system).slice(0, 20000) : undefined, think: d.json ? undefined : "low" });
   return d.json ? { json: parseJson(r.text), model: r.model } : { text: r.text, model: r.model };
+});
+
+/* ---------- chat: streamed text answers (same checks and daily limit as "ai") ---------- */
+exports.chat = onRequest({ secrets: [GEMINI_API_KEY], timeoutSeconds: 300, memory: "512MiB", cors: ["https://ofekk155.github.io"] }, async (req, res) => {
+  const fail = (status, code, error) => { if (!res.headersSent) res.status(status).json({ code, error }); else res.end(); };
+  if (req.method !== "POST") return fail(405, "invalid-argument", "בקשה לא תקינה.");
+  const h = req.get("authorization") || "";
+  let who;
+  try { who = await admin.auth().verifyIdToken(h.startsWith("Bearer ") ? h.slice(7) : ""); } catch (e) { return fail(401, "permission", "צריך להתחבר."); }
+  if (!who.email_verified) return fail(403, "permission", "צריך לאמת את כתובת המייל.");
+  const d = req.body || {};
+  const prompt = String(d.prompt || "");
+  if (!prompt || prompt.length > 200000) return fail(400, "invalid-argument", "בקשה לא תקינה.");
+  try { await takeQuota(who.uid, "ai"); } catch (e) { return fail(429, "rate_limited", (e && e.message) || "הגעת למכסה היומית."); }
+  const key = GEMINI_API_KEY.value();
+  const body = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, thinkingConfig: { thinkingLevel: "low" } } };
+  if (d.system) body.systemInstruction = { parts: [{ text: String(d.system).slice(0, 20000) }] };
+  const models = [GEMINI_MODEL.value()].concat(FALLBACK_MODELS.filter((m) => m !== GEMINI_MODEL.value()));
+  const now = Date.now(), fresh = models.filter((m) => !(BUSY_UNTIL[m] > now));
+  let r = null, busy = false;
+  for (const model of (fresh.length ? fresh : models)) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        r = await gfetch(`${API}/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+          method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body),
+        });
+      } catch (e) { return fail(503, "unavailable", "החיבור ל-Gemini נקטע. נסה שוב."); }
+      if (r.ok) break;
+      const st = r.status; console.warn("gemini stream error", model, st, (await r.text().catch(() => "")).slice(0, 300)); r = null;
+      if (st === 400 && body.generationConfig.thinkingConfig) { delete body.generationConfig.thinkingConfig; attempt--; continue; }
+      if (st === 503 || st === 500) { busy = true; if (attempt === 0) { await new Promise((ok) => setTimeout(ok, 1000)); continue; } BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }
+      if (st === 429) { busy = true; BUSY_UNTIL[model] = Date.now() + 10 * 60 * 1000; break; }
+      if (st === 404 || st === 403) break;
+      return fail(502, "internal", "Gemini החזיר שגיאה.");
+    }
+    if (r) break;
+  }
+  if (!r) return fail(busy ? 429 : 502, busy ? "rate_limited" : "internal", busy ? "Gemini עמוס כרגע. נסה שוב בעוד דקה." : "לא נמצא מודל Gemini זמין.");
+  res.status(200).set({ "content-type": "text/plain; charset=utf-8", "cache-control": "no-cache", "x-accel-buffering": "no" });
+  const dec = new TextDecoder();
+  let buf = "";
+  try {
+    for await (const chunk of r.body) {
+      buf += dec.decode(chunk, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) !== -1) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith("data:")) continue;
+        let j; try { j = JSON.parse(line.slice(5)); } catch (e) { continue; }
+        const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+        const t = parts.filter((p) => !p.thought).map((p) => p.text || "").join("");
+        if (t) res.write(t);
+      }
+    }
+  } catch (e) { console.warn("stream cut", e && e.message); }
+  res.end();
 });
 
 /* ---------- analyzeVideo: Storage -> Gemini Files API -> JSON ---------- */
