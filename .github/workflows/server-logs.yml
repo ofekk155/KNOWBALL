@@ -7,6 +7,9 @@ on:
       hours:
         description: "How many hours back"
         default: "6"
+      level:
+        description: "Lowest level to show (DEFAULT shows everything)"
+        default: "WARNING"
 permissions:
   contents: read
   id-token: write
@@ -22,6 +25,6 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v2
       - name: Warnings and errors
         run: |
-          gcloud logging read 'resource.type="cloud_run_revision" AND severity>=WARNING AND timestamp>="'$(date -u -d "-${{ github.event.inputs.hours }} hours" +%Y-%m-%dT%H:%M:%SZ)'"' \
-            --project knowball-32101 --limit 80 --order desc \
-            --format='value(timestamp, resource.labels.service_name, severity, textPayload, jsonPayload.message)' || echo "::warning::no permission to read logs"
+          gcloud logging read 'resource.type="cloud_run_revision" AND severity>=${{ github.event.inputs.level }} AND timestamp>="'$(date -u -d "-${{ github.event.inputs.hours }} hours" +%Y-%m-%dT%H:%M:%SZ)'"' \
+            --project knowball-32101 --limit 150 --order desc \
+            --format='value(timestamp, resource.labels.service_name, severity, textPayload, jsonPayload.message, httpRequest.status, httpRequest.latency)' || echo "::warning::no permission to read logs"
