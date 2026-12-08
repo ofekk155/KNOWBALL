@@ -1,0 +1,27 @@
+# Read-only: prints the server's recent warnings and errors (Cloud Functions logs) into this run's log,
+# so problems coaches hit can be diagnosed. Never prints secrets: the key is not in any log line.
+name: Server logs
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "How many hours back"
+        default: "6"
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          project_id: knowball-32101
+          workload_identity_provider: projects/1070685428177/locations/global/workloadIdentityPools/github/providers/knowball-repo
+          service_account: github-deployer@knowball-32101.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Warnings and errors
+        run: |
+          gcloud logging read 'resource.type="cloud_run_revision" AND severity>=WARNING AND timestamp>="'$(date -u -d "-${{ github.event.inputs.hours }} hours" +%Y-%m-%dT%H:%M:%SZ)'"' \
+            --project knowball-32101 --limit 80 --order desc \
+            --format='value(timestamp, resource.labels.service_name, severity, textPayload, jsonPayload.message)' || echo "::warning::no permission to read logs"
